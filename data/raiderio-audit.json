@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-11-28T14:55:37.972Z",
+  "fetchedAt": "2026-11-28T22:20:50.355Z",
   "characters": [
     {
       "id": 5454065,
       "name": "Xeonio",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:39.000Z",
-      "profileUrl": "https://raider.io/characters/us/proudmoore/Xeonio",
+      "profileUrl": "https://raiderio.com/characters/us/proudmoore/Xeonio",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -56,7 +56,7 @@
       "name": "Squidward",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:41.000Z",
-      "profileUrl": "https://raider.io/characters/us/burning-blade/Squidward",
+      "profileUrl": "https://raiderio.com/characters/us/burning-blade/Squidward",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -106,7 +106,7 @@
       "name": "Brigdèss",
       "status": "ok",
       "lastCrawledAt": "2026-11-27T05:37:42.000Z",
-      "profileUrl": "https://raider.io/characters/us/proudmoore/Brigdèss",
+      "profileUrl": "https://raiderio.com/characters/us/proudmoore/Brigdèss",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -155,9 +155,63 @@
       "id": 5042615,
       "name": "Asethi",
       "status": "ok",
-      "lastCrawledAt": "2026-11-27T23:41:48.000Z",
-      "profileUrl": "https://raider.io/characters/us/proudmoore/Asethi",
+      "lastCrawledAt": "2026-11-28T20:53:51.000Z",
+      "profileUrl": "https://raiderio.com/characters/us/proudmoore/Asethi",
       "weeklyRuns": [
+        {
+          "dungeon": "Murder Row",
+          "short_name": "MR",
+          "mythic_level": 12,
+          "completed_at": "2026-11-28T20:03:35.000Z",
+          "clear_time_ms": 1266262,
+          "keystone_run_id": 26653351,
+          "par_time_ms": 2040999,
+          "num_keystone_upgrades": 2,
+          "map_challenge_mode_id": 587,
+          "zone_id": 16091,
+          "zone_expansion_id": 11,
+          "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/inv_achievement_dungeon_murderrow.jpg",
+          "background_image_url": "https://cdn.raiderio.net/images/dungeons/expansion11/base/murder-row.jpg",
+          "score": 379.2,
+          "affixes": [
+            {
+              "id": 10,
+              "name": "Fortified",
+              "description": "Non-boss enemies have 20% more health and inflict up to 20% increased damage.",
+              "icon": "ability_toughness",
+              "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/ability_toughness.jpg",
+              "wowhead_url": "https://wowhead.com/affix=10"
+            },
+            {
+              "id": 9,
+              "name": "Tyrannical",
+              "description": "Bosses have 25% more health. Bosses and their minions inflict up to 15% increased damage.",
+              "icon": "achievement_boss_archaedas",
+              "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/achievement_boss_archaedas.jpg",
+              "wowhead_url": "https://wowhead.com/affix=9"
+            },
+            {
+              "id": 147,
+              "name": "Xal'atath's Guile",
+              "description": "Xal'atath betrays players, revoking her bargains while making deaths subtract 15 seconds from time remaining.",
+              "icon": "ability_racial_chillofnight",
+              "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/ability_racial_chillofnight.jpg",
+              "wowhead_url": "https://wowhead.com/affix=147"
+            }
+          ],
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26653351-12-murder-row",
+          "spec": {
+            "id": 266,
+            "name": "Demonology",
+            "slug": "demonology",
+            "class_id": 9,
+            "role": "dps",
+            "is_melee": false,
+            "patch": "1.0.0",
+            "ordinal": 1
+          },
+          "role": "dps"
+        },
         {
           "dungeon": "Den of Nalorakk",
           "short_name": "DON",
@@ -199,7 +253,7 @@
               "wowhead_url": "https://wowhead.com/affix=9"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26601534-11-den-of-nalorakk",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26601534-11-den-of-nalorakk",
           "spec": {
             "id": 266,
             "name": "Demonology",
@@ -253,7 +307,7 @@
               "wowhead_url": "https://wowhead.com/affix=9"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26599145-10-kings-rest",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26599145-10-kings-rest",
           "spec": {
             "id": 266,
             "name": "Demonology",
@@ -315,7 +369,7 @@
       "name": "Vandredor",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:40.000Z",
-      "profileUrl": "https://raider.io/characters/us/garrosh/Vandredor",
+      "profileUrl": "https://raiderio.com/characters/us/garrosh/Vandredor",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -365,7 +419,7 @@
       "name": "Deforce",
       "status": "ok",
       "lastCrawledAt": "2026-11-19T04:18:52.000Z",
-      "profileUrl": "https://raider.io/characters/us/illidan/Deforce",
+      "profileUrl": "https://raiderio.com/characters/us/illidan/Deforce",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -415,7 +469,7 @@
       "name": "Teldral",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:39.000Z",
-      "profileUrl": "https://raider.io/characters/us/stormrage/Teldral",
+      "profileUrl": "https://raiderio.com/characters/us/stormrage/Teldral",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -465,7 +519,7 @@
       "name": "Turfisms",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:51.000Z",
-      "profileUrl": "https://raider.io/characters/us/stormrage/Turfisms",
+      "profileUrl": "https://raiderio.com/characters/us/stormrage/Turfisms",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -515,7 +569,7 @@
       "name": "Nóva",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:40.000Z",
-      "profileUrl": "https://raider.io/characters/us/hyjal/Nóva",
+      "profileUrl": "https://raiderio.com/characters/us/hyjal/Nóva",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -565,7 +619,7 @@
       "name": "Aerenn",
       "status": "ok",
       "lastCrawledAt": "2026-11-25T16:40:34.000Z",
-      "profileUrl": "https://raider.io/characters/us/zuljin/Aerenn",
+      "profileUrl": "https://raiderio.com/characters/us/zuljin/Aerenn",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -615,7 +669,7 @@
       "name": "Mubyoshii",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T21:46:37.000Z",
-      "profileUrl": "https://raider.io/characters/us/area-52/Mubyoshii",
+      "profileUrl": "https://raiderio.com/characters/us/area-52/Mubyoshii",
       "weeklyRuns": [
         {
           "dungeon": "The Blinding Vale",
@@ -658,7 +712,7 @@
               "wowhead_url": "https://wowhead.com/affix=9"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26525574-10-the-blinding-vale",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26525574-10-the-blinding-vale",
           "spec": {
             "id": 581,
             "name": "Vengeance",
@@ -720,7 +774,7 @@
       "name": "Faredon",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:39.000Z",
-      "profileUrl": "https://raider.io/characters/us/area-52/Faredon",
+      "profileUrl": "https://raiderio.com/characters/us/area-52/Faredon",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -770,7 +824,7 @@
       "name": "Tazendruid",
       "status": "ok",
       "lastCrawledAt": "2026-11-27T18:30:48.000Z",
-      "profileUrl": "https://raider.io/characters/us/wyrmrest-accord/Tazendruid",
+      "profileUrl": "https://raiderio.com/characters/us/wyrmrest-accord/Tazendruid",
       "weeklyRuns": [
         {
           "dungeon": "Kings' Rest",
@@ -813,7 +867,7 @@
               "wowhead_url": "https://wowhead.com/affix=147"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26476695-19-kings-rest",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26476695-19-kings-rest",
           "spec": {
             "id": 104,
             "name": "Guardian",
@@ -867,7 +921,7 @@
               "wowhead_url": "https://wowhead.com/affix=147"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26466367-18-voidscar-arena",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26466367-18-voidscar-arena",
           "spec": {
             "id": 104,
             "name": "Guardian",
@@ -921,7 +975,7 @@
               "wowhead_url": "https://wowhead.com/affix=147"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26599623-18-temple-of-sethraliss",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26599623-18-temple-of-sethraliss",
           "spec": {
             "id": 104,
             "name": "Guardian",
@@ -975,7 +1029,7 @@
               "wowhead_url": "https://wowhead.com/affix=147"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26595610-15-temple-of-sethraliss",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26595610-15-temple-of-sethraliss",
           "spec": {
             "id": 104,
             "name": "Guardian",
@@ -1037,7 +1091,7 @@
       "name": "Bracè",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:39.000Z",
-      "profileUrl": "https://raider.io/characters/us/illidan/Bracè",
+      "profileUrl": "https://raiderio.com/characters/us/illidan/Bracè",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -1087,7 +1141,7 @@
       "name": "Sneakyninya",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:40.000Z",
-      "profileUrl": "https://raider.io/characters/us/area-52/Sneakyninya",
+      "profileUrl": "https://raiderio.com/characters/us/area-52/Sneakyninya",
       "weeklyRuns": [
         {
           "dungeon": "Altar of Fangs",
@@ -1130,7 +1184,7 @@
               "wowhead_url": "https://wowhead.com/affix=147"
             }
           ],
-          "url": "https://raider.io/mythic-plus-runs/season-mn-2/26469563-17-altar-of-fangs",
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26469563-17-altar-of-fangs",
           "spec": {
             "id": 259,
             "name": "Assassination",
@@ -1192,7 +1246,7 @@
       "name": "Arthaidin",
       "status": "ok",
       "lastCrawledAt": "2026-11-22T20:33:34.000Z",
-      "profileUrl": "https://raider.io/characters/us/illidan/Arthaidin",
+      "profileUrl": "https://raiderio.com/characters/us/illidan/Arthaidin",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -1242,7 +1296,7 @@
       "name": "Melarorah",
       "status": "ok",
       "lastCrawledAt": "2026-11-19T04:18:53.000Z",
-      "profileUrl": "https://raider.io/characters/us/area-52/Melarorah",
+      "profileUrl": "https://raiderio.com/characters/us/area-52/Melarorah",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -1292,7 +1346,7 @@
       "name": "Xret",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:41.000Z",
-      "profileUrl": "https://raider.io/characters/us/area-52/Xret",
+      "profileUrl": "https://raiderio.com/characters/us/area-52/Xret",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -1342,7 +1396,7 @@
       "name": "Darkdrpepper",
       "status": "ok",
       "lastCrawledAt": "2026-11-27T05:37:45.000Z",
-      "profileUrl": "https://raider.io/characters/us/area-52/Darkdrpepper",
+      "profileUrl": "https://raiderio.com/characters/us/area-52/Darkdrpepper",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -1392,7 +1446,7 @@
       "name": "Proudnewb",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T04:19:39.000Z",
-      "profileUrl": "https://raider.io/characters/us/tichondrius/Proudnewb",
+      "profileUrl": "https://raiderio.com/characters/us/tichondrius/Proudnewb",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
@@ -1442,7 +1496,7 @@
       "name": "Orchuntarded",
       "status": "ok",
       "lastCrawledAt": "2026-11-26T19:37:42.000Z",
-      "profileUrl": "https://raider.io/characters/us/tichondrius/Orchuntarded",
+      "profileUrl": "https://raiderio.com/characters/us/tichondrius/Orchuntarded",
       "weeklyRuns": [],
       "raidProgression": {
         "the-unbinding-of-kithix": {
