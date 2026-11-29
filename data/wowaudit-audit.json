@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28T22:20:38.422Z",
+  "fetchedAt": "2026-11-29T05:06:01.254Z",
   "periodInfo": {
     "current_period": 1091,
     "current_season": {
@@ -925,9 +925,22 @@
       "name": "Vandredor",
       "realm": "Garrosh",
       "data": {
-        "dungeons_done": [],
+        "dungeons_done": [
+          {
+            "level": 16,
+            "dungeon": 249
+          },
+          {
+            "level": 16,
+            "dungeon": 399
+          },
+          {
+            "level": 19,
+            "dungeon": 588
+          }
+        ],
         "world_quests_done": 0,
-        "regular_mythic_dungeons_done": 0,
+        "regular_mythic_dungeons_done": 3,
         "vault_options": {
           "raids": {
             "option_1": null,
@@ -935,7 +948,7 @@
             "option_3": null
           },
           "dungeons": {
-            "option_1": null,
+            "option_1": 318,
             "option_2": null,
             "option_3": null
           },
@@ -1162,10 +1175,22 @@
           {
             "level": 18,
             "dungeon": 250
+          },
+          {
+            "level": 19,
+            "dungeon": 588
+          },
+          {
+            "level": 17,
+            "dungeon": 586
+          },
+          {
+            "level": 18,
+            "dungeon": 399
           }
         ],
         "world_quests_done": 11,
-        "regular_mythic_dungeons_done": 3,
+        "regular_mythic_dungeons_done": 6,
         "vault_options": {
           "raids": {
             "option_1": null,
