@@ -1060,7 +1060,7 @@
                                 "id": 270168
                               },
                               "new": {
-                                "item_level": 341,
+                                "item_level": 344,
                                 "id": 270175
                               }
                             }
@@ -1314,7 +1314,7 @@
                                 "id": 270168
                               },
                               "new": {
-                                "item_level": 341,
+                                "item_level": 344,
                                 "id": 270175
                               }
                             }
@@ -1845,7 +1845,7 @@
                                 "id": 270168
                               },
                               "new": {
-                                "item_level": 341,
+                                "item_level": 344,
                                 "id": 270175
                               }
                             }
@@ -8155,7 +8155,16 @@
                             "absolute": 1527.5734,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": null
+                            "outdated": {
+                              "old": {
+                                "item_level": 334,
+                                "id": 271537
+                              },
+                              "new": {
+                                "item_level": 344,
+                                "id": 271537
+                              }
+                            }
                           }
                         ]
                       }
@@ -10623,8 +10632,8 @@
                   },
                   {
                     "name": "Ula'tek",
-                    "encounter_percentage": 1.4824,
-                    "encounter_absolute": 3011,
+                    "encounter_percentage": 0.7357,
+                    "encounter_absolute": 1494,
                     "items": [
                       {
                         "name": "Slumbering Coil Curio",
@@ -10649,36 +10658,12 @@
                             "outdated": null
                           }
                         ]
-                      },
-                      {
-                        "name": "Gaze of the Coiled Watcher",
-                        "id": 271875,
-                        "slot": "head",
-                        "score_by_spec": {
-                          "Assassination": {
-                            "score": 1517,
-                            "percentage": 0.7467
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:41:36.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.7467,
-                            "absolute": 1517.3836,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
                       }
                     ]
                   }
                 ],
-                "total_percentage": 10.5279,
-                "total_absolute": 21383
+                "total_percentage": 9.7812,
+                "total_absolute": 19866
               }
             },
             {

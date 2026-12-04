@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T09:43:59.327Z",
+  "fetchedAt": "2026-12-04T04:58:20.801Z",
   "characters": [
     {
       "id": 5454065,
@@ -157,7 +157,62 @@
       "status": "ok",
       "lastCrawledAt": "2026-12-03T03:59:49.000Z",
       "profileUrl": "https://raiderio.com/characters/us/proudmoore/Asethi",
-      "weeklyRuns": [],
+      "weeklyRuns": [
+        {
+          "dungeon": "Voidscar Arena",
+          "short_name": "VSA",
+          "mythic_level": 18,
+          "completed_at": "2026-12-04T02:05:42.000Z",
+          "clear_time_ms": 1808481,
+          "keystone_run_id": 26924514,
+          "par_time_ms": 1800999,
+          "num_keystone_upgrades": 0,
+          "map_challenge_mode_id": 585,
+          "zone_id": 16425,
+          "zone_expansion_id": 11,
+          "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/inv_achievement_dungeon_voidscararena.jpg",
+          "background_image_url": "https://cdn.raiderio.net/images/dungeons/expansion11/base/voidscar-arena.jpg",
+          "score": 319.8,
+          "affixes": [
+            {
+              "id": 9,
+              "name": "Tyrannical",
+              "description": "Bosses have 25% more health. Bosses and their minions inflict up to 15% increased damage.",
+              "icon": "achievement_boss_archaedas",
+              "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/achievement_boss_archaedas.jpg",
+              "wowhead_url": "https://wowhead.com/affix=9"
+            },
+            {
+              "id": 10,
+              "name": "Fortified",
+              "description": "Non-boss enemies have 20% more health and inflict up to 20% increased damage.",
+              "icon": "ability_toughness",
+              "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/ability_toughness.jpg",
+              "wowhead_url": "https://wowhead.com/affix=10"
+            },
+            {
+              "id": 147,
+              "name": "Xal'atath's Guile",
+              "description": "Xal'atath betrays players, revoking her bargains while making deaths subtract 15 seconds from time remaining.",
+              "icon": "ability_racial_chillofnight",
+              "icon_url": "https://cdn.raiderio.net/images/wow/icons/large/ability_racial_chillofnight.jpg",
+              "wowhead_url": "https://wowhead.com/affix=147"
+            }
+          ],
+          "url": "https://raiderio.com/mythic-plus-runs/season-mn-2/26924514-18-voidscar-arena",
+          "spec": {
+            "id": 266,
+            "name": "Demonology",
+            "slug": "demonology",
+            "class_id": 9,
+            "role": "dps",
+            "is_melee": false,
+            "patch": "1.0.0",
+            "ordinal": 1
+          },
+          "role": "dps"
+        }
+      ],
       "raidProgression": {
         "the-unbinding-of-kithix": {
           "summary": "1/1 H",
@@ -205,7 +260,7 @@
       "id": 4618046,
       "name": "Vandredor",
       "status": "ok",
-      "lastCrawledAt": "2026-11-29T04:43:41.000Z",
+      "lastCrawledAt": "2026-12-04T04:35:48.000Z",
       "profileUrl": "https://raiderio.com/characters/us/garrosh/Vandredor",
       "weeklyRuns": [],
       "raidProgression": {
@@ -305,7 +360,7 @@
       "id": 4884800,
       "name": "Turfisms",
       "status": "ok",
-      "lastCrawledAt": "2026-12-03T03:59:49.000Z",
+      "lastCrawledAt": "2026-12-03T22:28:50.000Z",
       "profileUrl": "https://raiderio.com/characters/us/stormrage/Turfisms",
       "weeklyRuns": [],
       "raidProgression": {
@@ -955,7 +1010,7 @@
       "id": 10581386,
       "name": "Orchuntarded",
       "status": "ok",
-      "lastCrawledAt": "2026-12-03T03:58:47.000Z",
+      "lastCrawledAt": "2026-12-04T01:02:50.000Z",
       "profileUrl": "https://raiderio.com/characters/us/tichondrius/Orchuntarded",
       "weeklyRuns": [],
       "raidProgression": {
