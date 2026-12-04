@@ -37,7 +37,7 @@ import {
   norm,
   slot,
 } from "./gear-slots.js";
-import { appearanceCopy, statsMatch as catalystStatsMatch } from "./catalyst.js";
+import { catalyzedCopy, statsMatch as catalystStatsMatch } from "./catalyst.js";
 import { playedSpec, simmedSpecsOf } from "./loot-specs.js";
 import { classIds, droptimizerPayload, raidbotDifficulty, simcValue, specIds } from "./raidbots.js";
 import { qeReportId, qeReportSummary, qeReportUrl } from "./qe-report.js";
@@ -356,7 +356,7 @@ const slotMark = (entry: {
   exact: boolean;
   suboptimal: boolean;
   catalystReady: boolean;
-  appearance?: boolean;
+  catalyzed?: boolean;
   craftOrder: number;
   current?: Item;
 }): SlotMark => {
@@ -366,10 +366,10 @@ const slotMark = (entry: {
   // At the ceiling: the exact item on the Myth track, or a craft at its top
   // tier. Above the ceiling counts too — trackOrder puts 341 and 344 on Myth.
   //
-  // `appearance` is the same thing wearing a set skin, so it ticks too. It gets
-  // no mark of its own: for a loot call it means exactly what a tick means, and
+  // `catalyzed` is the same item after a Catalyst conversion, so it ticks too.
+  // It gets no mark of its own: for a loot call it means what a tick means, and
   // the tooltip says which it is.
-  if ((entry.exact || entry.appearance) && (entry.state === "myth" || (entry.state === "crafted" && entry.craftOrder === 3)))
+  if ((entry.exact || entry.catalyzed) && (entry.state === "myth" || (entry.state === "crafted" && entry.craftOrder === 3)))
     return { tone: "have", glyph: "✓" };
   // Owned, but not the copy they want yet. The glyph says how far off it is, so
   // "needs one more difficulty" is distinguishable from "needs a re-craft".
@@ -539,8 +539,17 @@ const targetStats = (data: Data, target: Item) => {
   }
   return index.get(+target.itemId);
 };
-const wearsItAsAppearance = (data: Data, c: Raider, target: Item, required: number) => {
-  const worn = appearanceCopy(c, target, targetStats(data, target));
+// The class tier item for a target's slot, which is what a conversion into tier
+// produces. Looked up the same way isExplicitTierTarget does.
+const tierIdForTargetSlot = (data: Data, c: Raider, target: Item) =>
+  tierIdsForClass(
+    data.auditActivity?.periodInfo?.current_season?.tier_items_by_slot,
+    classIds[c.class],
+  )[slot(target.slot)];
+const catalyzedInSlot = (data: Data, c: Raider, target: Item) =>
+  catalyzedCopy(c, target, targetStats(data, target), tierIdForTargetSlot(data, c, target));
+const wearsItCatalyzed = (data: Data, c: Raider, target: Item, required: number) => {
+  const worn = catalyzedInSlot(data, c, target);
   return Boolean(worn && currentSeasonTrackOrder(worn) >= required);
 };
 const targetSatisfiedAtTrack = (
@@ -561,7 +570,7 @@ const targetSatisfiedAtTrack = (
   // hid the fact that the raider already had the item. The bonus ids are on the
   // item itself, so this agrees with the overview instead of contradicting it.
   if (base && currentSeasonTrackOrder(base) >= required) return true;
-  if (!exact && wearsItAsAppearance(data, c, target, required)) return true;
+  if (!exact && wearsItCatalyzed(data, c, target, required)) return true;
   if (!exact || currentSeasonTrackOrder(exact) < required) return false;
   if (!target.catalyst) return true;
   const desiredBase = data.seasonLoot?.items.find(
@@ -1242,8 +1251,8 @@ function targetSatisfactionReason(data: Data, c: Raider, entry: any, selectedDif
   const
     currentOrder = currentSeasonTrackOrder(entry.current);
   if (entry.exact && !entry.suboptimal && currentOrder >= required) return "bis";
-  // Converted for the look. It is the BiS item, so it answers like one.
-  if (entry.appearance && currentOrder >= required) return "bis";
+  // Converted through the Catalyst. It is the BiS item, so it answers like one.
+  if (entry.catalyzed && currentOrder >= required) return "bis";
   if (!entry.exact && currentOrder > required) return "higher";
   if (!entry.inRaid) return null;
   const simulatedGain = simFor(data, c, entry.source.item, entry.source.raidBoss, selectedDifficulty, selectedSpec);
@@ -2266,13 +2275,13 @@ export default function App() {
             base = c.equipment.find(
               (item) => +item.itemId === Number(target.sourceItemId),
             ),
-            // Converted for the look rather than lost: in a non-tier slot the
-            // Catalyst keeps the stats and changes only the appearance, so the
-            // BiS item is still being worn under a different id. Treated as the
-            // current item so the track bars, the badge and the readiness count
-            // all agree that the slot is handled.
-            appearanceWorn = exact || base ? undefined : appearanceCopy(c, target, targetStats(data, target)),
-            current = exact || (target.catalyst ? base : undefined) || appearanceWorn,
+            // Converted rather than lost: the Catalyst keeps an item's stats,
+            // so the BiS item is still being worn under a different id -
+            // outside a tier slot as a reskin, in one as the tier piece.
+            // Treated as the current item so the track bars, the badge and the
+            // readiness count all agree that the slot is handled.
+            catalyzedWorn = exact || base ? undefined : catalyzedInSlot(data, c, target),
+            current = exact || (target.catalyst ? base : undefined) || catalyzedWorn,
             desiredBase = data.seasonLoot?.items.find(
               (item) => +item.itemId === Number(target.sourceItemId),
             ),
@@ -2304,7 +2313,7 @@ export default function App() {
               current: current || slotCurrent,
               state,
               catalystReady: Boolean(!exact && base && target.catalyst),
-              appearance: Boolean(appearanceWorn),
+              catalyzed: Boolean(catalyzedWorn),
               catalystStatMatch,
               suboptimal: Boolean(
                 exact && target.catalyst && catalystStatMatch === false,
@@ -2618,7 +2627,7 @@ export default function App() {
                                   current,
                                   state,
                                   catalystReady,
-                                  appearance,
+                                  catalyzed,
                                   suboptimal,
                                   exact,
                                 },
@@ -2650,10 +2659,10 @@ export default function App() {
                                         ? `Catalyst base equipped · ${track}`
                                         : suboptimal
                                           ? `Tier equipped with suboptimal retained stats · ${track}`
-                                        : appearance
-                                          ? `BiS item worn, catalyzed to the set appearance · ${current?.name} · ${track}`
+                                        : catalyzed
+                                          ? `BiS item worn, catalyzed into ${current?.name} · ${track}`
                                         : `Exact BiS equipped · ${track}`,
-                                  mark = slotMark({ state, exact, suboptimal, catalystReady, appearance, craftOrder, current });
+                                  mark = slotMark({ state, exact, suboptimal, catalystReady, catalyzed, craftOrder, current });
                                 return (
                                   <div
                                     className="overview-pair"

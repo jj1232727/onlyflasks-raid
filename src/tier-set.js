@@ -63,15 +63,21 @@ export const trackOrder = (item) => {
 export const trackName = (item) => TRACK_NAMES[trackOrder(item)];
 // Compact badge for the slot chips: C / H / M, or — for off-season and empty.
 export const trackLetter = (item) => TRACK_NAMES[trackOrder(item)]?.[0] || "—";
-// 0 when the track is known but the rank is not — an item the item-level
-// backstop placed on the Myth track carries no rank id to read. Callers show
-// the track on its own rather than printing "Myth 0/9".
+// Rank within the track, 0 when there is nothing to read it from.
+//
+// An item the item-level backstop placed on the Myth track carries no rank id,
+// so there is no number in it - but it is at or above 334, which is the ceiling,
+// so it is finished and reports the ceiling rank. Without this every 344 item
+// read as a bare "Myth" while a 341 read "Myth 6/6", making the better piece
+// look like the less finished one.
 export const trackRank = (item) => {
   const bonus = (item?.bonusList || [])
     .map(Number)
     .find((id) => [CHAMPION, HERO, MYTH].some(([low, high]) => id >= low && id <= high));
-  if (!bonus) return 0;
-  return bonus >= MYTH[0] ? bonus - (MYTH[0] - 1) : bonus >= HERO[0] ? bonus - (HERO[0] - 1) : bonus - (CHAMPION[0] - 1);
+  if (bonus) {
+    return bonus >= MYTH[0] ? bonus - (MYTH[0] - 1) : bonus >= HERO[0] ? bonus - (HERO[0] - 1) : bonus - (CHAMPION[0] - 1);
+  }
+  return (item?.itemLevel || 0) >= MYTH_ITEM_LEVEL && trackOrder(item) === 3 ? BIS_RANK : 0;
 };
 
 export const bonusForPieces = (pieces) => (pieces >= 4 ? 4 : pieces >= 2 ? 2 : 0);

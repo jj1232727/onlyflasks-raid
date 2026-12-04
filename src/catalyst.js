@@ -43,26 +43,46 @@ export const statsMatch = (equippedItem, desired) => {
   return [...wanted].every(([key, ratio]) => Math.abs((actual.get(key) || 0) - ratio) <= 0.06);
 };
 
-// Slots where the Catalyst is a wardrobe change rather than an upgrade.
-//
-// Only these. It does not touch weapons, trinkets, rings or necks, and without
-// the restriction this check claimed that a raider who had once been given a
-// weapon and since replaced it was still wearing it.
-export const APPEARANCE_SLOTS = new Set(["BACK", "WAIST", "FEET", "WRIST"]);
+// Armour slots, which are the ones the Catalyst converts. It does not touch
+// weapons, trinkets, rings or necks, and without the restriction this check
+// claimed that a raider who had once been given a weapon and since replaced it
+// was still wearing it.
+export const CATALYST_SLOTS = new Set([
+  "HEAD", "SHOULDER", "CHEST", "HANDS", "LEGS", "BACK", "WAIST", "FEET", "WRIST",
+]);
+// The five where the conversion also makes the piece tier.
+export const TIER_CATALYST_SLOTS = new Set(["HEAD", "SHOULDER", "CHEST", "HANDS", "LEGS"]);
 
-// The equipped piece that is `target` wearing a set skin, if there is one.
+// The equipped piece that is `target` after a Catalyst conversion, if there is
+// one. Two shapes of the same thing:
+//
+//   Outside a tier slot it is only an appearance change, and the converted item
+//   keeps an id of its own, so any piece in the slot can be it.
+//
+//   In a tier slot the output is the class tier piece for that slot, so require
+//   exactly that id. Nothing else can be the result of converting into tier,
+//   and the restriction is what keeps a coarse match - a single-stat BiS item
+//   against any single-stat piece in the slot - from claiming more than it
+//   knows. The conversion is still stat-preserving, so a raider wearing their
+//   class tier piece with their BiS item's stat shape converted that item: the
+//   stats came from somewhere, and their own list names it in that slot.
 //
 // `stats` is the target's own secondary stats, passed in because a saved
 // wishlist is a trimmed copy that does not carry them - reading them off the
-// target would make this a no-op for anyone who has saved one.
-export function appearanceCopy(character, target, stats) {
-  if (!APPEARANCE_SLOTS.has(slot(target?.slot))) return undefined;
+// target would make this a no-op for anyone who has saved one. `tierIdForSlot`
+// is the character's class tier item for the slot, needed only for tier slots.
+export function catalyzedCopy(character, target, stats, tierIdForSlot) {
+  const wornSlot = slot(target?.slot);
+  if (!CATALYST_SLOTS.has(wornSlot)) return undefined;
   if (!(stats || []).some((stat) => stat.value > 0)) return undefined;
+  const tierOnly = TIER_CATALYST_SLOTS.has(wornSlot);
+  if (tierOnly && !Number(tierIdForSlot)) return undefined;
   const wanted = { secondaryStats: stats };
   return equippedGroup(character, target).find(
     (worn) =>
       +worn.itemId !== +target.itemId &&
       trackOrder(worn) > 0 &&
+      (!tierOnly || +worn.itemId === Number(tierIdForSlot)) &&
       statsMatch(worn, wanted) === true,
   );
 }

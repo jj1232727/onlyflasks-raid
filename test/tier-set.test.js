@@ -460,8 +460,13 @@ test("item level ranks a top-of-track item whose rank marker is unknown", () => 
   const top = { bonusList: [40, 13335, 13848], itemLevel: 344 };
   assert.equal(trackOrder(top), 3);
   assert.equal(trackName(top), "Myth");
-  assert.equal(trackRank(top), 0, "track known, rank not — callers print just the track");
   assert.equal(trackLetter(top), "M");
+  // It is above the ceiling, so it reports the ceiling rank rather than no
+  // rank: a bare "Myth" on a 344 next to "Myth 6/6" on a 341 reads as the
+  // better piece being the less finished one.
+  assert.equal(trackRank(top), BIS_RANK);
+  // Crafted gear has no track at all, so it still has no rank.
+  assert.equal(trackRank({ bonusList: [12214, 13751, 13836], itemLevel: 337 }), 0);
 });
 
 test("13846 and 13847 are the Venomcursed affix, not rank markers", () => {
