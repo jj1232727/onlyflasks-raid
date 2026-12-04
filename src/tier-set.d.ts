@@ -1,6 +1,6 @@
 export declare const TIER_SLOTS: string[];
 export declare const TIER_SLOT_KEY: Record<string, string>;
-export declare const TRACK_RANKS: number;
+export declare const BIS_RANK: number;
 type TrackItem = { bonusList?: number[]; itemLevel?: number };
 export declare const trackOrder: (item?: TrackItem | null) => number;
 export declare const trackName: (item?: TrackItem | null) => string;

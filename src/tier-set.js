@@ -24,9 +24,16 @@ const TRACK_NAMES = ["", "Champion", "Hero", "Myth"];
 // top read as not owning it at all, and BiS coverage reported far less gear
 // than the roster actually had. Keep the bands wide enough for the whole track.
 const CHAMPION = [12833, 12838], HERO = [12841, 12846], MYTH = [12849, 12857];
-// Ranks per track, for the "Myth 6/9" badges. The track is nine ranks deep this
-// season; it was six when the bands above were first written.
-export const TRACK_RANKS = 9;
+// The rank we treat as done, for the "Myth 6/6" badges.
+//
+// The track runs deeper than this — 12856 is rank 8 at 341, and there is a rank
+// above that — but those come off the last mythic boss, so chasing them is a
+// Cutting Edge project and not what the loot board is for. Myth 6/6 at 334 is
+// BiS here: a raider holding 334 is finished in that slot, and the badge has to
+// say so rather than read "6/9" and send them after two more upgrades. Anything
+// above the ceiling still counts as finished, and its item level is shown
+// beside the badge, so nothing is hidden by capping the number.
+export const BIS_RANK = 6;
 // Crafted gear carries no upgrade track — it ranks on its own crafting tier, so
 // currentSeasonCraftOrder answers for it. 12214 is the marker build-app-data
 // uses for `crafted`, kept the same here so both agree on what crafted means.

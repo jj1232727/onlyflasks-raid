@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { isBeforeReset, lastWeeklyReset, simStatus, simTimestamps } from "./raid-week.js";
 import {
-  TRACK_RANKS,
+  BIS_RANK,
   tierIdsForClass,
   tierRosterSummary,
   tierSetStatus,
@@ -324,15 +324,53 @@ const currentSeasonCraftOrder = (item?: Item) => {
   if (bonuses.includes(13751)) return 1;
   return 0;
 };
-// "Myth 6/9", or just "Myth" when the item is on a track whose rank we cannot
+// "Myth 6/6", or just "Myth" when the item is on a track whose rank we cannot
 // read — the top of the track is marked by an id outside the rank bands, so
-// trackOrder places it by item level and there is no rank to print. The
-// denominator was hardcoded to 6 here, which went stale when the track grew.
+// trackOrder places it by item level and there is no rank to print.
+//
+// Ranks past the ceiling show as the ceiling: 341 and 344 are above BiS, not
+// short of it, and printing "8/9" there reads as unfinished work. The item
+// level sits next to this badge either way.
 const trackBadge = (item?: Item) => {
   const track = currentSeasonTrackName(item);
   if (!track) return "";
-  const rank = currentSeasonTrackRank(item);
-  return rank ? `${track} ${rank}/${TRACK_RANKS}` : track;
+  const rank = Math.min(currentSeasonTrackRank(item), BIS_RANK);
+  return rank ? `${track} ${rank}/${BIS_RANK}` : track;
+};
+// One mark per slot on the BiS grid.
+//
+// This used to be four marks for one fact: a 334 tier piece drew a purple
+// border for the track, an "M" badge saying the same thing, a green check in a
+// circle, and a green outline around all of it. Four channels, eight symbols in
+// the legend, and no way to read the grid at a glance.
+//
+// So each cell now gets exactly one tone and one glyph, and these five states
+// are the whole vocabulary. They are ordered by what the raider should do about
+// it, not by how the item was obtained: an unspent catalyst charge is worth
+// seeing before anything else, and "wrong stats" is worth seeing before a plain
+// tick, because both are fixable today.
+type SlotMark = { tone: "have" | "convert" | "stats" | "lower" | "missing"; glyph: string };
+const slotMark = (entry: {
+  state: string;
+  exact: boolean;
+  suboptimal: boolean;
+  catalystReady: boolean;
+  craftOrder: number;
+  current?: Item;
+}): SlotMark => {
+  if (entry.catalystReady) return { tone: "convert", glyph: "↻" };
+  if (entry.suboptimal) return { tone: "stats", glyph: "≈" };
+  if (entry.state === "missing") return { tone: "missing", glyph: "✕" };
+  // At the ceiling: the exact item on the Myth track, or a craft at its top
+  // tier. Above the ceiling counts too — trackOrder puts 341 and 344 on Myth.
+  if (entry.exact && (entry.state === "myth" || (entry.state === "crafted" && entry.craftOrder === 3)))
+    return { tone: "have", glyph: "✓" };
+  // Owned, but not the copy they want yet. The glyph says how far off it is, so
+  // "needs one more difficulty" is distinguishable from "needs a re-craft".
+  return {
+    tone: "lower",
+    glyph: entry.state === "crafted-old" ? "OLD" : entry.state === "hero" ? "H" : entry.state === "champion" ? "C" : trackLetter(entry.current),
+  };
 };
 const inferredRole = (c: Raider) =>
   c.role === "Tank" ? "Tank" : c.role === "Heal" ? "Healer" : "DPS";
@@ -2497,26 +2535,14 @@ export default function App() {
               </div>;
             })}</div>
             <div className="overview-legend">
-              <span className="myth">
-                <b>M</b> Myth track
-              </span>
-              <span className="hero">
-                <b>H</b> Hero track
-              </span>
-              <span className="champion">
-                <b>C</b> Champion track
-              </span>
-              <span className="crafted">
-                <b>⚒</b> Crafted BiS
-              </span>
-              <span className="missing">
-                <b>!</b> Missing BiS
-              </span>
+              <span className="have"><b>✓</b> Have it</span>
+              <span className="convert"><b>↻</b> Convert now</span>
+              <span className="stats"><b>≈</b> Wrong stats</span>
+              <span className="lower"><b>H</b> Lower version</span>
+              <span className="missing"><b>✕</b> Don’t have it</span>
               <small>
-                <b className="exact-mark">✓</b> Myth-level BiS complete{" "}
-                <b className="suboptimal-mark">≈</b> Suboptimal catalyst stats{" "}
-                <b className="catalyst-mark">↻</b> Ready to catalyze · large icon
-                = target · small icon = current
+                Big icon is the BiS target, small corner icon is what they wear
+                instead. Hover either one for the detail.
               </small>
             </div>
             <div className="overview-scroll">
@@ -2604,14 +2630,15 @@ export default function App() {
                                         ? `Catalyst base equipped · ${track}`
                                         : suboptimal
                                           ? `Tier equipped with suboptimal retained stats · ${track}`
-                                        : `Exact BiS equipped · ${track}`;
+                                        : `Exact BiS equipped · ${track}`,
+                                  mark = slotMark({ state, exact, suboptimal, catalystReady, craftOrder, current });
                                 return (
                                   <div
                                     className="overview-pair"
                                     key={`${target.itemId}-${index}`}
                                   >
                                     <a
-                                      className={`overview-target ${state} ${suboptimal ? "suboptimal" : exact && target.catalyst ? "optimal" : catalystReady ? "catalyst-ready" : ""}`}
+                                      className={`overview-target ${mark.tone}`}
                                       href={`https://www.wowhead.com/item=${target.itemId}`}
                                       data-wowhead={`item=${target.itemId}`}
                                       target="_blank" rel="noreferrer"
@@ -2620,28 +2647,7 @@ export default function App() {
                                       <img
                                         src={target.icon || source.item.icon}
                                       />
-                                      <em>
-                                        {state === "missing"
-                                          ? "!"
-                                          : state === "crafted-old"
-                                            ? "OLD"
-                                          : state === "crafted"
-                                            ? current?.itemLevel || "⚒"
-                                          : state === "myth"
-                                            ? "M"
-                                            : state === "hero"
-                                              ? "H"
-                                              : "C"}
-                                      </em>
-                                      {((exact && !suboptimal && (state === "myth" || (state === "crafted" && craftOrder === 3))) || catalystReady) && (
-                                        <i>
-                                          {catalystReady
-                                            ? "↻"
-                                            : suboptimal
-                                              ? "≈"
-                                              : "✓"}
-                                        </i>
-                                      )}
+                                      <em>{mark.glyph}</em>
                                     </a>
                                     {!exact && current && (
                                       <a

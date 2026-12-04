@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { TRACK_RANKS, bonusForPieces, tierDifficultyValue, tierIdsForClass, tierRosterSummary, tierSetStatus, trackLetter, trackName, trackOrder, trackRank } from "../src/tier-set.js";
+import { BIS_RANK, bonusForPieces, tierDifficultyValue, tierIdsForClass, tierRosterSummary, tierSetStatus, trackLetter, trackName, trackOrder, trackRank } from "../src/tier-set.js";
 
 // Midnight S2 upgrade-track bonus ids.
 const CHAMP = 12835, HERO = 12843, MYTH = 12851, LAST_SEASON = 11111;
@@ -448,7 +448,9 @@ test("the Myth band covers the whole track, not just its first six ranks", () =>
   assert.equal(trackName({ bonusList: [12856], itemLevel: 341 }), "Myth");
   // Myth 6/6 still reads as rank 6 — the denominator changed, not the rank.
   assert.equal(trackRank({ bonusList: [12854], itemLevel: 334 }), 6);
-  assert.equal(TRACK_RANKS, 9, "ranks per track, for the badges");
+  // 334 is BiS, so the badge caps there: 341 and 344 come off the last mythic
+  // boss and are above the ceiling, not short of it.
+  assert.equal(BIS_RANK, 6, "the rank the board treats as done");
 });
 
 test("item level ranks a top-of-track item whose rank marker is unknown", () => {
