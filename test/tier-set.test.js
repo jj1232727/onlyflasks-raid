@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bonusForPieces, tierDifficultyValue, tierIdsForClass, tierRosterSummary, tierSetStatus, trackLetter, trackName, trackRank } from "../src/tier-set.js";
+import { TRACK_RANKS, bonusForPieces, tierDifficultyValue, tierIdsForClass, tierRosterSummary, tierSetStatus, trackLetter, trackName, trackOrder, trackRank } from "../src/tier-set.js";
 
 // Midnight S2 upgrade-track bonus ids.
 const CHAMP = 12835, HERO = 12843, MYTH = 12851, LAST_SEASON = 11111;
@@ -432,4 +432,53 @@ test("reachable never exceeds five even with a full bag", () => {
     charges: 5,
   });
   assert.equal(status.reachable, 5);
+});
+
+// Upgrade-track ranking past Myth 6/6.
+//
+// Every one of these is a real bonus id / item level pair taken from the
+// roster's equipped gear. They are here because the Myth band used to stop at
+// 12854, so the whole top of the track scored 0 — read as "no track", which
+// ranks below Champion. BiS coverage counted that as not owning the item, and
+// reported 129 of 317 mythic BiS slots filled where the true number was 210.
+test("the Myth band covers the whole track, not just its first six ranks", () => {
+  // 12856 is "Ascendant Venomforged: Myth" at 341 — above Myth 6/6 (334).
+  assert.equal(trackOrder({ bonusList: [12856], itemLevel: 341 }), 3);
+  assert.equal(trackRank({ bonusList: [12856], itemLevel: 341 }), 8, "Myth 8/9");
+  assert.equal(trackName({ bonusList: [12856], itemLevel: 341 }), "Myth");
+  // Myth 6/6 still reads as rank 6 — the denominator changed, not the rank.
+  assert.equal(trackRank({ bonusList: [12854], itemLevel: 334 }), 6);
+  assert.equal(TRACK_RANKS, 9, "ranks per track, for the badges");
+});
+
+test("item level ranks a top-of-track item whose rank marker is unknown", () => {
+  // The fully upgraded Mythic drop is marked 13848 and carries no 128xx rank,
+  // so the bands cannot see it. Hero tops out at 321 and Champion at 308, so
+  // 344 can only be Myth.
+  const top = { bonusList: [40, 13335, 13848], itemLevel: 344 };
+  assert.equal(trackOrder(top), 3);
+  assert.equal(trackName(top), "Myth");
+  assert.equal(trackRank(top), 0, "track known, rank not — callers print just the track");
+  assert.equal(trackLetter(top), "M");
+});
+
+test("13846 and 13847 are the Venomcursed affix, not rank markers", () => {
+  // They appear alongside 12854 at 334 and alongside 13848 at 344, so they
+  // cannot be ranks. The rank must still come from the 128xx id.
+  assert.equal(trackRank({ bonusList: [12854, 13846], itemLevel: 334 }), 6);
+  assert.equal(trackOrder({ bonusList: [13847, 13848], itemLevel: 344 }), 3);
+});
+
+test("the item-level backstop does not promote crafted gear or lower tracks", () => {
+  // Crafted gear has no upgrade track; it ranks on its crafting tier instead,
+  // and 12214 is the marker build-app-data uses for `crafted`. A 337 craft must
+  // not come back as Myth just because it clears 334.
+  assert.equal(trackOrder({ bonusList: [12214, 13751, 13836], itemLevel: 337 }), 0);
+  // Hero 6/6 is 321 and stays Hero, even though it outranks Myth 1/6 at 318.
+  assert.equal(trackOrder({ bonusList: [12846], itemLevel: 321 }), 2);
+  assert.equal(trackOrder({ bonusList: [12849], itemLevel: 318 }), 3);
+  // Last season's gear is below 334, so nothing promotes it.
+  assert.equal(trackOrder({ bonusList: [LAST_SEASON], itemLevel: 311 }), 0);
+  assert.equal(trackOrder({ bonusList: [], itemLevel: 0 }), 0);
+  assert.equal(trackOrder(null), 0);
 });

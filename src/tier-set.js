@@ -16,22 +16,55 @@ export const TIER_SLOT_KEY = { HEAD: "head", SHOULDER: "shoulder", CHEST: "chest
 const TRACK_NAMES = ["", "Champion", "Hero", "Myth"];
 
 // Upgrade-track bonus id bands for Midnight Season 2.
+//
+// The Myth band used to stop at 12854, because that was Myth 6/6 when the
+// season shipped. The track was then extended past rank 6, and anything above
+// it fell through every band and came back 0 — which does not mean "no track",
+// it means "worse than Champion". So a raider who had upgraded their BiS to the
+// top read as not owning it at all, and BiS coverage reported far less gear
+// than the roster actually had. Keep the bands wide enough for the whole track.
+const CHAMPION = [12833, 12838], HERO = [12841, 12846], MYTH = [12849, 12857];
+// Ranks per track, for the "Myth 6/9" badges. The track is nine ranks deep this
+// season; it was six when the bands above were first written.
+export const TRACK_RANKS = 9;
+// Crafted gear carries no upgrade track — it ranks on its own crafting tier, so
+// currentSeasonCraftOrder answers for it. 12214 is the marker build-app-data
+// uses for `crafted`, kept the same here so both agree on what crafted means.
+const CRAFTED_BONUS = 12214;
+// Myth 6/6 for this season. Hero tops out at 321 and Champion at 308, so
+// nothing below Myth can reach this — which makes item level a sound backstop
+// for a rank marker we have not seen before.
+//
+// It is needed because the top of the track does not always carry a 128xx id:
+// the fully upgraded Mythic drop (344) is marked 13848 instead, and the ids
+// around it (13846, 13847) are the Venomcursed affix rather than ranks — they
+// appear alongside 12854 at 334 and alongside 13848 at 344, so they cannot be
+// rank markers. Rather than invent a band from one observed id, read the item
+// level, which Blizzard always gives us and which cannot be mistaken.
+const MYTH_ITEM_LEVEL = 334;
+
+const inBand = (bonuses, [low, high]) => bonuses.some((id) => id >= low && id <= high);
+
 export const trackOrder = (item) => {
-  const bonuses = item?.bonusList || [];
-  if (bonuses.some((id) => id >= 12849 && id <= 12854)) return 3;
-  if (bonuses.some((id) => id >= 12841 && id <= 12846)) return 2;
-  if (bonuses.some((id) => id >= 12833 && id <= 12838)) return 1;
-  return 0;
+  const bonuses = (item?.bonusList || []).map(Number);
+  if (inBand(bonuses, MYTH)) return 3;
+  if (inBand(bonuses, HERO)) return 2;
+  if (inBand(bonuses, CHAMPION)) return 1;
+  if (bonuses.includes(CRAFTED_BONUS)) return 0;
+  return (item?.itemLevel || 0) >= MYTH_ITEM_LEVEL ? 3 : 0;
 };
 export const trackName = (item) => TRACK_NAMES[trackOrder(item)];
 // Compact badge for the slot chips: C / H / M, or — for off-season and empty.
 export const trackLetter = (item) => TRACK_NAMES[trackOrder(item)]?.[0] || "—";
+// 0 when the track is known but the rank is not — an item the item-level
+// backstop placed on the Myth track carries no rank id to read. Callers show
+// the track on its own rather than printing "Myth 0/9".
 export const trackRank = (item) => {
-  const bonus = (item?.bonusList || []).find(
-    (id) => (id >= 12833 && id <= 12838) || (id >= 12841 && id <= 12846) || (id >= 12849 && id <= 12854),
-  );
+  const bonus = (item?.bonusList || [])
+    .map(Number)
+    .find((id) => [CHAMPION, HERO, MYTH].some(([low, high]) => id >= low && id <= high));
   if (!bonus) return 0;
-  return bonus >= 12849 ? bonus - 12848 : bonus >= 12841 ? bonus - 12840 : bonus - 12832;
+  return bonus >= MYTH[0] ? bonus - (MYTH[0] - 1) : bonus >= HERO[0] ? bonus - (HERO[0] - 1) : bonus - (CHAMPION[0] - 1);
 };
 
 export const bonusForPieces = (pieces) => (pieces >= 4 ? 4 : pieces >= 2 ? 2 : 0);

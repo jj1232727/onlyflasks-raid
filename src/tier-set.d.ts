@@ -1,9 +1,11 @@
 export declare const TIER_SLOTS: string[];
 export declare const TIER_SLOT_KEY: Record<string, string>;
-export declare const trackOrder: (item?: { bonusList?: number[] } | null) => number;
-export declare const trackName: (item?: { bonusList?: number[] } | null) => string;
-export declare const trackLetter: (item?: { bonusList?: number[] } | null) => string;
-export declare const trackRank: (item?: { bonusList?: number[] } | null) => number;
+export declare const TRACK_RANKS: number;
+type TrackItem = { bonusList?: number[]; itemLevel?: number };
+export declare const trackOrder: (item?: TrackItem | null) => number;
+export declare const trackName: (item?: TrackItem | null) => string;
+export declare const trackLetter: (item?: TrackItem | null) => string;
+export declare const trackRank: (item?: TrackItem | null) => number;
 export declare const bonusForPieces: (pieces: number) => number;
 export declare function tierIdsForClass(
   tierItemsBySlot: any,

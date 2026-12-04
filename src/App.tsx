@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { isBeforeReset, lastWeeklyReset, simStatus, simTimestamps } from "./raid-week.js";
 import {
+  TRACK_RANKS,
   tierIdsForClass,
   tierRosterSummary,
   tierSetStatus,
@@ -323,6 +324,16 @@ const currentSeasonCraftOrder = (item?: Item) => {
   if (bonuses.includes(13751)) return 1;
   return 0;
 };
+// "Myth 6/9", or just "Myth" when the item is on a track whose rank we cannot
+// read — the top of the track is marked by an id outside the rank bands, so
+// trackOrder places it by item level and there is no rank to print. The
+// denominator was hardcoded to 6 here, which went stale when the track grew.
+const trackBadge = (item?: Item) => {
+  const track = currentSeasonTrackName(item);
+  if (!track) return "";
+  const rank = currentSeasonTrackRank(item);
+  return rank ? `${track} ${rank}/${TRACK_RANKS}` : track;
+};
 const inferredRole = (c: Raider) =>
   c.role === "Tank" ? "Tank" : c.role === "Heal" ? "Healer" : "DPS";
 const roleGlyph = (c: Raider) =>
@@ -472,6 +483,9 @@ const catalystStatsMatch = (equippedItem?: Item, desiredBase?: Item) => {
     ([key, ratio]) => Math.abs((actual.get(key) || 0) - ratio) <= 0.06,
   );
 };
+// The difficulty we are asking about, as a track ordinal. This reads the target
+// side — the "Myth" / "Hero" / "Champion" label for the selected difficulty —
+// not an equipped item.
 const trackValue = (track?: string) => {
   const value = norm(track);
   return value.includes("myth")
@@ -493,8 +507,14 @@ const targetSatisfiedAtTrack = (
     base = target.sourceItemId
       ? c.equipment.find((item) => +item.itemId === Number(target.sourceItemId))
       : undefined;
-  if (base && trackValue(base.track) >= required) return true;
-  if (!exact || trackValue(exact.track) < required) return false;
+  // Rank the equipped copy off its bonus ids, not off `item.track`. That field
+  // comes from a Wowhead tooltip, and Wowhead has no upgrade line at all for
+  // the top of this season's track: every 344 item and the 341 "Ascendant
+  // Venomforged" ones resolve to null, which scored them below Champion and
+  // hid the fact that the raider already had the item. The bonus ids are on the
+  // item itself, so this agrees with the overview instead of contradicting it.
+  if (base && currentSeasonTrackOrder(base) >= required) return true;
+  if (!exact || currentSeasonTrackOrder(exact) < required) return false;
   if (!target.catalyst) return true;
   const desiredBase = data.seasonLoot?.items.find(
     (item) => +item.itemId === Number(target.sourceItemId),
@@ -771,9 +791,8 @@ function TierResourceSnapshot({ info, visuals, icons = {}, compact = false }: { 
         {choices.length === 0 && <span className="vault-empty">No reward choices unlocked this week.</span>}
         {choices.map(({ item, kind }, index) => {
           const visual = { ...item, ...(visuals.get(+item.itemId) || {}), icon: visuals.get(+item.itemId)?.icon || item.icon || icons[String(item.itemId)], bonusList: item.bonusList, itemLevel: item.itemLevel },
-            track = currentSeasonTrackName(item), rank = currentSeasonTrackRank(item),
             badge = kind === "tier" ? "TIER" : kind === "catalyst" ? "↻" : "",
-            detail = [visual.itemLevel ? `${visual.itemLevel} ilvl` : "", track ? `${track} ${rank}/6` : "", badge].filter(Boolean).join(" · ");
+            detail = [visual.itemLevel ? `${visual.itemLevel} ilvl` : "", trackBadge(item), badge].filter(Boolean).join(" · ");
           return <div className={kind === "tier" ? "exact" : kind} key={`${item.itemId}-${index}`} title={`${visual.name}\n${detail}\n${kind === "tier" ? "Exact tier option" : kind === "catalyst" ? "Can be catalyzed into tier" : "Vault reward choice"}`}>
             <WowItem item={visual} size={compact ? 32 : 38} />
             <span><strong>{visual.name}</strong><small>{detail || "—"}</small></span>
@@ -785,10 +804,9 @@ function TierResourceSnapshot({ info, visuals, icons = {}, compact = false }: { 
           <b>BAGS</b>
           {bagged.map(({ item, kind }, index) => {
             const visual = { ...item, ...(visuals.get(+item.itemId) || {}), icon: visuals.get(+item.itemId)?.icon || item.icon || icons[String(item.itemId)], bonusList: item.bonusList, itemLevel: item.itemLevel },
-              track = currentSeasonTrackName(item), rank = currentSeasonTrackRank(item),
               detail = [
                 slot(item.slot)[0] + slot(item.slot).slice(1).toLowerCase(),
-                track ? `${track} ${rank}/6` : "",
+                trackBadge(item),
                 kind === "tier" ? "EQUIP IT" : "↻ BASE",
               ].filter(Boolean).join(" · ");
             return (
@@ -2567,7 +2585,7 @@ export default function App() {
                                   track = craftedIlvl
                                     ? `Crafted · ${craftedIlvl} ilvl · ${craftedReady}`
                                     : seasonTrack
-                                    ? `${seasonTrack} ${current?.trackRank || ""}`.trim()
+                                    ? trackBadge(current)
                                     : current
                                       ? `${current.track || "Untracked"} · previous season / no current-season upgrade marker`
                                       : "No item detected in this slot",
@@ -4228,7 +4246,7 @@ export default function App() {
                                     </a>
                                     <em>
                                       {piece.itemLevel}
-                                      {piece.track ? ` · ${piece.track} ${piece.trackRank || ""}` : ""}
+                                      {trackBadge(piece) ? ` · ${trackBadge(piece)}` : ""}
                                     </em>
                                   </span>
                                 ))}
