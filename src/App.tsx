@@ -37,6 +37,7 @@ import {
   norm,
   slot,
 } from "./gear-slots.js";
+import { appearanceCopy, statsMatch as catalystStatsMatch } from "./catalyst.js";
 import { playedSpec, simmedSpecsOf } from "./loot-specs.js";
 import { classIds, droptimizerPayload, raidbotDifficulty, simcValue, specIds } from "./raidbots.js";
 import { qeReportId, qeReportSummary, qeReportUrl } from "./qe-report.js";
@@ -355,6 +356,7 @@ const slotMark = (entry: {
   exact: boolean;
   suboptimal: boolean;
   catalystReady: boolean;
+  appearance?: boolean;
   craftOrder: number;
   current?: Item;
 }): SlotMark => {
@@ -363,7 +365,11 @@ const slotMark = (entry: {
   if (entry.state === "missing") return { tone: "missing", glyph: "✕" };
   // At the ceiling: the exact item on the Myth track, or a craft at its top
   // tier. Above the ceiling counts too — trackOrder puts 341 and 344 on Myth.
-  if (entry.exact && (entry.state === "myth" || (entry.state === "crafted" && entry.craftOrder === 3)))
+  //
+  // `appearance` is the same thing wearing a set skin, so it ticks too. It gets
+  // no mark of its own: for a loot call it means exactly what a tick means, and
+  // the tooltip says which it is.
+  if ((entry.exact || entry.appearance) && (entry.state === "myth" || (entry.state === "crafted" && entry.craftOrder === 3)))
     return { tone: "have", glyph: "✓" };
   // Owned, but not the copy they want yet. The glyph says how far off it is, so
   // "needs one more difficulty" is distinguishable from "needs a re-craft".
@@ -496,31 +502,6 @@ const itemEligibleForSpec = (item: Item, c: Raider, spec: string) => {
   return true;
 };
 
-const catalystStatsMatch = (equippedItem?: Item, desiredBase?: Item) => {
-  const profile = (item?: Item) => {
-    const stats = (item?.secondaryStats || []).filter((stat) => stat.value > 0),
-      total = stats.reduce((sum, stat) => sum + stat.value, 0);
-    return total
-      ? new Map(
-          stats.map((stat) => [
-            stat.type.replace(/_RATING$/u, ""),
-            stat.value / total,
-          ]),
-        )
-      : null;
-  };
-  const actual = profile(equippedItem),
-    desired = profile(desiredBase);
-  if (!actual || !desired) return null;
-  if (
-    actual.size !== desired.size ||
-    [...desired.keys()].some((key) => !actual.has(key))
-  )
-    return false;
-  return [...desired].every(
-    ([key, ratio]) => Math.abs((actual.get(key) || 0) - ratio) <= 0.06,
-  );
-};
 // The difficulty we are asking about, as a track ordinal. This reads the target
 // side — the "Myth" / "Hero" / "Champion" label for the selected difficulty —
 // not an equipped item.
@@ -533,6 +514,34 @@ const trackValue = (track?: string) => {
       : value.includes("champion")
         ? 1
         : 0;
+};
+// Stats for a wishlist target, by item id.
+//
+// A saved wishlist is a trimmed copy - itemId, name, slot, drop, crafted, icon
+// and nothing else - so a target that came from one carries no stats at all.
+// Reading them off the target would have made this whole check a no-op for
+// everyone who has saved a wishlist, which is most of the roster and was the
+// raider who reported the problem. Look them up in the canonical lists instead.
+const statsCache = new WeakMap<Data, Map<number, Item["secondaryStats"]>>();
+const targetStats = (data: Data, target: Item) => {
+  if ((target.secondaryStats || []).some((stat) => stat.value > 0)) return target.secondaryStats;
+  let index = statsCache.get(data);
+  if (!index) {
+    index = new Map();
+    for (const item of [
+      ...Object.values(data.bis?.lists || {}).flatMap((list: any) => list.items || []),
+      ...(data.seasonLoot?.items || []),
+    ]) {
+      if (!index.has(+item.itemId) && (item.secondaryStats || []).some((stat: any) => stat.value > 0))
+        index.set(+item.itemId, item.secondaryStats);
+    }
+    statsCache.set(data, index);
+  }
+  return index.get(+target.itemId);
+};
+const wearsItAsAppearance = (data: Data, c: Raider, target: Item, required: number) => {
+  const worn = appearanceCopy(c, target, targetStats(data, target));
+  return Boolean(worn && currentSeasonTrackOrder(worn) >= required);
 };
 const targetSatisfiedAtTrack = (
   data: Data,
@@ -552,6 +561,7 @@ const targetSatisfiedAtTrack = (
   // hid the fact that the raider already had the item. The bonus ids are on the
   // item itself, so this agrees with the overview instead of contradicting it.
   if (base && currentSeasonTrackOrder(base) >= required) return true;
+  if (!exact && wearsItAsAppearance(data, c, target, required)) return true;
   if (!exact || currentSeasonTrackOrder(exact) < required) return false;
   if (!target.catalyst) return true;
   const desiredBase = data.seasonLoot?.items.find(
@@ -1232,6 +1242,8 @@ function targetSatisfactionReason(data: Data, c: Raider, entry: any, selectedDif
   const
     currentOrder = currentSeasonTrackOrder(entry.current);
   if (entry.exact && !entry.suboptimal && currentOrder >= required) return "bis";
+  // Converted for the look. It is the BiS item, so it answers like one.
+  if (entry.appearance && currentOrder >= required) return "bis";
   if (!entry.exact && currentOrder > required) return "higher";
   if (!entry.inRaid) return null;
   const simulatedGain = simFor(data, c, entry.source.item, entry.source.raidBoss, selectedDifficulty, selectedSpec);
@@ -2254,7 +2266,13 @@ export default function App() {
             base = c.equipment.find(
               (item) => +item.itemId === Number(target.sourceItemId),
             ),
-            current = exact || (target.catalyst ? base : undefined),
+            // Converted for the look rather than lost: in a non-tier slot the
+            // Catalyst keeps the stats and changes only the appearance, so the
+            // BiS item is still being worn under a different id. Treated as the
+            // current item so the track bars, the badge and the readiness count
+            // all agree that the slot is handled.
+            appearanceWorn = exact || base ? undefined : appearanceCopy(c, target, targetStats(data, target)),
+            current = exact || (target.catalyst ? base : undefined) || appearanceWorn,
             desiredBase = data.seasonLoot?.items.find(
               (item) => +item.itemId === Number(target.sourceItemId),
             ),
@@ -2286,6 +2304,7 @@ export default function App() {
               current: current || slotCurrent,
               state,
               catalystReady: Boolean(!exact && base && target.catalyst),
+              appearance: Boolean(appearanceWorn),
               catalystStatMatch,
               suboptimal: Boolean(
                 exact && target.catalyst && catalystStatMatch === false,
@@ -2599,6 +2618,7 @@ export default function App() {
                                   current,
                                   state,
                                   catalystReady,
+                                  appearance,
                                   suboptimal,
                                   exact,
                                 },
@@ -2630,8 +2650,10 @@ export default function App() {
                                         ? `Catalyst base equipped · ${track}`
                                         : suboptimal
                                           ? `Tier equipped with suboptimal retained stats · ${track}`
+                                        : appearance
+                                          ? `BiS item worn, catalyzed to the set appearance · ${current?.name} · ${track}`
                                         : `Exact BiS equipped · ${track}`,
-                                  mark = slotMark({ state, exact, suboptimal, catalystReady, craftOrder, current });
+                                  mark = slotMark({ state, exact, suboptimal, catalystReady, appearance, craftOrder, current });
                                 return (
                                   <div
                                     className="overview-pair"
