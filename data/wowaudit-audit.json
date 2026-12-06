@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T01:24:18.073Z",
+  "fetchedAt": "2026-12-06T09:46:35.153Z",
   "periodInfo": {
     "current_period": 1092,
     "current_season": {
@@ -905,6 +905,14 @@
           {
             "level": 18,
             "dungeon": 249
+          },
+          {
+            "level": 17,
+            "dungeon": 586
+          },
+          {
+            "level": 18,
+            "dungeon": 584
           }
         ],
         "world_quests_done": 0,
@@ -1122,7 +1130,16 @@
       "name": "Tazendruid",
       "realm": "Wyrmrest Accord",
       "data": {
-        "dungeons_done": [],
+        "dungeons_done": [
+          {
+            "level": 19,
+            "dungeon": 399
+          },
+          {
+            "level": 20,
+            "dungeon": 250
+          }
+        ],
         "world_quests_done": 0,
         "regular_mythic_dungeons_done": 0,
         "vault_options": {
@@ -1132,7 +1149,7 @@
             "option_3": null
           },
           "dungeons": {
-            "option_1": null,
+            "option_1": 318,
             "option_2": null,
             "option_3": null
           },
