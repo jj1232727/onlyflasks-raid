@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T18:27:25.698Z",
+  "fetchedAt": "2026-12-07T01:40:54.111Z",
   "periodInfo": {
     "current_period": 1092,
     "current_season": {
@@ -1193,9 +1193,14 @@
       "name": "Sneakyninya",
       "realm": "Area 52",
       "data": {
-        "dungeons_done": [],
+        "dungeons_done": [
+          {
+            "level": 13,
+            "dungeon": 588
+          }
+        ],
         "world_quests_done": 0,
-        "regular_mythic_dungeons_done": 0,
+        "regular_mythic_dungeons_done": 1,
         "vault_options": {
           "raids": {
             "option_1": null,
@@ -1203,12 +1208,12 @@
             "option_3": null
           },
           "dungeons": {
-            "option_1": null,
+            "option_1": 318,
             "option_2": null,
             "option_3": null
           },
           "world": {
-            "option_1": null,
+            "option_1": 272,
             "option_2": null,
             "option_3": null
           }
