@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T01:06:22.284Z",
+  "fetchedAt": "2026-12-08T12:43:08.138Z",
   "periodInfo": {
     "current_period": 1092,
     "current_season": {
@@ -819,9 +819,9 @@
             "option_3": null
           },
           "world": {
-            "option_1": null,
-            "option_2": null,
-            "option_3": null
+            "option_1": 272,
+            "option_2": 272,
+            "option_3": 272
           }
         }
       }
@@ -1138,10 +1138,18 @@
           {
             "level": 20,
             "dungeon": 250
+          },
+          {
+            "level": 18,
+            "dungeon": 588
+          },
+          {
+            "level": 19,
+            "dungeon": 399
           }
         ],
         "world_quests_done": 2,
-        "regular_mythic_dungeons_done": 2,
+        "regular_mythic_dungeons_done": 3,
         "vault_options": {
           "raids": {
             "option_1": 334,
@@ -1150,7 +1158,7 @@
           },
           "dungeons": {
             "option_1": 318,
-            "option_2": null,
+            "option_2": 318,
             "option_3": null
           },
           "world": {
@@ -1203,7 +1211,7 @@
         "regular_mythic_dungeons_done": 1,
         "vault_options": {
           "raids": {
-            "option_1": null,
+            "option_1": 334,
             "option_2": null,
             "option_3": null
           },
@@ -1360,9 +1368,14 @@
       "name": "Orchuntarded",
       "realm": "Tichondrius",
       "data": {
-        "dungeons_done": [],
+        "dungeons_done": [
+          {
+            "level": 19,
+            "dungeon": 399
+          }
+        ],
         "world_quests_done": 0,
-        "regular_mythic_dungeons_done": 0,
+        "regular_mythic_dungeons_done": 1,
         "vault_options": {
           "raids": {
             "option_1": 334,
@@ -1370,7 +1383,7 @@
             "option_3": null
           },
           "dungeons": {
-            "option_1": null,
+            "option_1": 318,
             "option_2": null,
             "option_3": null
           },
