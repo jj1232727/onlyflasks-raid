@@ -225,6 +225,45 @@
       "wish_value": null
     },
     {
+      "id": 1448235453,
+      "rclootcouncil_id": "1797564814-45",
+      "source": "rclootcouncil",
+      "item_id": 268196,
+      "name": "Venom-Slashed Scuteward",
+      "icon": "inv_shield_1h_ulatek_d_01",
+      "slot": "Off_hand",
+      "quality": "epic",
+      "character_id": 4370862,
+      "awarded_by_character_id": null,
+      "awarded_by_name": null,
+      "awarded_at": "2026-12-17T19:32:00.000Z",
+      "difficulty": "heroic",
+      "discarded": true,
+      "response_type": {
+        "id": 87943,
+        "name": "Personal Loot - Non tradeable",
+        "rgba": "rgba(255,153,0,1.0)",
+        "excluded": false,
+        "propagated_to": {
+          "id": 87942,
+          "name": "Other",
+          "rgba": "rgba(127, 127, 127, 1)",
+          "excluded": false
+        }
+      },
+      "bonus_ids": [
+        "6652",
+        "13334",
+        "12842",
+        "11215"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1445736870,
       "rclootcouncil_id": "1797564821-46",
       "source": "rclootcouncil",
@@ -254,45 +293,6 @@
       "bonus_ids": [
         "6652",
         "13662",
-        "13334",
-        "12842",
-        "11215"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1448235453,
-      "rclootcouncil_id": "1797564814-45",
-      "source": "rclootcouncil",
-      "item_id": 268196,
-      "name": "Venom-Slashed Scuteward",
-      "icon": "inv_shield_1h_ulatek_d_01",
-      "slot": "Off_hand",
-      "quality": "epic",
-      "character_id": 4370862,
-      "awarded_by_character_id": null,
-      "awarded_by_name": null,
-      "awarded_at": "2026-12-17T19:32:00.000Z",
-      "difficulty": "heroic",
-      "discarded": true,
-      "response_type": {
-        "id": 87943,
-        "name": "Personal Loot - Non tradeable",
-        "rgba": "rgba(255,153,0,1.0)",
-        "excluded": false,
-        "propagated_to": {
-          "id": 87942,
-          "name": "Other",
-          "rgba": "rgba(127, 127, 127, 1)",
-          "excluded": false
-        }
-      },
-      "bonus_ids": [
-        "6652",
         "13334",
         "12842",
         "11215"
@@ -361,15 +361,15 @@
       "wish_value": null
     },
     {
-      "id": 1445736763,
-      "rclootcouncil_id": "1797563886-42",
+      "id": 1445736840,
+      "rclootcouncil_id": "1797563868-39",
       "source": "rclootcouncil",
-      "item_id": 271092,
-      "name": "Jan'thrazet, the Soul Fang",
-      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
-      "slot": "One_hand",
+      "item_id": 271878,
+      "name": "Chausses of Unbound Rancor",
+      "icon": "inv_pant_plate_raiddeathknightulatek_d_01",
+      "slot": "Legs",
       "quality": "epic",
-      "character_id": 4983738,
+      "character_id": 5121174,
       "awarded_by_character_id": 10581386,
       "awarded_by_name": "Orchuntarded-Tichondrius",
       "awarded_at": "2026-12-17T19:17:00.000Z",
@@ -384,35 +384,27 @@
       },
       "bonus_ids": [
         "6652",
+        "13662",
         "13335",
-        "13848"
+        "13848",
+        "13708"
       ],
       "old_items": [
         {
-          "item_id": 271092,
+          "item_id": 271473,
           "bonus_ids": [
-            "6652",
             "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 237840,
-          "bonus_ids": [
-            "12214",
-            "13852",
-            "12497",
-            "13751",
-            "14001",
-            "13771",
-            "8960",
-            "8791",
-            "13836"
+            "6652",
+            "13708",
+            "12854",
+            "13693",
+            "13698",
+            "1587"
           ]
         }
       ],
       "same_response_amount": 2,
-      "note": "b i s ",
+      "note": "BIS",
       "wish_data": [],
       "wish_value": null
     },
@@ -469,15 +461,15 @@
       "wish_value": null
     },
     {
-      "id": 1445736840,
-      "rclootcouncil_id": "1797563868-39",
+      "id": 1445736763,
+      "rclootcouncil_id": "1797563886-42",
       "source": "rclootcouncil",
-      "item_id": 271878,
-      "name": "Chausses of Unbound Rancor",
-      "icon": "inv_pant_plate_raiddeathknightulatek_d_01",
-      "slot": "Legs",
+      "item_id": 271092,
+      "name": "Jan'thrazet, the Soul Fang",
+      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
+      "slot": "One_hand",
       "quality": "epic",
-      "character_id": 5121174,
+      "character_id": 4983738,
       "awarded_by_character_id": 10581386,
       "awarded_by_name": "Orchuntarded-Tichondrius",
       "awarded_at": "2026-12-17T19:17:00.000Z",
@@ -492,27 +484,35 @@
       },
       "bonus_ids": [
         "6652",
-        "13662",
         "13335",
-        "13848",
-        "13708"
+        "13848"
       ],
       "old_items": [
         {
-          "item_id": 271473,
+          "item_id": 271092,
           "bonus_ids": [
-            "13334",
             "6652",
-            "13708",
-            "12854",
-            "13693",
-            "13698",
-            "1587"
+            "13334",
+            "12856"
+          ]
+        },
+        {
+          "item_id": 237840,
+          "bonus_ids": [
+            "12214",
+            "13852",
+            "12497",
+            "13751",
+            "14001",
+            "13771",
+            "8960",
+            "8791",
+            "13836"
           ]
         }
       ],
       "same_response_amount": 2,
-      "note": "BIS",
+      "note": "b i s ",
       "wish_data": [],
       "wish_value": null
     },
@@ -606,41 +606,6 @@
       "wish_value": null
     },
     {
-      "id": 1445736762,
-      "rclootcouncil_id": "1797563686-35",
-      "source": "rclootcouncil",
-      "item_id": 268265,
-      "name": "Aqirbane Reliquary",
-      "icon": "inv_121_jewelry_neck03_green",
-      "slot": "Neck",
-      "quality": "epic",
-      "character_id": 4983738,
-      "awarded_by_character_id": 4983738,
-      "awarded_by_name": "Squidward-BurningBlade",
-      "awarded_at": "2026-12-17T19:14:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13668",
-        "13335",
-        "13848",
-        "13987"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
       "id": 1445736938,
       "rclootcouncil_id": "1797563689-36",
       "source": "rclootcouncil",
@@ -676,6 +641,76 @@
       "wish_value": null
     },
     {
+      "id": 1445736762,
+      "rclootcouncil_id": "1797563686-35",
+      "source": "rclootcouncil",
+      "item_id": 268265,
+      "name": "Aqirbane Reliquary",
+      "icon": "inv_121_jewelry_neck03_green",
+      "slot": "Neck",
+      "quality": "epic",
+      "character_id": 4983738,
+      "awarded_by_character_id": 4983738,
+      "awarded_by_name": "Squidward-BurningBlade",
+      "awarded_at": "2026-12-17T19:14:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13668",
+        "13335",
+        "13848",
+        "13987"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1445736919,
+      "rclootcouncil_id": "1797563648-28",
+      "source": "rclootcouncil",
+      "item_id": 268265,
+      "name": "Aqirbane Reliquary",
+      "icon": "inv_121_jewelry_neck03_green",
+      "slot": "Neck",
+      "quality": "epic",
+      "character_id": 4669066,
+      "awarded_by_character_id": 4669066,
+      "awarded_by_name": "Nóva-Hyjal",
+      "awarded_at": "2026-12-17T19:13:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13668",
+        "13335",
+        "13848",
+        "13987"
+      ],
+      "old_items": [],
+      "same_response_amount": null,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1445736776,
       "rclootcouncil_id": "1797563674-32",
       "source": "rclootcouncil",
@@ -704,184 +739,6 @@
       ],
       "old_items": [],
       "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1445736817,
-      "rclootcouncil_id": "1797563659-30",
-      "source": "rclootcouncil",
-      "item_id": 270168,
-      "name": "Font of Venomous Rage",
-      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 7422636,
-      "awarded_by_character_id": 7422636,
-      "awarded_by_name": "Aerenn-Zul'jin",
-      "awarded_at": "2026-12-17T19:13:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1445736883,
-      "rclootcouncil_id": "1797563660-31",
-      "source": "rclootcouncil",
-      "item_id": 270175,
-      "name": "Voracious Heart of Ula'tek",
-      "icon": "inv_121_trinket_raid_ulatek_heart",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 10581386,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-17T19:13:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [
-        {
-          "value": 813,
-          "spec_name": "Beast Mastery",
-          "spec_icon": "ability_hunter_bestialdiscipline"
-        },
-        {
-          "value": 2981,
-          "spec_name": "Marksmanship",
-          "spec_icon": "ability_hunter_focusedaim"
-        }
-      ],
-      "wish_value": 1897
-    },
-    {
-      "id": 1445736748,
-      "rclootcouncil_id": "1797563647-27",
-      "source": "rclootcouncil",
-      "item_id": 270168,
-      "name": "Font of Venomous Rage",
-      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 8958229,
-      "awarded_by_character_id": 8958229,
-      "awarded_by_name": "Brigdèss-Proudmoore",
-      "awarded_at": "2026-12-17T19:13:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": null,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1445736907,
-      "rclootcouncil_id": "1797563644-23",
-      "source": "rclootcouncil",
-      "item_id": 268265,
-      "name": "Aqirbane Reliquary",
-      "icon": "inv_121_jewelry_neck03_green",
-      "slot": "Neck",
-      "quality": "epic",
-      "character_id": 4826470,
-      "awarded_by_character_id": 4826470,
-      "awarded_by_name": "Mubyoshii-Area52",
-      "awarded_at": "2026-12-17T19:13:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13668",
-        "13335",
-        "13848",
-        "13987"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1445736839,
-      "rclootcouncil_id": "1797563651-29",
-      "source": "rclootcouncil",
-      "item_id": 270175,
-      "name": "Voracious Heart of Ula'tek",
-      "icon": "inv_121_trinket_raid_ulatek_heart",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 5121174,
-      "awarded_by_character_id": 5121174,
-      "awarded_by_name": "Darkdrpepper-Area52",
-      "awarded_at": "2026-12-17T19:13:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": null,
       "note": "",
       "wish_data": [],
       "wish_value": null
@@ -953,6 +810,39 @@
       "wish_value": null
     },
     {
+      "id": 1445736748,
+      "rclootcouncil_id": "1797563647-27",
+      "source": "rclootcouncil",
+      "item_id": 270168,
+      "name": "Font of Venomous Rage",
+      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 8958229,
+      "awarded_by_character_id": 8958229,
+      "awarded_by_name": "Brigdèss-Proudmoore",
+      "awarded_at": "2026-12-17T19:13:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": null,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1448235463,
       "rclootcouncil_id": "1797563646-26",
       "source": "rclootcouncil",
@@ -979,6 +869,72 @@
         "13335",
         "13848",
         "13846"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1445736839,
+      "rclootcouncil_id": "1797563651-29",
+      "source": "rclootcouncil",
+      "item_id": 270175,
+      "name": "Voracious Heart of Ula'tek",
+      "icon": "inv_121_trinket_raid_ulatek_heart",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 5121174,
+      "awarded_by_character_id": 5121174,
+      "awarded_by_name": "Darkdrpepper-Area52",
+      "awarded_at": "2026-12-17T19:13:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": null,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1445736817,
+      "rclootcouncil_id": "1797563659-30",
+      "source": "rclootcouncil",
+      "item_id": 270168,
+      "name": "Font of Venomous Rage",
+      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 7422636,
+      "awarded_by_character_id": 7422636,
+      "awarded_by_name": "Aerenn-Zul'jin",
+      "awarded_at": "2026-12-17T19:13:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
       ],
       "old_items": [],
       "same_response_amount": 0,
@@ -1021,17 +977,61 @@
       "wish_value": null
     },
     {
-      "id": 1445736919,
-      "rclootcouncil_id": "1797563648-28",
+      "id": 1445736883,
+      "rclootcouncil_id": "1797563660-31",
+      "source": "rclootcouncil",
+      "item_id": 270175,
+      "name": "Voracious Heart of Ula'tek",
+      "icon": "inv_121_trinket_raid_ulatek_heart",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 10581386,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-17T19:13:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [
+        {
+          "value": 813,
+          "spec_name": "Beast Mastery",
+          "spec_icon": "ability_hunter_bestialdiscipline"
+        },
+        {
+          "value": 2981,
+          "spec_name": "Marksmanship",
+          "spec_icon": "ability_hunter_focusedaim"
+        }
+      ],
+      "wish_value": 1897
+    },
+    {
+      "id": 1445736907,
+      "rclootcouncil_id": "1797563644-23",
       "source": "rclootcouncil",
       "item_id": 268265,
       "name": "Aqirbane Reliquary",
       "icon": "inv_121_jewelry_neck03_green",
       "slot": "Neck",
       "quality": "epic",
-      "character_id": 4669066,
-      "awarded_by_character_id": 4669066,
-      "awarded_by_name": "Nóva-Hyjal",
+      "character_id": 4826470,
+      "awarded_by_character_id": 4826470,
+      "awarded_by_name": "Mubyoshii-Area52",
       "awarded_at": "2026-12-17T19:13:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -1050,7 +1050,7 @@
         "13987"
       ],
       "old_items": [],
-      "same_response_amount": null,
+      "same_response_amount": 0,
       "note": "",
       "wish_data": [],
       "wish_value": null
@@ -1101,51 +1101,6 @@
       "wish_value": null
     },
     {
-      "id": 1445736761,
-      "rclootcouncil_id": "1797560624-20",
-      "source": "rclootcouncil",
-      "item_id": 268225,
-      "name": "Coiled Hex Legguards",
-      "icon": "inv_pant_leather_raidmonkulatek_d_01",
-      "slot": "Legs",
-      "quality": "epic",
-      "character_id": 4983738,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-17T18:23:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87957,
-        "name": "BIS",
-        "rgba": "rgba(0,255,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
-        "13335",
-        "13848"
-      ],
-      "old_items": [
-        {
-          "item_id": 271536,
-          "bonus_ids": [
-            "13335",
-            "13693",
-            "6652",
-            "13698",
-            "12854"
-          ]
-        }
-      ],
-      "same_response_amount": 3,
-      "note": "nice pants",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
       "id": 1445736803,
       "rclootcouncil_id": "1797560621-19",
       "source": "rclootcouncil",
@@ -1189,6 +1144,51 @@
       ],
       "same_response_amount": 6,
       "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1445736761,
+      "rclootcouncil_id": "1797560624-20",
+      "source": "rclootcouncil",
+      "item_id": 268225,
+      "name": "Coiled Hex Legguards",
+      "icon": "inv_pant_leather_raidmonkulatek_d_01",
+      "slot": "Legs",
+      "quality": "epic",
+      "character_id": 4983738,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-17T18:23:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87957,
+        "name": "BIS",
+        "rgba": "rgba(0,255,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13662",
+        "13335",
+        "13848"
+      ],
+      "old_items": [
+        {
+          "item_id": 271536,
+          "bonus_ids": [
+            "13335",
+            "13693",
+            "6652",
+            "13698",
+            "12854"
+          ]
+        }
+      ],
+      "same_response_amount": 3,
+      "note": "nice pants",
       "wish_data": [],
       "wish_value": null
     },
@@ -1639,6 +1639,50 @@
       "wish_value": null
     },
     {
+      "id": 1445647746,
+      "rclootcouncil_id": "1797556196-1",
+      "source": "rclootcouncil",
+      "item_id": 268248,
+      "name": "Amani Summoning Shawl",
+      "icon": "inv_cape_leather_raidmonkulatek_d_01",
+      "slot": "Back",
+      "quality": "epic",
+      "character_id": 4618046,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-17T17:08:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87940,
+        "name": "Upgrade",
+        "rgba": "rgba(255,127,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "41",
+        "13662",
+        "13335",
+        "12849"
+      ],
+      "old_items": [
+        {
+          "item_id": 268248,
+          "bonus_ids": [
+            "6652",
+            "13662",
+            "13335",
+            "12854"
+          ]
+        }
+      ],
+      "same_response_amount": 0,
+      "note": "tert",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1445647883,
       "rclootcouncil_id": "1797556199-2",
       "source": "rclootcouncil",
@@ -1687,100 +1731,6 @@
         }
       ],
       "wish_value": 680
-    },
-    {
-      "id": 1445647746,
-      "rclootcouncil_id": "1797556196-1",
-      "source": "rclootcouncil",
-      "item_id": 268248,
-      "name": "Amani Summoning Shawl",
-      "icon": "inv_cape_leather_raidmonkulatek_d_01",
-      "slot": "Back",
-      "quality": "epic",
-      "character_id": 4618046,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-17T17:08:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87940,
-        "name": "Upgrade",
-        "rgba": "rgba(255,127,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "41",
-        "13662",
-        "13335",
-        "12849"
-      ],
-      "old_items": [
-        {
-          "item_id": 268248,
-          "bonus_ids": [
-            "6652",
-            "13662",
-            "13335",
-            "12854"
-          ]
-        }
-      ],
-      "same_response_amount": 0,
-      "note": "tert",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1445647849,
-      "rclootcouncil_id": "1797556203-3",
-      "source": "rclootcouncil",
-      "item_id": 268203,
-      "name": "Hexing Spiritrender",
-      "icon": "inv_knife_1h_ulatek_d_02",
-      "slot": "One_hand",
-      "quality": "epic",
-      "character_id": 4826470,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-17T17:08:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87938,
-        "name": "Transmog",
-        "rgba": "rgba(142,30,178,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "12849"
-      ],
-      "old_items": [
-        {
-          "item_id": 271092,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 268211,
-          "bonus_ids": [
-            "6652",
-            "13335",
-            "13848"
-          ]
-        }
-      ],
-      "same_response_amount": 1,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
     },
     {
       "id": 1445647790,
@@ -1838,103 +1788,52 @@
       "wish_value": 630
     },
     {
-      "id": 1440033205,
-      "rclootcouncil_id": "1796873663-24",
+      "id": 1445647849,
+      "rclootcouncil_id": "1797556203-3",
       "source": "rclootcouncil",
-      "item_id": 270909,
-      "name": "Slumbering Coil Curio",
-      "icon": "rogue_paralytic_poison",
-      "slot": "Tier",
+      "item_id": 268203,
+      "name": "Hexing Spiritrender",
+      "icon": "inv_knife_1h_ulatek_d_02",
+      "slot": "One_hand",
       "quality": "epic",
-      "character_id": 3289290,
+      "character_id": 4826470,
       "awarded_by_character_id": 10581386,
       "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-09T19:33:00.000Z",
+      "awarded_at": "2026-12-17T17:08:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
       "response_type": {
-        "id": 87950,
-        "name": "Pass",
-        "rgba": "rgba(178,178,178,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "13707",
-        "13335"
-      ],
-      "old_items": [
-        {
-          "item_id": 271483,
-          "bonus_ids": [
-            "13335",
-            "42",
-            "13696",
-            "13692",
-            "13698",
-            "12854"
-          ]
-        },
-        {
-          "item_id": 271486,
-          "bonus_ids": [
-            "13334",
-            "6652",
-            "12854",
-            "13690",
-            "13698",
-            "1587"
-          ]
-        }
-      ],
-      "same_response_amount": 17,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033362,
-      "rclootcouncil_id": "1796873641-20",
-      "source": "rclootcouncil",
-      "item_id": 268265,
-      "name": "Aqirbane Reliquary",
-      "icon": "inv_121_jewelry_neck03_green",
-      "slot": "Neck",
-      "quality": "epic",
-      "character_id": 8958229,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-09T19:33:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87957,
-        "name": "BIS",
-        "rgba": "rgba(0,255,0,1.0)",
+        "id": 87938,
+        "name": "Transmog",
+        "rgba": "rgba(142,30,178,1.0)",
         "excluded": false,
         "propagated_to": null
       },
       "bonus_ids": [
         "6652",
-        "13668",
         "13335",
-        "13848",
-        "13987"
+        "12849"
       ],
       "old_items": [
         {
-          "item_id": 268265,
+          "item_id": 271092,
           "bonus_ids": [
             "6652",
-            "13668",
             "13334",
-            "13987",
             "12856"
+          ]
+        },
+        {
+          "item_id": 268211,
+          "bonus_ids": [
+            "6652",
+            "13335",
+            "13848"
           ]
         }
       ],
-      "same_response_amount": 7,
-      "note": "BiS",
+      "same_response_amount": 1,
+      "note": "",
       "wish_data": [],
       "wish_value": null
     },
@@ -1985,97 +1884,6 @@
       ],
       "same_response_amount": 5,
       "note": "bis trink obvs",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033274,
-      "rclootcouncil_id": "1796873646-21",
-      "source": "rclootcouncil",
-      "item_id": 270168,
-      "name": "Font of Venomous Rage",
-      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 5121174,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-09T19:33:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87940,
-        "name": "Upgrade",
-        "rgba": "rgba(255,127,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [
-        {
-          "item_id": 270175,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 270173,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12856"
-          ]
-        }
-      ],
-      "same_response_amount": 1,
-      "note": "lol",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033231,
-      "rclootcouncil_id": "1796873637-19",
-      "source": "rclootcouncil",
-      "item_id": 271875,
-      "name": "Gaze of the Coiled Watcher",
-      "icon": "inv_helm_leather_raiddruidulatek_d_01",
-      "slot": "Head",
-      "quality": "epic",
-      "character_id": 19468317,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-09T19:33:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 116683,
-        "name": "Offline or RCLootCouncil not installed",
-        "rgba": "rgba(127,127,127,1.0)",
-        "excluded": false,
-        "propagated_to": {
-          "id": 87942,
-          "name": "Other",
-          "rgba": "rgba(127, 127, 127, 1)",
-          "excluded": false
-        }
-      },
-      "bonus_ids": [
-        "6652",
-        "13696",
-        "13662",
-        "13335",
-        "13848",
-        "13847"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
       "wish_data": [],
       "wish_value": null
     },
@@ -2139,24 +1947,24 @@
       "wish_value": null
     },
     {
-      "id": 1440033332,
-      "rclootcouncil_id": "1796873301-14",
+      "id": 1440033274,
+      "rclootcouncil_id": "1796873646-21",
       "source": "rclootcouncil",
       "item_id": 270168,
       "name": "Font of Venomous Rage",
       "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
       "slot": "Trinket",
       "quality": "epic",
-      "character_id": 4826470,
-      "awarded_by_character_id": 4826470,
-      "awarded_by_name": "Mubyoshii-Area52",
-      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "character_id": 5121174,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-09T19:33:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
       "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
+        "id": 87940,
+        "name": "Upgrade",
+        "rgba": "rgba(255,127,0,1.0)",
         "excluded": false,
         "propagated_to": null
       },
@@ -2165,64 +1973,48 @@
         "13335",
         "13848"
       ],
-      "old_items": [],
-      "same_response_amount": null,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033336,
-      "rclootcouncil_id": "1796873290-2",
-      "source": "rclootcouncil",
-      "item_id": 271092,
-      "name": "Jan'thrazet, the Soul Fang",
-      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
-      "slot": "One_hand",
-      "quality": "epic",
-      "character_id": 5454065,
-      "awarded_by_character_id": 5454065,
-      "awarded_by_name": "Xeonio-Proudmoore",
-      "awarded_at": "2026-12-09T19:27:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "42",
-        "13335",
-        "13848"
+      "old_items": [
+        {
+          "item_id": 270175,
+          "bonus_ids": [
+            "6652",
+            "13334",
+            "12856"
+          ]
+        },
+        {
+          "item_id": 270173,
+          "bonus_ids": [
+            "6652",
+            "13334",
+            "12856"
+          ]
+        }
       ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
+      "same_response_amount": 1,
+      "note": "lol",
       "wish_data": [],
       "wish_value": null
     },
     {
-      "id": 1440033351,
-      "rclootcouncil_id": "1796873309-15",
+      "id": 1440033362,
+      "rclootcouncil_id": "1796873641-20",
       "source": "rclootcouncil",
       "item_id": 268265,
       "name": "Aqirbane Reliquary",
       "icon": "inv_121_jewelry_neck03_green",
       "slot": "Neck",
       "quality": "epic",
-      "character_id": 5014656,
-      "awarded_by_character_id": 5014656,
-      "awarded_by_name": "Xret-Area52",
-      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "character_id": 8958229,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-09T19:33:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
       "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
+        "id": 87957,
+        "name": "BIS",
+        "rgba": "rgba(0,255,0,1.0)",
         "excluded": false,
         "propagated_to": null
       },
@@ -2232,6 +2024,184 @@
         "13335",
         "13848",
         "13987"
+      ],
+      "old_items": [
+        {
+          "item_id": 268265,
+          "bonus_ids": [
+            "6652",
+            "13668",
+            "13334",
+            "13987",
+            "12856"
+          ]
+        }
+      ],
+      "same_response_amount": 7,
+      "note": "BiS",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033231,
+      "rclootcouncil_id": "1796873637-19",
+      "source": "rclootcouncil",
+      "item_id": 271875,
+      "name": "Gaze of the Coiled Watcher",
+      "icon": "inv_helm_leather_raiddruidulatek_d_01",
+      "slot": "Head",
+      "quality": "epic",
+      "character_id": 19468317,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-09T19:33:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 116683,
+        "name": "Offline or RCLootCouncil not installed",
+        "rgba": "rgba(127,127,127,1.0)",
+        "excluded": false,
+        "propagated_to": {
+          "id": 87942,
+          "name": "Other",
+          "rgba": "rgba(127, 127, 127, 1)",
+          "excluded": false
+        }
+      },
+      "bonus_ids": [
+        "6652",
+        "13696",
+        "13662",
+        "13335",
+        "13848",
+        "13847"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033205,
+      "rclootcouncil_id": "1796873663-24",
+      "source": "rclootcouncil",
+      "item_id": 270909,
+      "name": "Slumbering Coil Curio",
+      "icon": "rogue_paralytic_poison",
+      "slot": "Tier",
+      "quality": "epic",
+      "character_id": 3289290,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-09T19:33:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87950,
+        "name": "Pass",
+        "rgba": "rgba(178,178,178,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "13707",
+        "13335"
+      ],
+      "old_items": [
+        {
+          "item_id": 271483,
+          "bonus_ids": [
+            "13335",
+            "42",
+            "13696",
+            "13692",
+            "13698",
+            "12854"
+          ]
+        },
+        {
+          "item_id": 271486,
+          "bonus_ids": [
+            "13334",
+            "6652",
+            "12854",
+            "13690",
+            "13698",
+            "1587"
+          ]
+        }
+      ],
+      "same_response_amount": 17,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033257,
+      "rclootcouncil_id": "1796873290-3",
+      "source": "rclootcouncil",
+      "item_id": 271874,
+      "name": "Venomkeeper's Horrific Cowl",
+      "icon": "inv_helm_cloth_raidwarlockulatek_d_01",
+      "slot": "Head",
+      "quality": "epic",
+      "character_id": 5042615,
+      "awarded_by_character_id": 5042615,
+      "awarded_by_name": "Asethi-Proudmoore",
+      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13696",
+        "13662",
+        "13335",
+        "13848",
+        "13846"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033311,
+      "rclootcouncil_id": "1796873294-11",
+      "source": "rclootcouncil",
+      "item_id": 271878,
+      "name": "Chausses of Unbound Rancor",
+      "icon": "inv_pant_plate_raiddeathknightulatek_d_01",
+      "slot": "Legs",
+      "quality": "epic",
+      "character_id": 4471156,
+      "awarded_by_character_id": 4471156,
+      "awarded_by_name": "Proudnewb-Tichondrius",
+      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13662",
+        "13335",
+        "13848",
+        "13708"
       ],
       "old_items": [],
       "same_response_amount": null,
@@ -2276,52 +2246,17 @@
       "wish_value": null
     },
     {
-      "id": 1440033241,
-      "rclootcouncil_id": "1796873289-1",
-      "source": "rclootcouncil",
-      "item_id": 268265,
-      "name": "Aqirbane Reliquary",
-      "icon": "inv_121_jewelry_neck03_green",
-      "slot": "Neck",
-      "quality": "epic",
-      "character_id": 4618046,
-      "awarded_by_character_id": 4618046,
-      "awarded_by_name": "Vandredor-Garrosh",
-      "awarded_at": "2026-12-09T19:27:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13668",
-        "13335",
-        "13848",
-        "13987"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033257,
-      "rclootcouncil_id": "1796873290-3",
+      "id": 1440033289,
+      "rclootcouncil_id": "1796873292-6",
       "source": "rclootcouncil",
       "item_id": 271874,
       "name": "Venomkeeper's Horrific Cowl",
       "icon": "inv_helm_cloth_raidwarlockulatek_d_01",
       "slot": "Head",
       "quality": "epic",
-      "character_id": 5042615,
-      "awarded_by_character_id": 5042615,
-      "awarded_by_name": "Asethi-Proudmoore",
+      "character_id": 4965817,
+      "awarded_by_character_id": 4965817,
+      "awarded_by_name": "Melarorah-Area52",
       "awarded_at": "2026-12-09T19:27:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -2343,8 +2278,19 @@
       "old_items": [],
       "same_response_amount": 0,
       "note": "",
-      "wish_data": [],
-      "wish_value": null
+      "wish_data": [
+        {
+          "value": 1493,
+          "spec_name": "Destruction",
+          "spec_icon": "spell_shadow_rainoffire"
+        },
+        {
+          "value": 1480,
+          "spec_name": "Demonology",
+          "spec_icon": "spell_shadow_metamorphosis"
+        }
+      ],
+      "wish_value": 1486.5
     },
     {
       "id": 1440033216,
@@ -2375,39 +2321,6 @@
       ],
       "old_items": [],
       "same_response_amount": null,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033284,
-      "rclootcouncil_id": "1796873291-5",
-      "source": "rclootcouncil",
-      "item_id": 271092,
-      "name": "Jan'thrazet, the Soul Fang",
-      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
-      "slot": "One_hand",
-      "quality": "epic",
-      "character_id": 4669066,
-      "awarded_by_character_id": 4669066,
-      "awarded_by_name": "Nóva-Hyjal",
-      "awarded_at": "2026-12-09T19:27:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
       "note": "",
       "wish_data": [],
       "wish_value": null
@@ -2460,17 +2373,17 @@
       "wish_value": 3747.5
     },
     {
-      "id": 1440033289,
-      "rclootcouncil_id": "1796873292-6",
+      "id": 1440033322,
+      "rclootcouncil_id": "1796873291-4",
       "source": "rclootcouncil",
-      "item_id": 271874,
-      "name": "Venomkeeper's Horrific Cowl",
-      "icon": "inv_helm_cloth_raidwarlockulatek_d_01",
-      "slot": "Head",
+      "item_id": 270168,
+      "name": "Font of Venomous Rage",
+      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
+      "slot": "Trinket",
       "quality": "epic",
-      "character_id": 4965817,
-      "awarded_by_character_id": 4965817,
-      "awarded_by_name": "Melarorah-Area52",
+      "character_id": 4725968,
+      "awarded_by_character_id": 4725968,
+      "awarded_by_name": "Teldral-Stormrage",
       "awarded_at": "2026-12-09T19:27:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -2483,28 +2396,148 @@
       },
       "bonus_ids": [
         "6652",
-        "13696",
-        "13662",
         "13335",
-        "13848",
-        "13846"
+        "13848"
       ],
       "old_items": [],
       "same_response_amount": 0,
       "note": "",
-      "wish_data": [
-        {
-          "value": 1493,
-          "spec_name": "Destruction",
-          "spec_icon": "spell_shadow_rainoffire"
-        },
-        {
-          "value": 1480,
-          "spec_name": "Demonology",
-          "spec_icon": "spell_shadow_metamorphosis"
-        }
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033284,
+      "rclootcouncil_id": "1796873291-5",
+      "source": "rclootcouncil",
+      "item_id": 271092,
+      "name": "Jan'thrazet, the Soul Fang",
+      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
+      "slot": "One_hand",
+      "quality": "epic",
+      "character_id": 4669066,
+      "awarded_by_character_id": 4669066,
+      "awarded_by_name": "Nóva-Hyjal",
+      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
       ],
-      "wish_value": 1486.5
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033336,
+      "rclootcouncil_id": "1796873290-2",
+      "source": "rclootcouncil",
+      "item_id": 271092,
+      "name": "Jan'thrazet, the Soul Fang",
+      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
+      "slot": "One_hand",
+      "quality": "epic",
+      "character_id": 5454065,
+      "awarded_by_character_id": 5454065,
+      "awarded_by_name": "Xeonio-Proudmoore",
+      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "42",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033332,
+      "rclootcouncil_id": "1796873301-14",
+      "source": "rclootcouncil",
+      "item_id": 270168,
+      "name": "Font of Venomous Rage",
+      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 4826470,
+      "awarded_by_character_id": 4826470,
+      "awarded_by_name": "Mubyoshii-Area52",
+      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": null,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1440033241,
+      "rclootcouncil_id": "1796873289-1",
+      "source": "rclootcouncil",
+      "item_id": 268265,
+      "name": "Aqirbane Reliquary",
+      "icon": "inv_121_jewelry_neck03_green",
+      "slot": "Neck",
+      "quality": "epic",
+      "character_id": 4618046,
+      "awarded_by_character_id": 4618046,
+      "awarded_by_name": "Vandredor-Garrosh",
+      "awarded_at": "2026-12-09T19:27:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13668",
+        "13335",
+        "13848",
+        "13987"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
     },
     {
       "id": 1440033230,
@@ -2540,17 +2573,17 @@
       "wish_value": null
     },
     {
-      "id": 1440033273,
-      "rclootcouncil_id": "1796873294-8",
+      "id": 1440033351,
+      "rclootcouncil_id": "1796873309-15",
       "source": "rclootcouncil",
       "item_id": 268265,
       "name": "Aqirbane Reliquary",
       "icon": "inv_121_jewelry_neck03_green",
       "slot": "Neck",
       "quality": "epic",
-      "character_id": 5121174,
-      "awarded_by_character_id": 5121174,
-      "awarded_by_name": "Darkdrpepper-Area52",
+      "character_id": 5014656,
+      "awarded_by_character_id": 5014656,
+      "awarded_by_name": "Xret-Area52",
       "awarded_at": "2026-12-09T19:27:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -2687,17 +2720,17 @@
       "wish_value": null
     },
     {
-      "id": 1440033322,
-      "rclootcouncil_id": "1796873291-4",
+      "id": 1440033273,
+      "rclootcouncil_id": "1796873294-8",
       "source": "rclootcouncil",
-      "item_id": 270168,
-      "name": "Font of Venomous Rage",
-      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
-      "slot": "Trinket",
+      "item_id": 268265,
+      "name": "Aqirbane Reliquary",
+      "icon": "inv_121_jewelry_neck03_green",
+      "slot": "Neck",
       "quality": "epic",
-      "character_id": 4725968,
-      "awarded_by_character_id": 4725968,
-      "awarded_by_name": "Teldral-Stormrage",
+      "character_id": 5121174,
+      "awarded_by_character_id": 5121174,
+      "awarded_by_name": "Darkdrpepper-Area52",
       "awarded_at": "2026-12-09T19:27:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -2710,96 +2743,14 @@
       },
       "bonus_ids": [
         "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1440033311,
-      "rclootcouncil_id": "1796873294-11",
-      "source": "rclootcouncil",
-      "item_id": 271878,
-      "name": "Chausses of Unbound Rancor",
-      "icon": "inv_pant_plate_raiddeathknightulatek_d_01",
-      "slot": "Legs",
-      "quality": "epic",
-      "character_id": 4471156,
-      "awarded_by_character_id": 4471156,
-      "awarded_by_name": "Proudnewb-Tichondrius",
-      "awarded_at": "2026-12-09T19:27:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
+        "13668",
         "13335",
         "13848",
-        "13708"
+        "13987"
       ],
       "old_items": [],
       "same_response_amount": null,
       "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1439926127,
-      "rclootcouncil_id": "1796870034-21",
-      "source": "rclootcouncil",
-      "item_id": 270169,
-      "name": "Hex Lord's Dooming Idol",
-      "icon": "inv_archaeology_orcclans_crackedidol",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 4725968,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-09T18:33:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87957,
-        "name": "BIS",
-        "rgba": "rgba(0,255,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [
-        {
-          "item_id": 281215,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 273796,
-          "bonus_ids": [
-            "6652",
-            "12856"
-          ]
-        }
-      ],
-      "same_response_amount": 0,
-      "note": "just good for ulatek",
       "wish_data": [],
       "wish_value": null
     },
@@ -2897,6 +2848,55 @@
       "wish_value": null
     },
     {
+      "id": 1439926127,
+      "rclootcouncil_id": "1796870034-21",
+      "source": "rclootcouncil",
+      "item_id": 270169,
+      "name": "Hex Lord's Dooming Idol",
+      "icon": "inv_archaeology_orcclans_crackedidol",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 4725968,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-09T18:33:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87957,
+        "name": "BIS",
+        "rgba": "rgba(0,255,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [
+        {
+          "item_id": 281215,
+          "bonus_ids": [
+            "6652",
+            "13334",
+            "12856"
+          ]
+        },
+        {
+          "item_id": 273796,
+          "bonus_ids": [
+            "6652",
+            "12856"
+          ]
+        }
+      ],
+      "same_response_amount": 0,
+      "note": "just good for ulatek",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1439926156,
       "rclootcouncil_id": "1796869715-17",
       "source": "rclootcouncil",
@@ -2970,38 +2970,31 @@
       "wish_value": null
     },
     {
-      "id": 1439926078,
-      "rclootcouncil_id": "1796869673-14",
+      "id": 1439926136,
+      "rclootcouncil_id": "1796869666-12",
       "source": "rclootcouncil",
-      "item_id": 268237,
-      "name": "Cuisses of the Uncoiled Union",
-      "icon": "inv_pant_mail_raidevokerulatek_d_01",
-      "slot": "Legs",
+      "item_id": 268211,
+      "name": "Baleful Hexblade",
+      "icon": "inv_sword_1h_ulatek_d_01",
+      "slot": "One_hand",
       "quality": "epic",
-      "character_id": 4618046,
-      "awarded_by_character_id": null,
-      "awarded_by_name": null,
+      "character_id": 4826470,
+      "awarded_by_character_id": 4826470,
+      "awarded_by_name": "Mubyoshii-Area52",
       "awarded_at": "2026-12-09T18:27:00.000Z",
-      "difficulty": "heroic",
-      "discarded": true,
+      "difficulty": "mythic",
+      "discarded": false,
       "response_type": {
-        "id": 87943,
-        "name": "Personal Loot - Non tradeable",
-        "rgba": "rgba(255,153,0,1.0)",
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
         "excluded": false,
-        "propagated_to": {
-          "id": 87942,
-          "name": "Other",
-          "rgba": "rgba(127, 127, 127, 1)",
-          "excluded": false
-        }
+        "propagated_to": null
       },
       "bonus_ids": [
         "6652",
-        "13662",
-        "13334",
-        "12844",
-        "11215"
+        "13335",
+        "13848"
       ],
       "old_items": [],
       "same_response_amount": null,
@@ -3248,6 +3241,46 @@
       "wish_value": null
     },
     {
+      "id": 1439926078,
+      "rclootcouncil_id": "1796869673-14",
+      "source": "rclootcouncil",
+      "item_id": 268237,
+      "name": "Cuisses of the Uncoiled Union",
+      "icon": "inv_pant_mail_raidevokerulatek_d_01",
+      "slot": "Legs",
+      "quality": "epic",
+      "character_id": 4618046,
+      "awarded_by_character_id": null,
+      "awarded_by_name": null,
+      "awarded_at": "2026-12-09T18:27:00.000Z",
+      "difficulty": "heroic",
+      "discarded": true,
+      "response_type": {
+        "id": 87943,
+        "name": "Personal Loot - Non tradeable",
+        "rgba": "rgba(255,153,0,1.0)",
+        "excluded": false,
+        "propagated_to": {
+          "id": 87942,
+          "name": "Other",
+          "rgba": "rgba(127, 127, 127, 1)",
+          "excluded": false
+        }
+      },
+      "bonus_ids": [
+        "6652",
+        "13662",
+        "13334",
+        "12844",
+        "11215"
+      ],
+      "old_items": [],
+      "same_response_amount": null,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1439926112,
       "rclootcouncil_id": "1796869655-10",
       "source": "rclootcouncil",
@@ -3415,91 +3448,6 @@
       "wish_value": null
     },
     {
-      "id": 1439926136,
-      "rclootcouncil_id": "1796869666-12",
-      "source": "rclootcouncil",
-      "item_id": 268211,
-      "name": "Baleful Hexblade",
-      "icon": "inv_sword_1h_ulatek_d_01",
-      "slot": "One_hand",
-      "quality": "epic",
-      "character_id": 4826470,
-      "awarded_by_character_id": 4826470,
-      "awarded_by_name": "Mubyoshii-Area52",
-      "awarded_at": "2026-12-09T18:27:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": null,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1432987496,
-      "rclootcouncil_id": "1796265512-15",
-      "source": "rclootcouncil",
-      "item_id": 268202,
-      "name": "Jaw of the Shackled Goddess",
-      "icon": "inv_sword_1h_ulatek_d_01",
-      "slot": "One_hand",
-      "quality": "epic",
-      "character_id": 5014656,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-02T18:38:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87957,
-        "name": "BIS",
-        "rgba": "rgba(0,255,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848",
-        "13847"
-      ],
-      "old_items": [
-        {
-          "item_id": 268209,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 268202,
-          "bonus_ids": [
-            "43",
-            "13334",
-            "13847",
-            "12856"
-          ]
-        }
-      ],
-      "same_response_amount": 0,
-      "note": "BIS BIS BIS frost ftw",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
       "id": 1432987504,
       "rclootcouncil_id": "1796265516-16",
       "source": "rclootcouncil",
@@ -3554,106 +3502,6 @@
       ],
       "same_response_amount": 10,
       "note": "upgrade for gloves but like it's w/e",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1432987416,
-      "rclootcouncil_id": "1796265495-12",
-      "source": "rclootcouncil",
-      "item_id": 271874,
-      "name": "Venomkeeper's Horrific Cowl",
-      "icon": "inv_helm_cloth_raidwarlockulatek_d_01",
-      "slot": "Head",
-      "quality": "epic",
-      "character_id": 5042615,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-02T18:38:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87957,
-        "name": "BIS",
-        "rgba": "rgba(0,255,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13696",
-        "13662",
-        "13335",
-        "13848",
-        "13846"
-      ],
-      "old_items": [
-        {
-          "item_id": 271874,
-          "bonus_ids": [
-            "6652",
-            "13696",
-            "13662",
-            "13334",
-            "13846",
-            "12854",
-            "13695"
-          ]
-        }
-      ],
-      "same_response_amount": 1,
-      "note": "bis",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1432987406,
-      "rclootcouncil_id": "1796265507-14",
-      "source": "rclootcouncil",
-      "item_id": 268215,
-      "name": "Abyssal Broodfiend's Bardiche",
-      "icon": "inv_polearm_2h_ulatek_d_01",
-      "slot": "Two_hand",
-      "quality": "epic",
-      "character_id": 19468317,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-12-02T18:38:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87941,
-        "name": "OS",
-        "rgba": "rgba(0,178,178,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848",
-        "13846"
-      ],
-      "old_items": [
-        {
-          "item_id": 271092,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 268197,
-          "bonus_ids": [
-            "6652",
-            "13335",
-            "12856"
-          ]
-        }
-      ],
-      "same_response_amount": 0,
-      "note": "",
       "wish_data": [],
       "wish_value": null
     },
@@ -3714,6 +3562,55 @@
       "wish_value": null
     },
     {
+      "id": 1432987416,
+      "rclootcouncil_id": "1796265495-12",
+      "source": "rclootcouncil",
+      "item_id": 271874,
+      "name": "Venomkeeper's Horrific Cowl",
+      "icon": "inv_helm_cloth_raidwarlockulatek_d_01",
+      "slot": "Head",
+      "quality": "epic",
+      "character_id": 5042615,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-02T18:38:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87957,
+        "name": "BIS",
+        "rgba": "rgba(0,255,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13696",
+        "13662",
+        "13335",
+        "13848",
+        "13846"
+      ],
+      "old_items": [
+        {
+          "item_id": 271874,
+          "bonus_ids": [
+            "6652",
+            "13696",
+            "13662",
+            "13334",
+            "13846",
+            "12854",
+            "13695"
+          ]
+        }
+      ],
+      "same_response_amount": 1,
+      "note": "bis",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1432987475,
       "rclootcouncil_id": "1796265500-13",
       "source": "rclootcouncil",
@@ -3760,6 +3657,109 @@
       "wish_value": null
     },
     {
+      "id": 1432987496,
+      "rclootcouncil_id": "1796265512-15",
+      "source": "rclootcouncil",
+      "item_id": 268202,
+      "name": "Jaw of the Shackled Goddess",
+      "icon": "inv_sword_1h_ulatek_d_01",
+      "slot": "One_hand",
+      "quality": "epic",
+      "character_id": 5014656,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-02T18:38:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87957,
+        "name": "BIS",
+        "rgba": "rgba(0,255,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848",
+        "13847"
+      ],
+      "old_items": [
+        {
+          "item_id": 268209,
+          "bonus_ids": [
+            "6652",
+            "13334",
+            "12856"
+          ]
+        },
+        {
+          "item_id": 268202,
+          "bonus_ids": [
+            "43",
+            "13334",
+            "13847",
+            "12856"
+          ]
+        }
+      ],
+      "same_response_amount": 0,
+      "note": "BIS BIS BIS frost ftw",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1432987406,
+      "rclootcouncil_id": "1796265507-14",
+      "source": "rclootcouncil",
+      "item_id": 268215,
+      "name": "Abyssal Broodfiend's Bardiche",
+      "icon": "inv_polearm_2h_ulatek_d_01",
+      "slot": "Two_hand",
+      "quality": "epic",
+      "character_id": 19468317,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-12-02T18:38:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87941,
+        "name": "OS",
+        "rgba": "rgba(0,178,178,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848",
+        "13846"
+      ],
+      "old_items": [
+        {
+          "item_id": 271092,
+          "bonus_ids": [
+            "6652",
+            "13334",
+            "12856"
+          ]
+        },
+        {
+          "item_id": 268197,
+          "bonus_ids": [
+            "6652",
+            "13335",
+            "12856"
+          ]
+        }
+      ],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1432987503,
       "rclootcouncil_id": "1796265171-7",
       "source": "rclootcouncil",
@@ -3802,6 +3802,74 @@
       "wish_value": 1517
     },
     {
+      "id": 1432987422,
+      "rclootcouncil_id": "1796265168-6",
+      "source": "rclootcouncil",
+      "item_id": 268265,
+      "name": "Aqirbane Reliquary",
+      "icon": "inv_121_jewelry_neck03_green",
+      "slot": "Neck",
+      "quality": "epic",
+      "character_id": 7422636,
+      "awarded_by_character_id": 7422636,
+      "awarded_by_name": "Aerenn-Zul'jin",
+      "awarded_at": "2026-12-02T18:33:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13668",
+        "13335",
+        "13848",
+        "13987"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1432987495,
+      "rclootcouncil_id": "1796265179-9",
+      "source": "rclootcouncil",
+      "item_id": 270175,
+      "name": "Voracious Heart of Ula'tek",
+      "icon": "inv_121_trinket_raid_ulatek_heart",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 5014656,
+      "awarded_by_character_id": 5014656,
+      "awarded_by_name": "Xret-Area52",
+      "awarded_at": "2026-12-02T18:33:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1432987438,
       "rclootcouncil_id": "1796265181-10",
       "source": "rclootcouncil",
@@ -3830,6 +3898,39 @@
         "13335",
         "13848",
         "13846"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1432987409,
+      "rclootcouncil_id": "1796265200-11",
+      "source": "rclootcouncil",
+      "item_id": 270168,
+      "name": "Font of Venomous Rage",
+      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 4983738,
+      "awarded_by_character_id": 4983738,
+      "awarded_by_name": "Squidward-BurningBlade",
+      "awarded_at": "2026-12-02T18:33:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
       ],
       "old_items": [],
       "same_response_amount": 0,
@@ -3880,86 +3981,18 @@
       "wish_value": 1527
     },
     {
-      "id": 1432987422,
-      "rclootcouncil_id": "1796265168-6",
-      "source": "rclootcouncil",
-      "item_id": 268265,
-      "name": "Aqirbane Reliquary",
-      "icon": "inv_121_jewelry_neck03_green",
-      "slot": "Neck",
-      "quality": "epic",
-      "character_id": 7422636,
-      "awarded_by_character_id": 7422636,
-      "awarded_by_name": "Aerenn-Zul'jin",
-      "awarded_at": "2026-12-02T18:33:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13668",
-        "13335",
-        "13848",
-        "13987"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1432987409,
-      "rclootcouncil_id": "1796265200-11",
-      "source": "rclootcouncil",
-      "item_id": 270168,
-      "name": "Font of Venomous Rage",
-      "icon": "inv_10_dungeonjewelry_dragon_trinket_3djardintrophy_green",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 4983738,
-      "awarded_by_character_id": 4983738,
-      "awarded_by_name": "Squidward-BurningBlade",
-      "awarded_at": "2026-12-02T18:33:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1432987495,
-      "rclootcouncil_id": "1796265179-9",
+      "id": 1432987391,
+      "rclootcouncil_id": "1796265157-0",
       "source": "rclootcouncil",
       "item_id": 270175,
       "name": "Voracious Heart of Ula'tek",
       "icon": "inv_121_trinket_raid_ulatek_heart",
       "slot": "Trinket",
       "quality": "epic",
-      "character_id": 5014656,
-      "awarded_by_character_id": 5014656,
-      "awarded_by_name": "Xret-Area52",
-      "awarded_at": "2026-12-02T18:33:00.000Z",
+      "character_id": 8958229,
+      "awarded_by_character_id": 8958229,
+      "awarded_by_name": "Brigdèss-Proudmoore",
+      "awarded_at": "2026-12-02T18:32:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
       "response_type": {
@@ -4016,74 +4049,6 @@
       "wish_value": null
     },
     {
-      "id": 1432987391,
-      "rclootcouncil_id": "1796265157-0",
-      "source": "rclootcouncil",
-      "item_id": 270175,
-      "name": "Voracious Heart of Ula'tek",
-      "icon": "inv_121_trinket_raid_ulatek_heart",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 8958229,
-      "awarded_by_character_id": 8958229,
-      "awarded_by_name": "Brigdèss-Proudmoore",
-      "awarded_at": "2026-12-02T18:32:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1448235448,
-      "rclootcouncil_id": "1796265159-2",
-      "source": "rclootcouncil",
-      "item_id": 271878,
-      "name": "Chausses of Unbound Rancor",
-      "icon": "inv_pant_plate_raiddeathknightulatek_d_01",
-      "slot": "Legs",
-      "quality": "epic",
-      "character_id": 4370862,
-      "awarded_by_character_id": 4370862,
-      "awarded_by_name": "Moltøn-Proudmoore",
-      "awarded_at": "2026-12-02T18:32:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
-        "13335",
-        "13848",
-        "13708"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
       "id": 1432987450,
       "rclootcouncil_id": "1796265165-5",
       "source": "rclootcouncil",
@@ -4123,6 +4088,41 @@
         }
       ],
       "wish_value": 3492
+    },
+    {
+      "id": 1448235448,
+      "rclootcouncil_id": "1796265159-2",
+      "source": "rclootcouncil",
+      "item_id": 271878,
+      "name": "Chausses of Unbound Rancor",
+      "icon": "inv_pant_plate_raiddeathknightulatek_d_01",
+      "slot": "Legs",
+      "quality": "epic",
+      "character_id": 4370862,
+      "awarded_by_character_id": 4370862,
+      "awarded_by_name": "Moltøn-Proudmoore",
+      "awarded_at": "2026-12-02T18:32:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13662",
+        "13335",
+        "13848",
+        "13708"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
     },
     {
       "id": 1432987483,
@@ -4224,6 +4224,39 @@
       "wish_value": null
     },
     {
+      "id": 1405998218,
+      "rclootcouncil_id": "1794365936-2",
+      "source": "rclootcouncil",
+      "item_id": 271092,
+      "name": "Jan'thrazet, the Soul Fang",
+      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
+      "slot": "One_hand",
+      "quality": "epic",
+      "character_id": 3289290,
+      "awarded_by_character_id": 3289290,
+      "awarded_by_name": "Faredon-Area52",
+      "awarded_at": "2026-11-10T18:58:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13334",
+        "12849"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1405998056,
       "rclootcouncil_id": "1794365938-4",
       "source": "rclootcouncil",
@@ -4250,39 +4283,6 @@
         "13334",
         "12849",
         "13846"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1405998218,
-      "rclootcouncil_id": "1794365936-2",
-      "source": "rclootcouncil",
-      "item_id": 271092,
-      "name": "Jan'thrazet, the Soul Fang",
-      "icon": "inv_knife_1h_ulatekfang_d_01_spirit",
-      "slot": "One_hand",
-      "quality": "epic",
-      "character_id": 3289290,
-      "awarded_by_character_id": 3289290,
-      "awarded_by_name": "Faredon-Area52",
-      "awarded_at": "2026-11-10T18:58:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13334",
-        "12849"
       ],
       "old_items": [],
       "same_response_amount": 0,
@@ -4355,56 +4355,6 @@
       "old_items": [],
       "same_response_amount": 0,
       "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1399060219,
-      "rclootcouncil_id": "1793934615-19",
-      "source": "rclootcouncil",
-      "item_id": 270173,
-      "name": "Zul'jin's Guillotine Technique",
-      "icon": "inv_121_trinket_raid_ulatek_trolltablet",
-      "slot": "Trinket",
-      "quality": "epic",
-      "character_id": 7422636,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-11-05T19:09:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 87957,
-        "name": "BIS",
-        "rgba": "rgba(0,255,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13335",
-        "13848"
-      ],
-      "old_items": [
-        {
-          "item_id": 270175,
-          "bonus_ids": [
-            "42",
-            "13334",
-            "12856"
-          ]
-        },
-        {
-          "item_id": 270173,
-          "bonus_ids": [
-            "6652",
-            "13334",
-            "12854"
-          ]
-        }
-      ],
-      "same_response_amount": 2,
-      "note": "rolled chest, have 334 not upgraded yet",
       "wish_data": [],
       "wish_value": null
     },
@@ -4555,6 +4505,56 @@
       "wish_value": null
     },
     {
+      "id": 1399060219,
+      "rclootcouncil_id": "1793934615-19",
+      "source": "rclootcouncil",
+      "item_id": 270173,
+      "name": "Zul'jin's Guillotine Technique",
+      "icon": "inv_121_trinket_raid_ulatek_trolltablet",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 7422636,
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-11-05T19:09:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 87957,
+        "name": "BIS",
+        "rgba": "rgba(0,255,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [
+        {
+          "item_id": 270175,
+          "bonus_ids": [
+            "42",
+            "13334",
+            "12856"
+          ]
+        },
+        {
+          "item_id": 270173,
+          "bonus_ids": [
+            "6652",
+            "13334",
+            "12854"
+          ]
+        }
+      ],
+      "same_response_amount": 2,
+      "note": "rolled chest, have 334 not upgraded yet",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1399060299,
       "rclootcouncil_id": "1793934435-14",
       "source": "rclootcouncil",
@@ -4578,6 +4578,75 @@
       },
       "bonus_ids": [
         "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1399060245,
+      "rclootcouncil_id": "1793934443-15",
+      "source": "rclootcouncil",
+      "item_id": 268259,
+      "name": "Girdle of Toxic Regret",
+      "icon": "inv_belt_plate_raidpaladinulatek_d_01",
+      "slot": "Waist",
+      "quality": "epic",
+      "character_id": 4579033,
+      "awarded_by_character_id": 4579033,
+      "awarded_by_name": "Arthaidin-Illidan",
+      "awarded_at": "2026-11-05T19:06:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "41",
+        "13696",
+        "13662",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1399060276,
+      "rclootcouncil_id": "1793934435-13",
+      "source": "rclootcouncil",
+      "item_id": 268243,
+      "name": "Grasps of the Eternal Shadow",
+      "icon": "inv_glove_cloth_raidwarlockulatek_d_01",
+      "slot": "Hands",
+      "quality": "epic",
+      "character_id": 4965817,
+      "awarded_by_character_id": 4965817,
+      "awarded_by_name": "Melarorah-Area52",
+      "awarded_at": "2026-11-05T19:06:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13662",
         "13335",
         "13848"
       ],
@@ -4656,86 +4725,17 @@
       "wish_value": null
     },
     {
-      "id": 1399060276,
-      "rclootcouncil_id": "1793934435-13",
+      "id": 1399060316,
+      "rclootcouncil_id": "1793934422-11",
       "source": "rclootcouncil",
       "item_id": 268243,
       "name": "Grasps of the Eternal Shadow",
       "icon": "inv_glove_cloth_raidwarlockulatek_d_01",
       "slot": "Hands",
       "quality": "epic",
-      "character_id": 4965817,
-      "awarded_by_character_id": 4965817,
-      "awarded_by_name": "Melarorah-Area52",
-      "awarded_at": "2026-11-05T19:06:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1399060245,
-      "rclootcouncil_id": "1793934443-15",
-      "source": "rclootcouncil",
-      "item_id": 268259,
-      "name": "Girdle of Toxic Regret",
-      "icon": "inv_belt_plate_raidpaladinulatek_d_01",
-      "slot": "Waist",
-      "quality": "epic",
-      "character_id": 4579033,
-      "awarded_by_character_id": 4579033,
-      "awarded_by_name": "Arthaidin-Illidan",
-      "awarded_at": "2026-11-05T19:06:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "41",
-        "13696",
-        "13662",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1399060191,
-      "rclootcouncil_id": "1793934413-5",
-      "source": "rclootcouncil",
-      "item_id": 268253,
-      "name": "Silken Voodoo Drape",
-      "icon": "inv_cape_leather_raidrogueulatek_d_01",
-      "slot": "Back",
-      "quality": "epic",
-      "character_id": 19545619,
-      "awarded_by_character_id": 19545619,
-      "awarded_by_name": "Sneakyninya-Area52",
+      "character_id": 4669066,
+      "awarded_by_character_id": 4669066,
+      "awarded_by_name": "Nóva-Hyjal",
       "awarded_at": "2026-11-05T19:05:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -4759,17 +4759,17 @@
       "wish_value": null
     },
     {
-      "id": 1399060316,
-      "rclootcouncil_id": "1793934422-11",
+      "id": 1399060206,
+      "rclootcouncil_id": "1793934409-1",
       "source": "rclootcouncil",
-      "item_id": 268243,
-      "name": "Grasps of the Eternal Shadow",
-      "icon": "inv_glove_cloth_raidwarlockulatek_d_01",
-      "slot": "Hands",
+      "item_id": 268225,
+      "name": "Coiled Hex Legguards",
+      "icon": "inv_pant_leather_raidmonkulatek_d_01",
+      "slot": "Legs",
       "quality": "epic",
-      "character_id": 4669066,
-      "awarded_by_character_id": 4669066,
-      "awarded_by_name": "Nóva-Hyjal",
+      "character_id": 8958229,
+      "awarded_by_character_id": 8958229,
+      "awarded_by_name": "Brigdèss-Proudmoore",
       "awarded_at": "2026-11-05T19:05:00.000Z",
       "difficulty": "mythic",
       "discarded": false,
@@ -4894,74 +4894,6 @@
       "wish_value": null
     },
     {
-      "id": 1399060192,
-      "rclootcouncil_id": "1793934416-6",
-      "source": "rclootcouncil",
-      "item_id": 268237,
-      "name": "Cuisses of the Uncoiled Union",
-      "icon": "inv_pant_mail_raidevokerulatek_d_01",
-      "slot": "Legs",
-      "quality": "epic",
-      "character_id": 4757261,
-      "awarded_by_character_id": 4757261,
-      "awarded_by_name": "Bracè-Illidan",
-      "awarded_at": "2026-11-05T19:05:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1399060206,
-      "rclootcouncil_id": "1793934409-1",
-      "source": "rclootcouncil",
-      "item_id": 268225,
-      "name": "Coiled Hex Legguards",
-      "icon": "inv_pant_leather_raidmonkulatek_d_01",
-      "slot": "Legs",
-      "quality": "epic",
-      "character_id": 8958229,
-      "awarded_by_character_id": 8958229,
-      "awarded_by_name": "Brigdèss-Proudmoore",
-      "awarded_at": "2026-11-05T19:05:00.000Z",
-      "difficulty": "mythic",
-      "discarded": false,
-      "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
-        "13335",
-        "13848"
-      ],
-      "old_items": [],
-      "same_response_amount": 0,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
       "id": 1399060261,
       "rclootcouncil_id": "1793934413-4",
       "source": "rclootcouncil",
@@ -5030,6 +4962,73 @@
       "wish_value": null
     },
     {
+      "id": 1399060389,
+      "rclootcouncil_id": "1793934411-3",
+      "source": "rclootcouncil",
+      "item_id": 270173,
+      "name": "Zul'jin's Guillotine Technique",
+      "icon": "inv_121_trinket_raid_ulatek_trolltablet",
+      "slot": "Trinket",
+      "quality": "epic",
+      "character_id": 4618046,
+      "awarded_by_character_id": 4618046,
+      "awarded_by_name": "Vandredor-Garrosh",
+      "awarded_at": "2026-11-05T19:05:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
+      "id": 1399060191,
+      "rclootcouncil_id": "1793934413-5",
+      "source": "rclootcouncil",
+      "item_id": 268253,
+      "name": "Silken Voodoo Drape",
+      "icon": "inv_cape_leather_raidrogueulatek_d_01",
+      "slot": "Back",
+      "quality": "epic",
+      "character_id": 19545619,
+      "awarded_by_character_id": 19545619,
+      "awarded_by_name": "Sneakyninya-Area52",
+      "awarded_at": "2026-11-05T19:05:00.000Z",
+      "difficulty": "mythic",
+      "discarded": false,
+      "response_type": {
+        "id": 99471,
+        "name": "Bonus Loot",
+        "rgba": "rgba(255,204,0,1.0)",
+        "excluded": false,
+        "propagated_to": null
+      },
+      "bonus_ids": [
+        "6652",
+        "13662",
+        "13335",
+        "13848"
+      ],
+      "old_items": [],
+      "same_response_amount": 0,
+      "note": "",
+      "wish_data": [],
+      "wish_value": null
+    },
+    {
       "id": 1399060355,
       "rclootcouncil_id": "1793934419-10",
       "source": "rclootcouncil",
@@ -5065,34 +5064,47 @@
       "wish_value": null
     },
     {
-      "id": 1399060389,
-      "rclootcouncil_id": "1793934411-3",
+      "id": 1381340933,
+      "rclootcouncil_id": "1793232606-33",
       "source": "rclootcouncil",
-      "item_id": 270173,
-      "name": "Zul'jin's Guillotine Technique",
-      "icon": "inv_121_trinket_raid_ulatek_trolltablet",
-      "slot": "Trinket",
+      "item_id": 281238,
+      "name": "Aberrant Commander's Gauntlets",
+      "icon": "inv_glove_mail_raidhunterulatek_d_01",
+      "slot": "Hands",
       "quality": "epic",
       "character_id": 4618046,
-      "awarded_by_character_id": 4618046,
-      "awarded_by_name": "Vandredor-Garrosh",
-      "awarded_at": "2026-11-05T19:05:00.000Z",
-      "difficulty": "mythic",
+      "awarded_by_character_id": 10581386,
+      "awarded_by_name": "Orchuntarded-Tichondrius",
+      "awarded_at": "2026-10-28T17:09:00.000Z",
+      "difficulty": "heroic",
       "discarded": false,
       "response_type": {
-        "id": 99471,
-        "name": "Bonus Loot",
-        "rgba": "rgba(255,204,0,1.0)",
+        "id": 87938,
+        "name": "Transmog",
+        "rgba": "rgba(142,30,178,1.0)",
         "excluded": false,
         "propagated_to": null
       },
       "bonus_ids": [
         "6652",
-        "13335",
-        "13848"
+        "13662",
+        "13334",
+        "12843",
+        "14049"
       ],
-      "old_items": [],
-      "same_response_amount": 0,
+      "old_items": [
+        {
+          "item_id": 271538,
+          "bonus_ids": [
+            "13335",
+            "13691",
+            "41",
+            "13697",
+            "12854"
+          ]
+        }
+      ],
+      "same_response_amount": 2,
       "note": "",
       "wish_data": [],
       "wish_value": null
@@ -5195,52 +5207,6 @@
         }
       ],
       "same_response_amount": 1,
-      "note": "",
-      "wish_data": [],
-      "wish_value": null
-    },
-    {
-      "id": 1381340933,
-      "rclootcouncil_id": "1793232606-33",
-      "source": "rclootcouncil",
-      "item_id": 281238,
-      "name": "Aberrant Commander's Gauntlets",
-      "icon": "inv_glove_mail_raidhunterulatek_d_01",
-      "slot": "Hands",
-      "quality": "epic",
-      "character_id": 4618046,
-      "awarded_by_character_id": 10581386,
-      "awarded_by_name": "Orchuntarded-Tichondrius",
-      "awarded_at": "2026-10-28T17:09:00.000Z",
-      "difficulty": "heroic",
-      "discarded": false,
-      "response_type": {
-        "id": 87938,
-        "name": "Transmog",
-        "rgba": "rgba(142,30,178,1.0)",
-        "excluded": false,
-        "propagated_to": null
-      },
-      "bonus_ids": [
-        "6652",
-        "13662",
-        "13334",
-        "12843",
-        "14049"
-      ],
-      "old_items": [
-        {
-          "item_id": 271538,
-          "bonus_ids": [
-            "13335",
-            "13691",
-            "41",
-            "13697",
-            "12854"
-          ]
-        }
-      ],
-      "same_response_amount": 2,
       "note": "",
       "wish_data": [],
       "wish_value": null
@@ -18237,5 +18203,5 @@
     }
   ],
   "seasonId": 18,
-  "fetchedAt": "2026-12-22T02:59:17.481Z"
+  "fetchedAt": "2026-12-22T10:57:54.007Z"
 }
