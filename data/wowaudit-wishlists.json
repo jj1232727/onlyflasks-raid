@@ -2569,7 +2569,16 @@
                             "absolute": 53.847,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": null
+                            "outdated": {
+                              "old": {
+                                "item_level": 334,
+                                "id": 271547
+                              },
+                              "new": {
+                                "item_level": 344,
+                                "id": 271547
+                              }
+                            }
                           }
                         ]
                       }
@@ -2823,7 +2832,16 @@
                             "absolute": 1160.873,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": null
+                            "outdated": {
+                              "old": {
+                                "item_level": 334,
+                                "id": 271547
+                              },
+                              "new": {
+                                "item_level": 344,
+                                "id": 271547
+                              }
+                            }
                           },
                           {
                             "specialization": "Affliction",
@@ -2833,7 +2851,16 @@
                             "absolute": 1157.8835,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": null
+                            "outdated": {
+                              "old": {
+                                "item_level": 334,
+                                "id": 271547
+                              },
+                              "new": {
+                                "item_level": 344,
+                                "id": 271547
+                              }
+                            }
                           }
                         ]
                       }
@@ -6531,8 +6558,8 @@
                   },
                   {
                     "name": "Ula'tek",
-                    "encounter_percentage": 1.0024,
-                    "encounter_absolute": 2210,
+                    "encounter_percentage": 0.3103,
+                    "encounter_absolute": 684,
                     "items": [
                       {
                         "name": "Slumbering Coil Curio",
@@ -6552,30 +6579,6 @@
                             "upgrade": null,
                             "percentage": 0.0581,
                             "absolute": 128.2386,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Chausses of Unbound Rancor",
-                        "id": 271878,
-                        "slot": "legs",
-                        "score_by_spec": {
-                          "Arms": {
-                            "score": 1526,
-                            "percentage": 0.6921
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Arms",
-                            "timestamp": "2026-10-22T00:18:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.6921,
-                            "absolute": 1526.4144,
                             "manually_edited": false,
                             "comment": null,
                             "outdated": null
@@ -6623,8 +6626,8 @@
                     ]
                   }
                 ],
-                "total_percentage": 4.6297999999999995,
-                "total_absolute": 10206
+                "total_percentage": 3.9377,
+                "total_absolute": 8680
               }
             },
             {
