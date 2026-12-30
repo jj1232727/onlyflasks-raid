@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T02:32:09.708Z",
+  "fetchedAt": "2026-12-30T11:29:39.207Z",
   "periodInfo": {
     "current_period": 1096,
     "current_season": {
@@ -487,6 +487,14 @@
           {
             "id": 80,
             "name": "The Venomous Abyss",
+            "wclId": 53,
+            "wclPartition": null,
+            "releaseDate": "2026-08-18",
+            "legacyImagePath": "https://data.wowaudit.com/img/the-venomous-abyss-small.jpeg",
+            "droptimizerId": 1320,
+            "maxItemLevel": 318,
+            "gameVersion": "live",
+            "raidSize": 20,
             "altRaidSize": null,
             "maxRaidSize": null,
             "thumbnailUrl": null,
@@ -497,6 +505,16 @@
               {
                 "id": 16824,
                 "instanceId": 80,
+                "name": "Nek'zali the Soulcoiler",
+                "defaultOrder": 0,
+                "wclId": 3470,
+                "maxItemLevel": 318,
+                "thumbnailUrl": "https://wowaudit-assets.nyc3.cdn.digitaloceanspaces.com/images/achievement-icons/inv_121_raid_achievement_priestess.jpg",
+                "zoomUrl": "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-142077.jpg",
+                "encounterAreaImages": [
+                  "Room"
+                ],
+                "tierSlotDrop": null,
                 "swappablePhases": null,
                 "wclToTimelinePhases": {
                   "mythic": [
@@ -513,21 +531,21 @@
                       3
                     ]
                   ]
-                },
-                "name": "Nek'zali the Soulcoiler",
-                "defaultOrder": 0,
-                "wclId": 3470,
-                "maxItemLevel": 318,
-                "thumbnailUrl": "https://wowaudit-assets.nyc3.cdn.digitaloceanspaces.com/images/achievement-icons/inv_121_raid_achievement_priestess.jpg",
-                "zoomUrl": "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-142077.jpg",
-                "encounterAreaImages": [
-                  "Room"
-                ],
-                "tierSlotDrop": null
+                }
               },
               {
                 "id": 16825,
                 "instanceId": 80,
+                "name": "Entombed Sentinels",
+                "defaultOrder": 1,
+                "wclId": 3445,
+                "maxItemLevel": 321,
+                "thumbnailUrl": "https://wowaudit-assets.nyc3.cdn.digitaloceanspaces.com/images/achievement-icons/inv_121_raid_achievement_golems.jpg",
+                "zoomUrl": "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-143437.jpg",
+                "encounterAreaImages": [
+                  "Platform"
+                ],
+                "tierSlotDrop": "hands",
                 "swappablePhases": null,
                 "wclToTimelinePhases": {
                   "heroic": [
@@ -582,23 +600,11 @@
                       2
                     ]
                   ]
-                },
-                "name": "Entombed Sentinels",
-                "defaultOrder": 1,
-                "wclId": 3445,
-                "maxItemLevel": 321,
-                "thumbnailUrl": "https://wowaudit-assets.nyc3.cdn.digitaloceanspaces.com/images/achievement-icons/inv_121_raid_achievement_golems.jpg",
-                "zoomUrl": "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-143437.jpg",
-                "encounterAreaImages": [
-                  "Platform"
-                ],
-                "tierSlotDrop": "hands"
+                }
               },
               {
                 "id": 16826,
                 "instanceId": 80,
-                "swappablePhases": null,
-                "wclToTimelinePhases": null,
                 "name": "Vashnik the Malignant",
                 "defaultOrder": 2,
                 "wclId": 3455,
@@ -608,17 +614,13 @@
                 "encounterAreaImages": [
                   "Room"
                 ],
-                "tierSlotDrop": "chest"
+                "tierSlotDrop": "chest",
+                "swappablePhases": null,
+                "wclToTimelinePhases": null
               },
               {
                 "id": 16827,
                 "instanceId": 80,
-                "swappablePhases": [
-                  1,
-                  2,
-                  3
-                ],
-                "wclToTimelinePhases": null,
                 "name": "The Lost Explorers",
                 "defaultOrder": 3,
                 "wclId": 3497,
@@ -628,13 +630,17 @@
                 "encounterAreaImages": [
                   "Platform"
                 ],
-                "tierSlotDrop": "shoulder"
+                "tierSlotDrop": "shoulder",
+                "swappablePhases": [
+                  1,
+                  2,
+                  3
+                ],
+                "wclToTimelinePhases": null
               },
               {
                 "id": 16828,
                 "instanceId": 80,
-                "swappablePhases": null,
-                "wclToTimelinePhases": null,
                 "name": "Sszorak",
                 "defaultOrder": 4,
                 "wclId": 3420,
@@ -644,13 +650,13 @@
                 "encounterAreaImages": [
                   "Platform"
                 ],
-                "tierSlotDrop": "legs"
+                "tierSlotDrop": "legs",
+                "swappablePhases": null,
+                "wclToTimelinePhases": null
               },
               {
                 "id": 16829,
                 "instanceId": 80,
-                "swappablePhases": null,
-                "wclToTimelinePhases": null,
                 "name": "The Twin Fangs",
                 "defaultOrder": 5,
                 "wclId": 3421,
@@ -660,11 +666,23 @@
                 "encounterAreaImages": [
                   "Platform"
                 ],
-                "tierSlotDrop": "head"
+                "tierSlotDrop": "head",
+                "swappablePhases": null,
+                "wclToTimelinePhases": null
               },
               {
                 "id": 16830,
                 "instanceId": 80,
+                "name": "The Coiled Altar",
+                "defaultOrder": 6,
+                "wclId": 3429,
+                "maxItemLevel": 327,
+                "thumbnailUrl": "https://wowaudit-assets.nyc3.cdn.digitaloceanspaces.com/images/achievement-icons/inv_121_raid_achievement_zuljinmalacrass.jpg",
+                "zoomUrl": "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-142472.jpg",
+                "encounterAreaImages": [
+                  "Platform"
+                ],
+                "tierSlotDrop": null,
                 "swappablePhases": null,
                 "wclToTimelinePhases": {
                   "mythic": [
@@ -681,23 +699,11 @@
                       4
                     ]
                   ]
-                },
-                "name": "The Coiled Altar",
-                "defaultOrder": 6,
-                "wclId": 3429,
-                "maxItemLevel": 327,
-                "thumbnailUrl": "https://wowaudit-assets.nyc3.cdn.digitaloceanspaces.com/images/achievement-icons/inv_121_raid_achievement_zuljinmalacrass.jpg",
-                "zoomUrl": "https://render.worldofwarcraft.com/eu/npcs/zoom/creature-display-142472.jpg",
-                "encounterAreaImages": [
-                  "Platform"
-                ],
-                "tierSlotDrop": null
+                }
               },
               {
                 "id": 16831,
                 "instanceId": 80,
-                "swappablePhases": null,
-                "wclToTimelinePhases": null,
                 "name": "Ula'tek",
                 "defaultOrder": 7,
                 "wclId": 3492,
@@ -710,21 +716,23 @@
                   "Left Corridor",
                   "Right Corridor"
                 ],
-                "tierSlotDrop": null
+                "tierSlotDrop": null,
+                "swappablePhases": null,
+                "wclToTimelinePhases": null
               }
-            ],
-            "wclId": 53,
-            "wclPartition": null,
-            "releaseDate": "2026-08-18",
-            "legacyImagePath": "https://data.wowaudit.com/img/the-venomous-abyss-small.jpeg",
-            "droptimizerId": 1320,
-            "maxItemLevel": 318,
-            "gameVersion": "live",
-            "raidSize": 20
+            ]
           },
           {
             "id": 81,
             "name": "The Tidebound Grotto",
+            "wclId": 53,
+            "wclPartition": null,
+            "releaseDate": "2026-08-18",
+            "legacyImagePath": "https://data.wowaudit.com/img/the-tidebound-grotto-small.jpeg",
+            "droptimizerId": 1317,
+            "maxItemLevel": 318,
+            "gameVersion": "live",
+            "raidSize": 15,
             "altRaidSize": null,
             "maxRaidSize": 25,
             "thumbnailUrl": null,
@@ -735,8 +743,6 @@
               {
                 "id": 16832,
                 "instanceId": 81,
-                "swappablePhases": null,
-                "wclToTimelinePhases": null,
                 "name": "Nymrissa Wavecaller",
                 "defaultOrder": 0,
                 "wclId": 3379,
@@ -746,21 +752,23 @@
                 "encounterAreaImages": [
                   "Room"
                 ],
-                "tierSlotDrop": null
+                "tierSlotDrop": null,
+                "swappablePhases": null,
+                "wclToTimelinePhases": null
               }
-            ],
-            "wclId": 53,
-            "wclPartition": null,
-            "releaseDate": "2026-08-18",
-            "legacyImagePath": "https://data.wowaudit.com/img/the-tidebound-grotto-small.jpeg",
-            "droptimizerId": 1317,
-            "maxItemLevel": 318,
-            "gameVersion": "live",
-            "raidSize": 15
+            ]
           },
           {
             "id": 84,
             "name": "The Unbinding of Kith'ix",
+            "wclId": 53,
+            "wclPartition": null,
+            "releaseDate": "2026-10-13",
+            "legacyImagePath": "https://data.wowaudit.com/img/the-unbinding-of-kith-ix-small.jpeg",
+            "droptimizerId": 1324,
+            "maxItemLevel": 318,
+            "gameVersion": "live",
+            "raidSize": 15,
             "altRaidSize": null,
             "maxRaidSize": 25,
             "thumbnailUrl": null,
@@ -771,8 +779,6 @@
               {
                 "id": 16847,
                 "instanceId": 84,
-                "swappablePhases": null,
-                "wclToTimelinePhases": null,
                 "name": "Kith'ix",
                 "defaultOrder": 0,
                 "wclId": 3513,
@@ -782,17 +788,11 @@
                 "encounterAreaImages": [
                   "Room"
                 ],
-                "tierSlotDrop": null
+                "tierSlotDrop": null,
+                "swappablePhases": null,
+                "wclToTimelinePhases": null
               }
-            ],
-            "wclId": 53,
-            "wclPartition": null,
-            "releaseDate": "2026-10-13",
-            "legacyImagePath": "https://data.wowaudit.com/img/the-unbinding-of-kith-ix-small.jpeg",
-            "droptimizerId": 1324,
-            "maxItemLevel": 318,
-            "gameVersion": "live",
-            "raidSize": 15
+            ]
           }
         ],
         "raid_loot": true,
@@ -871,31 +871,153 @@
       "id": 5454065,
       "name": "Xeonio",
       "realm": "Proudmoore",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
     },
     {
       "id": 4983738,
       "name": "Squidward",
       "realm": "Burning Blade",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
     },
     {
       "id": 8958229,
       "name": "Brigdèss",
       "realm": "Proudmoore",
-      "data": null
+      "data": {
+        "dungeons_done": [
+          {
+            "level": 16,
+            "dungeon": 399
+          },
+          {
+            "level": 16,
+            "dungeon": 586
+          },
+          {
+            "level": 17,
+            "dungeon": 588
+          },
+          {
+            "level": 16,
+            "dungeon": 250
+          }
+        ],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 4,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": 318,
+            "option_2": 318,
+            "option_3": null
+          },
+          "world": {
+            "option_1": 305,
+            "option_2": 305,
+            "option_3": 305
+          }
+        }
+      }
     },
     {
       "id": 5042615,
       "name": "Asethi",
       "realm": "Proudmoore",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": 305,
+            "option_2": 305,
+            "option_3": 305
+          }
+        }
+      }
     },
     {
       "id": 4618046,
       "name": "Vandredor",
       "realm": "Garrosh",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": 305,
+            "option_2": 305,
+            "option_3": 305
+          }
+        }
+      }
     },
     {
       "id": 4725968,
@@ -928,30 +1050,6 @@
       "id": 4669066,
       "name": "Nóva",
       "realm": "Hyjal",
-      "data": null
-    },
-    {
-      "id": 7422636,
-      "name": "Aerenn",
-      "realm": "Zul'jin",
-      "data": null
-    },
-    {
-      "id": 4826470,
-      "name": "Mubyoshii",
-      "realm": "Area 52",
-      "data": null
-    },
-    {
-      "id": 3289290,
-      "name": "Faredon",
-      "realm": "Area 52",
-      "data": null
-    },
-    {
-      "id": 19468317,
-      "name": "Tazendruid",
-      "realm": "Wyrmrest Accord",
       "data": {
         "dungeons_done": [],
         "world_quests_done": 0,
@@ -976,18 +1074,115 @@
       }
     },
     {
-      "id": 19545619,
-      "name": "Sneakyninya",
+      "id": 7422636,
+      "name": "Aerenn",
+      "realm": "Zul'jin",
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 4826470,
+      "name": "Mubyoshii",
       "realm": "Area 52",
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 3289290,
+      "name": "Faredon",
+      "realm": "Area 52",
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 19468317,
+      "name": "Tazendruid",
+      "realm": "Wyrmrest Accord",
       "data": {
         "dungeons_done": [
           {
-            "level": 16,
-            "dungeon": 588
+            "level": 19,
+            "dungeon": 584
+          },
+          {
+            "level": 21,
+            "dungeon": 586
+          },
+          {
+            "level": 21,
+            "dungeon": 586
+          },
+          {
+            "level": 20,
+            "dungeon": 250
+          },
+          {
+            "level": 21,
+            "dungeon": 399
           }
         ],
-        "world_quests_done": 0,
-        "regular_mythic_dungeons_done": 1,
+        "world_quests_done": 2,
+        "regular_mythic_dungeons_done": 4,
         "vault_options": {
           "raids": {
             "option_1": null,
@@ -996,7 +1191,59 @@
           },
           "dungeons": {
             "option_1": 318,
+            "option_2": 318,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
             "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 19545619,
+      "name": "Sneakyninya",
+      "realm": "Area 52",
+      "data": {
+        "dungeons_done": [
+          {
+            "level": 16,
+            "dungeon": 588
+          },
+          {
+            "level": 19,
+            "dungeon": 584
+          },
+          {
+            "level": 21,
+            "dungeon": 586
+          },
+          {
+            "level": 21,
+            "dungeon": 586
+          },
+          {
+            "level": 20,
+            "dungeon": 250
+          },
+          {
+            "level": 21,
+            "dungeon": 399
+          }
+        ],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 5,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": 318,
+            "option_2": 318,
             "option_3": null
           },
           "world": {
@@ -1011,19 +1258,82 @@
       "id": 4579033,
       "name": "Arthaidin",
       "realm": "Illidan",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
     },
     {
       "id": 4965817,
       "name": "Melarorah",
       "realm": "Area 52",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
     },
     {
       "id": 5014656,
       "name": "Xret",
       "realm": "Area 52",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
     },
     {
       "id": 4370862,
@@ -1057,6 +1367,38 @@
       "name": "Thunderfyst",
       "realm": "Area 52",
       "data": {
+        "dungeons_done": [
+          {
+            "level": 21,
+            "dungeon": 587
+          }
+        ],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 1,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": 318,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 5121174,
+      "name": "Darkdrpepper",
+      "realm": "Area 52",
+      "data": {
         "dungeons_done": [],
         "world_quests_done": 0,
         "regular_mythic_dungeons_done": 0,
@@ -1078,12 +1420,6 @@
           }
         }
       }
-    },
-    {
-      "id": 5121174,
-      "name": "Darkdrpepper",
-      "realm": "Area 52",
-      "data": null
     },
     {
       "id": 4471156,
@@ -1116,7 +1452,28 @@
       "id": 10581386,
       "name": "Orchuntarded",
       "realm": "Tichondrius",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": 305,
+            "option_2": 305,
+            "option_3": 305
+          }
+        }
+      }
     }
   ]
 }
