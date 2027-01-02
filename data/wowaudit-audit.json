@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-02T07:57:07.636Z",
+  "fetchedAt": "2027-01-02T11:01:55.789Z",
   "periodInfo": {
     "current_period": 1096,
     "current_season": {
@@ -1199,6 +1199,10 @@
           {
             "level": 10,
             "dungeon": 587
+          },
+          {
+            "level": 11,
+            "dungeon": 586
           }
         ],
         "world_quests_done": 0,
@@ -1467,7 +1471,28 @@
       "id": 9539877,
       "name": "Loviatare",
       "realm": "Proudmoore",
-      "data": null
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
     },
     {
       "id": 12764079,
@@ -1910,19 +1935,21 @@
     },
     "9539877": {
       "earned": {
-        "Myth": 948,
-        "Hero": 904,
-        "Champion": 525,
-        "Veteran": 672
+        "Myth": 1363,
+        "Hero": 1294,
+        "Champion": 535,
+        "Veteran": 682
       },
       "uncapped": {
         "Myth": {
           "/quest=97910": 20,
-          "/achievement=63332": 30
+          "/achievement=63332": 30,
+          "/achievement=63716": 20
         },
         "Hero": {
           "/quest=97910": 20,
           "/achievement=63332": 30,
+          "/achievement=63716": 20,
           "/achievement=63326": 30
         }
       }
@@ -2005,7 +2032,7 @@
     },
     "19545619": {
       "earned": {
-        "Myth": 2112,
+        "Myth": 2126,
         "Hero": 1873,
         "Champion": 1154,
         "Veteran": 1515
