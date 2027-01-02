@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-02T07:02:55.495Z",
+  "fetchedAt": "2027-01-02T07:57:07.636Z",
   "periodInfo": {
     "current_period": 1096,
     "current_season": {
@@ -922,82 +922,6 @@
       }
     },
     {
-      "id": 8958229,
-      "name": "Brigdèss",
-      "realm": "Proudmoore",
-      "data": {
-        "dungeons_done": [
-          {
-            "level": 16,
-            "dungeon": 399
-          },
-          {
-            "level": 16,
-            "dungeon": 586
-          },
-          {
-            "level": 17,
-            "dungeon": 588
-          },
-          {
-            "level": 16,
-            "dungeon": 250
-          },
-          {
-            "level": 16,
-            "dungeon": 250
-          },
-          {
-            "level": 18,
-            "dungeon": 249
-          },
-          {
-            "level": 17,
-            "dungeon": 587
-          },
-          {
-            "level": 17,
-            "dungeon": 250
-          },
-          {
-            "level": 17,
-            "dungeon": 584
-          },
-          {
-            "level": 18,
-            "dungeon": 585
-          },
-          {
-            "level": 18,
-            "dungeon": 587
-          },
-          {
-            "level": 18,
-            "dungeon": 399
-          }
-        ],
-        "world_quests_done": 0,
-        "regular_mythic_dungeons_done": 8,
-        "vault_options": {
-          "raids": {
-            "option_1": null,
-            "option_2": null,
-            "option_3": null
-          },
-          "dungeons": {
-            "option_1": 318,
-            "option_2": 318,
-            "option_3": 318
-          },
-          "world": {
-            "option_1": null,
-            "option_2": null,
-            "option_3": null
-          }
-        }
-      }
-    },
-    {
       "id": 5042615,
       "name": "Asethi",
       "realm": "Proudmoore",
@@ -1513,6 +1437,102 @@
       }
     },
     {
+      "id": 15196851,
+      "name": "Squivify",
+      "realm": "Firetree",
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 9539877,
+      "name": "Loviatare",
+      "realm": "Proudmoore",
+      "data": null
+    },
+    {
+      "id": 12764079,
+      "name": "Gorchi",
+      "realm": "Proudmoore",
+      "data": {
+        "dungeons_done": [],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 0,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
+      "id": 4746453,
+      "name": "Eleison",
+      "realm": "Malfurion",
+      "data": {
+        "dungeons_done": [
+          {
+            "level": 18,
+            "dungeon": 586
+          },
+          {
+            "level": 17,
+            "dungeon": 584
+          }
+        ],
+        "world_quests_done": 0,
+        "regular_mythic_dungeons_done": 2,
+        "vault_options": {
+          "raids": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          },
+          "dungeons": {
+            "option_1": 318,
+            "option_2": null,
+            "option_3": null
+          },
+          "world": {
+            "option_1": null,
+            "option_2": null,
+            "option_3": null
+          }
+        }
+      }
+    },
+    {
       "id": 10581386,
       "name": "Orchuntarded",
       "realm": "Tichondrius",
@@ -1707,6 +1727,27 @@
         }
       }
     },
+    "4746453": {
+      "earned": {
+        "Myth": 1813,
+        "Hero": 1635,
+        "Champion": 1046,
+        "Veteran": 1523
+      },
+      "uncapped": {
+        "Myth": {
+          "/quest=97910": 20,
+          "/achievement=63332": 30,
+          "/achievement=63716": 20
+        },
+        "Hero": {
+          "/quest=97910": 20,
+          "/achievement=63332": 30,
+          "/achievement=63716": 20,
+          "/achievement=63326": 30
+        }
+      }
+    },
     "4826470": {
       "earned": {
         "Myth": 1633,
@@ -1867,23 +1908,21 @@
         }
       }
     },
-    "8958229": {
+    "9539877": {
       "earned": {
-        "Myth": 1885,
-        "Hero": 1417,
-        "Champion": 625,
-        "Veteran": 660
+        "Myth": 948,
+        "Hero": 904,
+        "Champion": 525,
+        "Veteran": 672
       },
       "uncapped": {
         "Myth": {
           "/quest=97910": 20,
-          "/achievement=63332": 30,
-          "/achievement=63716": 20
+          "/achievement=63332": 30
         },
         "Hero": {
           "/quest=97910": 20,
           "/achievement=63332": 30,
-          "/achievement=63716": 20,
           "/achievement=63326": 30
         }
       }
@@ -1906,6 +1945,43 @@
           "/achievement=63332": 30,
           "/achievement=63716": 20,
           "/achievement=63326": 30
+        }
+      }
+    },
+    "12764079": {
+      "earned": {
+        "Myth": 1610,
+        "Hero": 1815,
+        "Champion": 1090,
+        "Veteran": 1475
+      },
+      "uncapped": {
+        "Myth": {
+          "/quest=97910": 20,
+          "/achievement=63332": 30,
+          "/achievement=63716": 20
+        },
+        "Hero": {
+          "/quest=97910": 20,
+          "/achievement=63332": 30,
+          "/achievement=63716": 20,
+          "/achievement=63326": 30
+        }
+      }
+    },
+    "15196851": {
+      "earned": {
+        "Myth": 1494,
+        "Hero": 961,
+        "Champion": 120,
+        "Veteran": 80
+      },
+      "uncapped": {
+        "Myth": {
+          "/quest=97910": 20
+        },
+        "Hero": {
+          "/quest=97910": 20
         }
       }
     },

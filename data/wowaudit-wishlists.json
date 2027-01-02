@@ -843,1531 +843,6 @@
       ]
     },
     {
-      "id": 8958229,
-      "name": "Brigdèss",
-      "realm": "Proudmoore",
-      "instances": [
-        {
-          "id": 80,
-          "name": "The Venomous Abyss",
-          "difficulties": [
-            {
-              "difficulty": "mythic",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": "2026-10-14T23:49:26.000+00:00",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:56.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:35.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:17.000Z"
-                },
-                "report_id": {
-                  "Assassination": "5vFsC6J18f29ie2Txs2yu6",
-                  "Outlaw": null,
-                  "Subtlety": "a2QXYd2Gh85nkKSyio7bjd"
-                },
-                "encounters": [
-                  {
-                    "name": "Nek'zali the Soulcoiler",
-                    "encounter_percentage": 1.0186,
-                    "encounter_absolute": 2238,
-                    "items": [
-                      {
-                        "name": "Vestment of the Awakening",
-                        "id": 268235,
-                        "slot": "chest",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1558,
-                            "percentage": 0.6893
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.6893,
-                            "absolute": 1558.6265,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271513
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271513
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Amani Summoning Shawl",
-                        "id": 268248,
-                        "slot": "back",
-                        "score_by_spec": {
-                          "Assassination": {
-                            "score": 680,
-                            "percentage": 0.3293
-                          }
-                        },
-                        "alternative": {
-                          "item": 268253,
-                          "percentage": 0.8805,
-                          "absolute": 1990.9153,
-                          "item_level": 344
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.3293,
-                            "absolute": 680.0013,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 268253
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 268253
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Entombed Sentinels",
-                    "encounter_percentage": 1.7248,
-                    "encounter_absolute": 3790,
-                    "items": [
-                      {
-                        "name": "Shadow Hunter's Warmask",
-                        "id": 268219,
-                        "slot": "head",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1592,
-                            "percentage": 0.7041
-                          }
-                        },
-                        "alternative": {
-                          "item": 271875,
-                          "percentage": 2.6653,
-                          "absolute": 6026.3701,
-                          "item_level": 344
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.7041,
-                            "absolute": 1592.1063,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271510
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271510
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Ancient Construct's Venomshiv",
-                        "id": 268204,
-                        "slot": "main_hand",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1047,
-                            "percentage": 0.4633
-                          }
-                        },
-                        "alternative": {
-                          "item": 268264,
-                          "percentage": 0.5296,
-                          "absolute": 1197.4174,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.4633,
-                            "absolute": 1047.583,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 331,
-                                "id": 237837
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 271093
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Keeper's Seething Core",
-                        "id": 270165,
-                        "slot": "trinket",
-                        "score_by_spec": {
-                          "Assassination": {
-                            "score": 1151,
-                            "percentage": 0.5574
-                          }
-                        },
-                        "alternative": {
-                          "item": 270173,
-                          "percentage": 2.4951,
-                          "absolute": 5152.7704,
-                          "item_level": 344
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5574,
-                            "absolute": 1151.1716,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 334,
-                                "id": 270168
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 270175
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Vashnik the Malignant",
-                    "encounter_percentage": 3.0134,
-                    "encounter_absolute": 6691,
-                    "items": [
-                      {
-                        "name": "Vile Alchemist's Band",
-                        "id": 268249,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 2791,
-                            "percentage": 1.2344
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.2344,
-                            "absolute": 2791.0803,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 158366
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 240949
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Venomcured Icon",
-                        "id": 270927,
-                        "slot": "chest",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1182,
-                            "percentage": 0.5232
-                          },
-                          "Assassination": {
-                            "score": 109,
-                            "percentage": 0.053
-                          }
-                        },
-                        "alternative": {
-                          "item": 268235,
-                          "percentage": 0.6893,
-                          "absolute": 1558.6265,
-                          "item_level": 318
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5232,
-                            "absolute": 1182.9652,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271513
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271513
-                              }
-                            }
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.053,
-                            "absolute": 109.5455,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Frothing Venom Spaulders",
-                        "id": 268246,
-                        "slot": "shoulder",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1448,
-                            "percentage": 0.6404
-                          },
-                          "Assassination": {
-                            "score": 1161,
-                            "percentage": 0.5624
-                          }
-                        },
-                        "alternative": {
-                          "item": 270923,
-                          "percentage": 1.0795,
-                          "absolute": 2440.932,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.6404,
-                            "absolute": 1448.1001,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271508
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271508
-                              }
-                            }
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5624,
-                            "absolute": 1161.4265,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271508
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271508
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "The Lost Explorers",
-                    "encounter_percentage": 2.0313,
-                    "encounter_absolute": 4405,
-                    "items": [
-                      {
-                        "name": "Venomcured Remnant",
-                        "id": 270923,
-                        "slot": "shoulder",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 2440,
-                            "percentage": 1.0795
-                          },
-                          "Assassination": {
-                            "score": 1272,
-                            "percentage": 0.6161
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.0795,
-                            "absolute": 2440.932,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271508
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271508
-                              }
-                            }
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.6161,
-                            "absolute": 1272.3294,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271508
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271508
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Gebbo's Bottomless Bag",
-                        "id": 270164,
-                        "slot": "trinket",
-                        "score_by_spec": {
-                          "Assassination": {
-                            "score": 693,
-                            "percentage": 0.3357
-                          }
-                        },
-                        "alternative": {
-                          "item": 270165,
-                          "percentage": 0.5574,
-                          "absolute": 1151.1716,
-                          "item_level": 321
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.3357,
-                            "absolute": 693.3445,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 334,
-                                "id": 270168
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 270175
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Sszorak",
-                    "encounter_percentage": 1.1697,
-                    "encounter_absolute": 2495,
-                    "items": [
-                      {
-                        "name": "Venomcured Relic",
-                        "id": 270919,
-                        "slot": "legs",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 199,
-                            "percentage": 0.0883
-                          },
-                          "Assassination": {
-                            "score": 1501,
-                            "percentage": 0.7271
-                          }
-                        },
-                        "alternative": {
-                          "item": 268225,
-                          "percentage": 1.5457,
-                          "absolute": 3495.0657,
-                          "item_level": 344
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.0883,
-                            "absolute": 199.6882,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 268225
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271509
-                              }
-                            }
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.7271,
-                            "absolute": 1501.5367,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 268225
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271509
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Ruthless Slaughtergrips",
-                        "id": 268234,
-                        "slot": "hands",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 738,
-                            "percentage": 0.3267
-                          },
-                          "Assassination": {
-                            "score": 57,
-                            "percentage": 0.0276
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.3267,
-                            "absolute": 738.6435,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271511
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271511
-                              }
-                            }
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.0276,
-                            "absolute": 57.0052,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "The Twin Fangs",
-                    "encounter_percentage": 0.8975,
-                    "encounter_absolute": 2028,
-                    "items": [
-                      {
-                        "name": "Venomcured Effigy",
-                        "id": 270915,
-                        "slot": "head",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 831,
-                            "percentage": 0.3679
-                          }
-                        },
-                        "alternative": {
-                          "item": 268219,
-                          "percentage": 0.7041,
-                          "absolute": 1592.1063,
-                          "item_level": 321
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.3679,
-                            "absolute": 831.8474,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271510
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271510
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Ravenous Feaster's Fang",
-                        "id": 268264,
-                        "slot": "main_hand",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1197,
-                            "percentage": 0.5296
-                          }
-                        },
-                        "alternative": {
-                          "item": 271093,
-                          "percentage": 1.9288,
-                          "absolute": 3983.3073,
-                          "item_level": 344
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5296,
-                            "absolute": 1197.4174,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 331,
-                                "id": 237837
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 271093
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "The Coiled Altar",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Ula'tek",
-                    "encounter_percentage": 1.8141,
-                    "encounter_absolute": 3958,
-                    "items": [
-                      {
-                        "name": "Slumbering Coil Curio",
-                        "id": 270909,
-                        "slot": null,
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 2453,
-                            "percentage": 1.085
-                          },
-                          "Assassination": {
-                            "score": 1505,
-                            "percentage": 0.7291
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.085,
-                            "absolute": 2453.2325,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.7291,
-                            "absolute": 1505.6278,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "total_percentage": 11.6694,
-                "total_absolute": 25605
-              }
-            },
-            {
-              "difficulty": "heroic",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": "2026-10-14T23:48:49.000+00:00",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:23.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:31.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:51:55.000Z"
-                },
-                "report_id": {
-                  "Assassination": "8xTBZMFzP6QgULgR6m7ngt",
-                  "Outlaw": null,
-                  "Subtlety": "oWSww45UW8i4cyUY2H5g84"
-                },
-                "encounters": [
-                  {
-                    "name": "Nek'zali the Soulcoiler",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Entombed Sentinels",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Vashnik the Malignant",
-                    "encounter_percentage": 0.672,
-                    "encounter_absolute": 1511,
-                    "items": [
-                      {
-                        "name": "Vile Alchemist's Band",
-                        "id": 268249,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1511,
-                            "percentage": 0.672
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.672,
-                            "absolute": 1511.8503,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 158366
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 240949
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "The Lost Explorers",
-                    "encounter_percentage": 0.3538,
-                    "encounter_absolute": 796,
-                    "items": [
-                      {
-                        "name": "Venomcured Remnant",
-                        "id": 270923,
-                        "slot": "shoulder",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 796,
-                            "percentage": 0.3538
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.3538,
-                            "absolute": 796.0318,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271508
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271508
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Sszorak",
-                    "encounter_percentage": 0.2982,
-                    "encounter_absolute": 670,
-                    "items": [
-                      {
-                        "name": "Ruthless Slaughtergrips",
-                        "id": 268234,
-                        "slot": "hands",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 670,
-                            "percentage": 0.2982
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.2982,
-                            "absolute": 670.889,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271511
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271511
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "The Twin Fangs",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "The Coiled Altar",
-                    "encounter_percentage": 0.2849,
-                    "encounter_absolute": 629,
-                    "items": [
-                      {
-                        "name": "Sash of the Forlorn Vessel",
-                        "id": 268256,
-                        "slot": "waist",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 514,
-                            "percentage": 0.2289
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.2289,
-                            "absolute": 514.9103,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 251189
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 268256
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Zul'jin's Guillotine Technique",
-                        "id": 270173,
-                        "slot": "trinket",
-                        "score_by_spec": {
-                          "Assassination": {
-                            "score": 115,
-                            "percentage": 0.056
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:48:49.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.056,
-                            "absolute": 115.1326,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 334,
-                                "id": 270168
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 270175
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Ula'tek",
-                    "encounter_percentage": 1.3619,
-                    "encounter_absolute": 3063,
-                    "items": [
-                      {
-                        "name": "Slumbering Coil Curio",
-                        "id": 270909,
-                        "slot": null,
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 936,
-                            "percentage": 0.4161
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.4161,
-                            "absolute": 936.0782,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Gaze of the Coiled Watcher",
-                        "id": 271875,
-                        "slot": "head",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 2127,
-                            "percentage": 0.9458
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.9458,
-                            "absolute": 2127.9595,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271510
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271510
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "total_percentage": 2.9708,
-                "total_absolute": 6669
-              }
-            },
-            {
-              "difficulty": "normal",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": null,
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:00.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:14.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:51:53.000Z"
-                },
-                "report_id": {
-                  "Assassination": "vCKNM5CEx9HNi8SkuwuRQz",
-                  "Outlaw": null,
-                  "Subtlety": "koQa3zBg9oNUQHXS8DYbXv"
-                },
-                "encounters": [
-                  {
-                    "name": "Nek'zali the Soulcoiler",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Entombed Sentinels",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Vashnik the Malignant",
-                    "encounter_percentage": 0.1961,
-                    "encounter_absolute": 441,
-                    "items": [
-                      {
-                        "name": "Vile Alchemist's Band",
-                        "id": 268249,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 441,
-                            "percentage": 0.1961
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:00.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.1961,
-                            "absolute": 441.1407,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 158366
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 240949
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "The Lost Explorers",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Sszorak",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "The Twin Fangs",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "The Coiled Altar",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  },
-                  {
-                    "name": "Ula'tek",
-                    "encounter_percentage": 0.1387,
-                    "encounter_absolute": 312,
-                    "items": [
-                      {
-                        "name": "Gaze of the Coiled Watcher",
-                        "id": 271875,
-                        "slot": "head",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 312,
-                            "percentage": 0.1387
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:00.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.1387,
-                            "absolute": 312.0972,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271510
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271510
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "total_percentage": 0.3348,
-                "total_absolute": 753
-              }
-            }
-          ]
-        },
-        {
-          "id": 81,
-          "name": "The Tidebound Grotto",
-          "difficulties": [
-            {
-              "difficulty": "mythic",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": "2026-10-14T23:49:26.000+00:00",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:56.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:35.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:17.000Z"
-                },
-                "report_id": {
-                  "Assassination": "5vFsC6J18f29ie2Txs2yu6",
-                  "Outlaw": null,
-                  "Subtlety": "a2QXYd2Gh85nkKSyio7bjd"
-                },
-                "encounters": [
-                  {
-                    "name": "Nymrissa Wavecaller",
-                    "encounter_percentage": 1.5284,
-                    "encounter_absolute": 3415,
-                    "items": [
-                      {
-                        "name": "Alluring Bubbleband",
-                        "id": 268266,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1550,
-                            "percentage": 0.6858
-                          },
-                          "Assassination": {
-                            "score": 421,
-                            "percentage": 0.2039
-                          }
-                        },
-                        "alternative": {
-                          "item": 268249,
-                          "percentage": 1.2344,
-                          "absolute": 2791.0803,
-                          "item_level": 321
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.6858,
-                            "absolute": 1550.7271,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 158366
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 240949
-                              }
-                            }
-                          },
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.2039,
-                            "absolute": 421.0656,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Breakwater Boots",
-                        "id": 268247,
-                        "slot": "feet",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 1444,
-                            "percentage": 0.6387
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:56.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.6387,
-                            "absolute": 1444.1985,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 159304
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 244569
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "total_percentage": 1.5284,
-                "total_absolute": 3415
-              }
-            },
-            {
-              "difficulty": "heroic",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": "2026-10-14T23:48:49.000+00:00",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:23.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:31.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:51:55.000Z"
-                },
-                "report_id": {
-                  "Assassination": "8xTBZMFzP6QgULgR6m7ngt",
-                  "Outlaw": null,
-                  "Subtlety": "oWSww45UW8i4cyUY2H5g84"
-                },
-                "encounters": [
-                  {
-                    "name": "Nymrissa Wavecaller",
-                    "encounter_percentage": 0.1158,
-                    "encounter_absolute": 260,
-                    "items": [
-                      {
-                        "name": "Alluring Bubbleband",
-                        "id": 268266,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Subtlety": {
-                            "score": 260,
-                            "percentage": 0.1158
-                          }
-                        },
-                        "alternative": {
-                          "item": 268249,
-                          "percentage": 0.672,
-                          "absolute": 1511.8503,
-                          "item_level": 308
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Subtlety",
-                            "timestamp": "2026-09-23T23:52:23.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.1158,
-                            "absolute": 260.5425,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 158366
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 240949
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "total_percentage": 0.1158,
-                "total_absolute": 260
-              }
-            },
-            {
-              "difficulty": "normal",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": null,
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:00.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:14.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:51:53.000Z"
-                },
-                "report_id": {
-                  "Assassination": "vCKNM5CEx9HNi8SkuwuRQz",
-                  "Outlaw": null,
-                  "Subtlety": "koQa3zBg9oNUQHXS8DYbXv"
-                },
-                "encounters": [
-                  {
-                    "name": "Nymrissa Wavecaller",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  }
-                ],
-                "total_percentage": 0,
-                "total_absolute": 0
-              }
-            }
-          ]
-        },
-        {
-          "id": 84,
-          "name": "The Unbinding of Kith'ix",
-          "difficulties": [
-            {
-              "difficulty": "mythic",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": "2026-10-14T23:49:26.000+00:00",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:56.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:35.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:17.000Z"
-                },
-                "report_id": {
-                  "Assassination": "5vFsC6J18f29ie2Txs2yu6",
-                  "Outlaw": null,
-                  "Subtlety": "a2QXYd2Gh85nkKSyio7bjd"
-                },
-                "encounters": [
-                  {
-                    "name": "Kith'ix",
-                    "encounter_percentage": 0.5042,
-                    "encounter_absolute": 1041,
-                    "items": [
-                      {
-                        "name": "Chestwrap of Palpable Terror",
-                        "id": 281236,
-                        "slot": "chest",
-                        "score_by_spec": {
-                          "Assassination": {
-                            "score": 1041,
-                            "percentage": 0.5042
-                          }
-                        },
-                        "alternative": {
-                          "item": 268235,
-                          "percentage": 0.6893,
-                          "absolute": 1558.6265,
-                          "item_level": 318
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Assassination",
-                            "timestamp": "2026-10-14T23:49:26.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5042,
-                            "absolute": 1041.3099,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "total_percentage": 0.5042,
-                "total_absolute": 1041
-              }
-            },
-            {
-              "difficulty": "heroic",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": "2026-10-14T23:48:49.000+00:00",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:23.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:31.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:51:55.000Z"
-                },
-                "report_id": {
-                  "Assassination": "8xTBZMFzP6QgULgR6m7ngt",
-                  "Outlaw": null,
-                  "Subtlety": "oWSww45UW8i4cyUY2H5g84"
-                },
-                "encounters": [
-                  {
-                    "name": "Kith'ix",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  }
-                ],
-                "total_percentage": 0,
-                "total_absolute": 0
-              }
-            },
-            {
-              "difficulty": "normal",
-              "wishlist": {
-                "updated_at": {
-                  "Assassination": null,
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:52:00.000+00:00"
-                },
-                "report_uploaded_at": {
-                  "Assassination": "2026-10-14T23:48:14.000Z",
-                  "Outlaw": null,
-                  "Subtlety": "2026-09-23T23:51:53.000Z"
-                },
-                "report_id": {
-                  "Assassination": "vCKNM5CEx9HNi8SkuwuRQz",
-                  "Outlaw": null,
-                  "Subtlety": "koQa3zBg9oNUQHXS8DYbXv"
-                },
-                "encounters": [
-                  {
-                    "name": "Kith'ix",
-                    "encounter_percentage": 0,
-                    "encounter_absolute": 0,
-                    "items": []
-                  }
-                ],
-                "total_percentage": 0,
-                "total_absolute": 0
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": 5042615,
       "name": "Asethi",
       "realm": "Proudmoore",
@@ -5110,65 +3585,26 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Arcane": "2026-10-14T23:40:39.000+00:00",
+                  "Arcane": "2027-01-02T06:37:56.000+00:00",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:56.000Z",
+                  "Arcane": "2027-01-02T06:37:02.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "fK34eTB5kW7CiLDbYWfEXn",
+                  "Arcane": "bamyx5bqnwuZ1RtadjDSCg",
                   "Fire": null,
                   "Frost": null
                 },
                 "encounters": [
                   {
                     "name": "Nek'zali the Soulcoiler",
-                    "encounter_percentage": 0.804,
-                    "encounter_absolute": 1573,
-                    "items": [
-                      {
-                        "name": "Initiate's Sacrificial Tights",
-                        "id": 268236,
-                        "slot": "legs",
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 1573,
-                            "percentage": 0.804
-                          }
-                        },
-                        "alternative": {
-                          "item": 270918,
-                          "percentage": 0.8863,
-                          "absolute": 1734.7125,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.804,
-                            "absolute": 1573.6379,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 159234
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271563
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
                   },
                   {
                     "name": "Entombed Sentinels",
@@ -5178,8 +3614,8 @@
                   },
                   {
                     "name": "Vashnik the Malignant",
-                    "encounter_percentage": 1.0338,
-                    "encounter_absolute": 2022,
+                    "encounter_percentage": 0.1509,
+                    "encounter_absolute": 333,
                     "items": [
                       {
                         "name": "Venomwoven Icon",
@@ -5187,68 +3623,21 @@
                         "slot": "chest",
                         "score_by_spec": {
                           "Arcane": {
-                            "score": 1585,
-                            "percentage": 0.8101
+                            "score": 333,
+                            "percentage": 0.1509
                           }
                         },
                         "alternative": null,
                         "wishes": [
                           {
                             "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
                             "upgrade": null,
-                            "percentage": 0.8101,
-                            "absolute": 1585.6418,
+                            "percentage": 0.1509,
+                            "absolute": 333.5669,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271567
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271567
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Vile Alchemist's Band",
-                        "id": 268249,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 437,
-                            "percentage": 0.2237
-                          }
-                        },
-                        "alternative": {
-                          "item": 268252,
-                          "percentage": 0.4115,
-                          "absolute": 805.4995,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.2237,
-                            "absolute": 437.8932,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 273792
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 272148
-                              }
-                            }
+                            "outdated": null
                           }
                         ]
                       }
@@ -5256,127 +3645,36 @@
                   },
                   {
                     "name": "The Lost Explorers",
-                    "encounter_percentage": 0.5129,
-                    "encounter_absolute": 1003,
-                    "items": [
-                      {
-                        "name": "Venomwoven Remnant",
-                        "id": 270922,
-                        "slot": "shoulder",
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 1003,
-                            "percentage": 0.5129
-                          }
-                        },
-                        "alternative": {
-                          "item": 268241,
-                          "percentage": 0.5592,
-                          "absolute": 1094.4161,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5129,
-                            "absolute": 1003.8986,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271562
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271562
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
                   },
                   {
                     "name": "Sszorak",
-                    "encounter_percentage": 1.2978,
-                    "encounter_absolute": 2539,
+                    "encounter_percentage": 0.0288,
+                    "encounter_absolute": 63,
                     "items": [
-                      {
-                        "name": "Apex Brute's Claw Ring",
-                        "id": 268252,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 805,
-                            "percentage": 0.4115
-                          }
-                        },
-                        "alternative": {
-                          "item": 281029,
-                          "percentage": 0.7808,
-                          "absolute": 1528.2426,
-                          "item_level": 318
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.4115,
-                            "absolute": 805.4995,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 273792
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 272148
-                              }
-                            }
-                          }
-                        ]
-                      },
                       {
                         "name": "Venomwoven Relic",
                         "id": 270918,
                         "slot": "legs",
                         "score_by_spec": {
                           "Arcane": {
-                            "score": 1734,
-                            "percentage": 0.8863
+                            "score": 63,
+                            "percentage": 0.0288
                           }
                         },
-                        "alternative": {
-                          "item": 281235,
-                          "percentage": 1.2921,
-                          "absolute": 2528.9055,
-                          "item_level": 318
-                        },
+                        "alternative": null,
                         "wishes": [
                           {
                             "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
                             "upgrade": null,
-                            "percentage": 0.8863,
-                            "absolute": 1734.7125,
+                            "percentage": 0.0288,
+                            "absolute": 63.7352,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 159234
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271563
-                              }
-                            }
+                            "outdated": null
                           }
                         ]
                       }
@@ -5384,44 +3682,30 @@
                   },
                   {
                     "name": "The Twin Fangs",
-                    "encounter_percentage": 0.2519,
-                    "encounter_absolute": 493,
+                    "encounter_percentage": 0.0423,
+                    "encounter_absolute": 93,
                     "items": [
                       {
-                        "name": "Vexhul's Everflowing Gland",
-                        "id": 270170,
-                        "slot": "trinket",
+                        "name": "Ornaments of the Eternal Coil",
+                        "id": 268241,
+                        "slot": "shoulder",
                         "score_by_spec": {
                           "Arcane": {
-                            "score": 493,
-                            "percentage": 0.2519
+                            "score": 93,
+                            "percentage": 0.0423
                           }
                         },
-                        "alternative": {
-                          "item": 281215,
-                          "percentage": 0.8338,
-                          "absolute": 1631.9732,
-                          "item_level": 318
-                        },
+                        "alternative": null,
                         "wishes": [
                           {
                             "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
                             "upgrade": null,
-                            "percentage": 0.2519,
-                            "absolute": 493.1101,
+                            "percentage": 0.0423,
+                            "absolute": 93.4978,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 250215
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 270169
-                              }
-                            }
+                            "outdated": null
                           }
                         ]
                       }
@@ -5429,8 +3713,8 @@
                   },
                   {
                     "name": "The Coiled Altar",
-                    "encounter_percentage": 1.0531,
-                    "encounter_absolute": 2060,
+                    "encounter_percentage": 0.6282,
+                    "encounter_absolute": 1387,
                     "items": [
                       {
                         "name": "Grasps of the Eternal Shadow",
@@ -5438,96 +3722,18 @@
                         "slot": "hands",
                         "score_by_spec": {
                           "Arcane": {
-                            "score": 891,
-                            "percentage": 0.4553
+                            "score": 175,
+                            "percentage": 0.0794
                           }
                         },
                         "alternative": null,
                         "wishes": [
                           {
                             "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
                             "upgrade": null,
-                            "percentage": 0.4553,
-                            "absolute": 891.137,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 334,
-                                "id": 271565
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271565
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Baleful Hexblade",
-                        "id": 268211,
-                        "slot": "main_hand",
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 1169,
-                            "percentage": 0.5978
-                          }
-                        },
-                        "alternative": {
-                          "item": 271092,
-                          "percentage": 1.6036,
-                          "absolute": 3138.5845,
-                          "item_level": 344
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.5978,
-                            "absolute": 1169.9445,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 334,
-                                "id": 271092
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271092
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Ula'tek",
-                    "encounter_percentage": 1.5282,
-                    "encounter_absolute": 2990,
-                    "items": [
-                      {
-                        "name": "Slumbering Coil Curio",
-                        "id": 270909,
-                        "slot": null,
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 1783,
-                            "percentage": 0.9113
-                          }
-                        },
-                        "alternative": null,
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.9113,
-                            "absolute": 1783.5776,
+                            "percentage": 0.0794,
+                            "absolute": 175.4041,
                             "manually_edited": false,
                             "comment": null,
                             "outdated": null
@@ -5535,43 +3741,89 @@
                         ]
                       },
                       {
-                        "name": "Venomkeeper's Horrific Cowl",
-                        "id": 271874,
-                        "slot": "head",
+                        "name": "Silken Voodoo Drape",
+                        "id": 268253,
+                        "slot": "back",
                         "score_by_spec": {
                           "Arcane": {
-                            "score": 1207,
-                            "percentage": 0.6169
+                            "score": 142,
+                            "percentage": 0.0644
                           }
                         },
                         "alternative": null,
                         "wishes": [
                           {
                             "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
                             "upgrade": null,
-                            "percentage": 0.6169,
-                            "absolute": 1207.3483,
+                            "percentage": 0.0644,
+                            "absolute": 142.417,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 334,
-                                "id": 271564
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271564
-                              }
-                            }
+                            "outdated": null
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Cackling Soultreads",
+                        "id": 268255,
+                        "slot": "feet",
+                        "score_by_spec": {
+                          "Arcane": {
+                            "score": 1070,
+                            "percentage": 0.4844
+                          }
+                        },
+                        "alternative": null,
+                        "wishes": [
+                          {
+                            "specialization": "Arcane",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.4844,
+                            "absolute": 1070.4838,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0.1261,
+                    "encounter_absolute": 278,
+                    "items": [
+                      {
+                        "name": "Slumbering Coil Curio",
+                        "id": 270909,
+                        "slot": null,
+                        "score_by_spec": {
+                          "Arcane": {
+                            "score": 278,
+                            "percentage": 0.1261
+                          }
+                        },
+                        "alternative": null,
+                        "wishes": [
+                          {
+                            "specialization": "Arcane",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.1261,
+                            "absolute": 278.5979,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
                           }
                         ]
                       }
                     ]
                   }
                 ],
-                "total_percentage": 6.4817,
-                "total_absolute": 12680
+                "total_percentage": 0.9763,
+                "total_absolute": 2154
               }
             },
             {
@@ -5583,12 +3835,12 @@
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:56.000Z",
+                  "Arcane": "2027-01-02T06:36:54.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "8tprBBeHtqhBmvZaPNR46H",
+                  "Arcane": "nF9dKqsJEMYVzxH2GkiKGQ",
                   "Fire": null,
                   "Frost": null
                 },
@@ -5719,12 +3971,12 @@
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:31.000Z",
+                  "Arcane": "2027-01-02T06:36:35.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "ce4mxwTxDAb9AJDw9XsvN3",
+                  "Arcane": "pzCRJPUapvGU1q3pyMiNUs",
                   "Fire": null,
                   "Frost": null
                 },
@@ -5890,25 +4142,25 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Arcane": "2026-10-14T23:40:39.000+00:00",
+                  "Arcane": "2027-01-02T06:37:56.000+00:00",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:56.000Z",
+                  "Arcane": "2027-01-02T06:37:02.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "fK34eTB5kW7CiLDbYWfEXn",
+                  "Arcane": "bamyx5bqnwuZ1RtadjDSCg",
                   "Fire": null,
                   "Frost": null
                 },
                 "encounters": [
                   {
                     "name": "Nymrissa Wavecaller",
-                    "encounter_percentage": 1.176,
-                    "encounter_absolute": 2301,
+                    "encounter_percentage": 0.0404,
+                    "encounter_absolute": 89,
                     "items": [
                       {
                         "name": "Tidebound Sorcereress's Robes",
@@ -5916,81 +4168,34 @@
                         "slot": "chest",
                         "score_by_spec": {
                           "Arcane": {
-                            "score": 1565,
-                            "percentage": 0.8
+                            "score": 89,
+                            "percentage": 0.0404
                           }
                         },
                         "alternative": {
                           "item": 270926,
-                          "percentage": 0.8101,
-                          "absolute": 1585.6418,
+                          "percentage": 0.1509,
+                          "absolute": 333.5669,
                           "item_level": 321
                         },
                         "wishes": [
                           {
                             "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
+                            "timestamp": "2027-01-02T06:37:56.000+00:00",
                             "upgrade": null,
-                            "percentage": 0.8,
-                            "absolute": 1565.7065,
+                            "percentage": 0.0404,
+                            "absolute": 89.2899,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 271567
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271567
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "name": "Alluring Bubbleband",
-                        "id": 268266,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Arcane": {
-                            "score": 736,
-                            "percentage": 0.376
-                          }
-                        },
-                        "alternative": {
-                          "item": 268252,
-                          "percentage": 0.4115,
-                          "absolute": 805.4995,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Arcane",
-                            "timestamp": "2026-10-14T23:40:39.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.376,
-                            "absolute": 736.0086,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 321,
-                                "id": 273792
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 272148
-                              }
-                            }
+                            "outdated": null
                           }
                         ]
                       }
                     ]
                   }
                 ],
-                "total_percentage": 1.176,
-                "total_absolute": 2301
+                "total_percentage": 0.0404,
+                "total_absolute": 89
               }
             },
             {
@@ -6002,12 +4207,12 @@
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:56.000Z",
+                  "Arcane": "2027-01-02T06:36:54.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "8tprBBeHtqhBmvZaPNR46H",
+                  "Arcane": "nF9dKqsJEMYVzxH2GkiKGQ",
                   "Fire": null,
                   "Frost": null
                 },
@@ -6032,12 +4237,12 @@
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:31.000Z",
+                  "Arcane": "2027-01-02T06:36:35.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "ce4mxwTxDAb9AJDw9XsvN3",
+                  "Arcane": "pzCRJPUapvGU1q3pyMiNUs",
                   "Fire": null,
                   "Frost": null
                 },
@@ -6063,17 +4268,17 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Arcane": "2026-10-14T23:40:39.000+00:00",
+                  "Arcane": "2027-01-02T06:37:56.000+00:00",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:56.000Z",
+                  "Arcane": "2027-01-02T06:37:02.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "fK34eTB5kW7CiLDbYWfEXn",
+                  "Arcane": "bamyx5bqnwuZ1RtadjDSCg",
                   "Fire": null,
                   "Frost": null
                 },
@@ -6098,12 +4303,12 @@
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:56.000Z",
+                  "Arcane": "2027-01-02T06:36:54.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "8tprBBeHtqhBmvZaPNR46H",
+                  "Arcane": "nF9dKqsJEMYVzxH2GkiKGQ",
                   "Fire": null,
                   "Frost": null
                 },
@@ -6228,12 +4433,12 @@
                   "Frost": null
                 },
                 "report_uploaded_at": {
-                  "Arcane": "2026-10-14T23:38:31.000Z",
+                  "Arcane": "2027-01-02T06:36:35.000Z",
                   "Fire": null,
                   "Frost": null
                 },
                 "report_id": {
-                  "Arcane": "ce4mxwTxDAb9AJDw9XsvN3",
+                  "Arcane": "pzCRJPUapvGU1q3pyMiNUs",
                   "Fire": null,
                   "Frost": null
                 },
@@ -16043,6 +14248,1690 @@
       ]
     },
     {
+      "id": 15196851,
+      "name": "Squivify",
+      "realm": "Firetree",
+      "instances": [
+        {
+          "id": 80,
+          "name": "The Venomous Abyss",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "name": "The Tidebound Grotto",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "name": "The Unbinding of Kith'ix",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_uploaded_at": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "report_id": {
+                  "Brewmaster": null,
+                  "Windwalker": null,
+                  "Mistweaver": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9539877,
+      "name": "Loviatare",
+      "realm": "Proudmoore",
+      "instances": [
+        {
+          "id": 80,
+          "name": "The Venomous Abyss",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "name": "The Tidebound Grotto",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "name": "The Unbinding of Kith'ix",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_uploaded_at": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "report_id": {
+                  "Havoc": null,
+                  "Vengeance": null,
+                  "Devourer": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12764079,
+      "name": "Gorchi",
+      "realm": "Proudmoore",
+      "instances": [
+        {
+          "id": 80,
+          "name": "The Venomous Abyss",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "name": "The Tidebound Grotto",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "name": "The Unbinding of Kith'ix",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_uploaded_at": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "report_id": {
+                  "Elemental": null,
+                  "Enhancement": null,
+                  "Restoration": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4746453,
+      "name": "Eleison",
+      "realm": "Malfurion",
+      "instances": [
+        {
+          "id": 80,
+          "name": "The Venomous Abyss",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nek'zali the Soulcoiler",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Entombed Sentinels",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Vashnik the Malignant",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Lost Explorers",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Sszorak",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Twin Fangs",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "The Coiled Altar",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  },
+                  {
+                    "name": "Ula'tek",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "name": "The Tidebound Grotto",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Nymrissa Wavecaller",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "name": "The Unbinding of Kith'ix",
+          "difficulties": [
+            {
+              "difficulty": "mythic",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "heroic",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            },
+            {
+              "difficulty": "normal",
+              "wishlist": {
+                "updated_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_uploaded_at": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "report_id": {
+                  "Discipline": null,
+                  "Holy": null,
+                  "Shadow": null
+                },
+                "encounters": [
+                  {
+                    "name": "Kith'ix",
+                    "encounter_percentage": 0,
+                    "encounter_absolute": 0,
+                    "items": []
+                  }
+                ],
+                "total_percentage": 0,
+                "total_absolute": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 10581386,
       "name": "Orchuntarded",
       "realm": "Tichondrius",
@@ -16055,7 +15944,7 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Beast Mastery": "2027-01-02T06:14:15.000+00:00",
+                  "Beast Mastery": "2027-01-02T07:47:19.000+00:00",
                   "Marksmanship": "2026-08-27T00:10:07.000+00:00",
                   "Survival": null
                 },
@@ -16112,7 +16001,7 @@
                           },
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.1421,
                             "absolute": 340.5888,
@@ -16479,7 +16368,7 @@
                           },
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.0429,
                             "absolute": 102.7482,
@@ -16497,6 +16386,10 @@
                           "Marksmanship": {
                             "score": 1021,
                             "percentage": 0.5799
+                          },
+                          "Beast Mastery": {
+                            "score": "huge",
+                            "percentage": "huge"
                           }
                         },
                         "alternative": {
@@ -16524,6 +16417,16 @@
                                 "id": 268207
                               }
                             }
+                          },
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:18:21.000+00:00",
+                            "upgrade": "huge",
+                            "percentage": null,
+                            "absolute": null,
+                            "manually_edited": true,
+                            "comment": null,
+                            "outdated": null
                           }
                         ]
                       }
@@ -16760,7 +16663,7 @@
                           },
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.5221,
                             "absolute": 1251.6826,
@@ -16845,7 +16748,7 @@
                           },
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.3744,
                             "absolute": 897.6575,
@@ -16905,7 +16808,7 @@
                         "wishes": [
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.061,
                             "absolute": 146.3455,
@@ -16929,7 +16832,7 @@
                         "wishes": [
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.8318,
                             "absolute": 1994.1579,
@@ -19399,7 +19302,7 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Beast Mastery": "2027-01-02T06:14:15.000+00:00",
+                  "Beast Mastery": "2027-01-02T07:47:19.000+00:00",
                   "Marksmanship": "2026-08-27T00:10:07.000+00:00",
                   "Survival": null
                 },
@@ -19438,7 +19341,7 @@
                         "wishes": [
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "timestamp": "2027-01-02T07:47:19.000+00:00",
                             "upgrade": null,
                             "percentage": 0.0793,
                             "absolute": 190.0216,
@@ -19837,7 +19740,7 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Beast Mastery": "2027-01-02T06:14:15.000+00:00",
+                  "Beast Mastery": "2027-01-02T07:47:19.000+00:00",
                   "Marksmanship": "2026-08-27T00:10:07.000+00:00",
                   "Survival": null
                 },
