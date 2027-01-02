@@ -16055,61 +16055,42 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Beast Mastery": "2026-08-18T21:39:52.000+00:00",
+                  "Beast Mastery": "2027-01-02T06:14:15.000+00:00",
                   "Marksmanship": "2026-08-27T00:10:07.000+00:00",
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-18T21:38:38.000Z",
+                  "Beast Mastery": "2027-01-02T06:12:01.000Z",
                   "Marksmanship": "2026-08-27T00:09:08.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "3XZuxPuXVqkLBwoYSvqXeR",
+                  "Beast Mastery": "rKQYZZKaKDkvVV5Biq7Hik",
                   "Marksmanship": "m9kwS4GR2xEJL6R6kmNCHB",
                   "Survival": null
                 },
                 "encounters": [
                   {
                     "name": "Nek'zali the Soulcoiler",
-                    "encounter_percentage": 12.1186,
-                    "encounter_absolute": 18826,
+                    "encounter_percentage": 6.4429,
+                    "encounter_absolute": 11440,
                     "items": [
                       {
                         "name": "Amani Summoning Shawl",
                         "id": 268248,
                         "slot": "back",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1379,
-                            "percentage": 1.0387
-                          },
                           "Marksmanship": {
                             "score": 3444,
                             "percentage": 1.9549
+                          },
+                          "Beast Mastery": {
+                            "score": 340,
+                            "percentage": 0.1421
                           }
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.0387,
-                            "absolute": 1379.7441,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 285,
-                                "id": 239656
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 251132
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16128,6 +16109,16 @@
                                 "id": 251132
                               }
                             }
+                          },
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.1421,
+                            "absolute": 340.5888,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
                           }
                         ]
                       },
@@ -16136,10 +16127,6 @@
                         "id": 268230,
                         "slot": "head",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3166,
-                            "percentage": 2.3836
-                          },
                           "Marksmanship": {
                             "score": 3839,
                             "percentage": 2.1792
@@ -16147,25 +16134,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.3836,
-                            "absolute": 3166.1473,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249988
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271492
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16192,10 +16160,6 @@
                         "id": 268216,
                         "slot": "waist",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3181,
-                            "percentage": 2.3955
-                          },
                           "Marksmanship": {
                             "score": 3817,
                             "percentage": 2.1667
@@ -16203,25 +16167,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.3955,
-                            "absolute": 3181.9741,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249371
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 244581
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16247,18 +16192,14 @@
                   },
                   {
                     "name": "Entombed Sentinels",
-                    "encounter_percentage": 8.8419,
-                    "encounter_absolute": 13295,
+                    "encounter_percentage": 3.5808,
+                    "encounter_absolute": 6308,
                     "items": [
                       {
                         "name": "Keeper's Seething Core",
                         "id": 270165,
                         "slot": "trinket",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3216,
-                            "percentage": 2.4216
-                          },
                           "Marksmanship": {
                             "score": 3419,
                             "percentage": 1.9407
@@ -16266,30 +16207,11 @@
                         },
                         "alternative": {
                           "item": 270173,
-                          "percentage": 5.452,
+                          "percentage": 5.0304,
                           "absolute": 8863.1282,
                           "item_level": 344
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.4216,
-                            "absolute": 3216.6138,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 249343
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 281215
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16312,52 +16234,10 @@
                         ]
                       },
                       {
-                        "name": "Sentinel's Vitriolic Chain",
-                        "id": 268250,
-                        "slot": "neck",
-                        "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1715,
-                            "percentage": 1.2915
-                          }
-                        },
-                        "alternative": {
-                          "item": 271638,
-                          "percentage": 1.5214,
-                          "absolute": 2020.8609,
-                          "item_level": 318
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.2915,
-                            "absolute": 1715.4424,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 268291
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 268265
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
                         "name": "Venomcast Idol",
                         "id": 270912,
                         "slot": "hands",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2056,
-                            "percentage": 1.548
-                          },
                           "Marksmanship": {
                             "score": 2889,
                             "percentage": 1.6401
@@ -16370,25 +16250,6 @@
                           "item_level": 318
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.548,
-                            "absolute": 2056.1748,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249989
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271493
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16414,18 +16275,14 @@
                   },
                   {
                     "name": "Vashnik the Malignant",
-                    "encounter_percentage": 12.2831,
-                    "encounter_absolute": 17804,
+                    "encounter_percentage": 3.4394,
+                    "encounter_absolute": 6059,
                     "items": [
                       {
                         "name": "Vashnik's Sanguine Rancor",
                         "id": 270166,
                         "slot": "trinket",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3198,
-                            "percentage": 2.4079
-                          },
                           "Marksmanship": {
                             "score": 4021,
                             "percentage": 2.2825
@@ -16433,30 +16290,11 @@
                         },
                         "alternative": {
                           "item": 270173,
-                          "percentage": 5.452,
+                          "percentage": 5.0304,
                           "absolute": 8863.1282,
                           "item_level": 344
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.4079,
-                            "absolute": 3198.3606,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 249343
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 281215
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16479,52 +16317,10 @@
                         ]
                       },
                       {
-                        "name": "Vile Alchemist's Band",
-                        "id": 268249,
-                        "slot": "finger",
-                        "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1802,
-                            "percentage": 1.357
-                          }
-                        },
-                        "alternative": {
-                          "item": 268252,
-                          "percentage": 1.9882,
-                          "absolute": 3121.3667,
-                          "item_level": 324
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.357,
-                            "absolute": 1802.5078,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 268290
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 281029
-                              }
-                            }
-                          }
-                        ]
-                      },
-                      {
                         "name": "Serpentine Mixing Belt",
                         "id": 268254,
                         "slot": "waist",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2979,
-                            "percentage": 2.243
-                          },
                           "Marksmanship": {
                             "score": 1294,
                             "percentage": 0.7345
@@ -16532,30 +16328,11 @@
                         },
                         "alternative": {
                           "item": 268216,
-                          "percentage": 2.3955,
+                          "percentage": 2.1667,
                           "absolute": 3817.4906,
                           "item_level": 318
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.243,
-                            "absolute": 2979.399,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249371
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 244581
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16582,41 +16359,18 @@
                         "id": 270928,
                         "slot": "chest",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3766,
-                            "percentage": 2.8358
-                          },
                           "Marksmanship": {
                             "score": 744,
                             "percentage": 0.4224
                           }
                         },
                         "alternative": {
-                          "item": 271876,
-                          "percentage": 4.4622,
-                          "absolute": 5927.1004,
-                          "item_level": 344
+                          "item": 268223,
+                          "percentage": 0.8853,
+                          "absolute": 1559.9136,
+                          "item_level": 324
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.8358,
-                            "absolute": 3766.697,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249310
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271876
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16642,18 +16396,14 @@
                   },
                   {
                     "name": "The Lost Explorers",
-                    "encounter_percentage": 17.487,
-                    "encounter_absolute": 24660,
+                    "encounter_percentage": 3.3551,
+                    "encounter_absolute": 5936,
                     "items": [
                       {
                         "name": "Venomcast Remnant",
                         "id": 270924,
                         "slot": "shoulder",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2393,
-                            "percentage": 1.8021
-                          },
                           "Marksmanship": {
                             "score": 882,
                             "percentage": 0.5008
@@ -16661,30 +16411,11 @@
                         },
                         "alternative": {
                           "item": 268231,
-                          "percentage": 2.7222,
-                          "absolute": 3615.8391,
+                          "percentage": 1.0373,
+                          "absolute": 1827.638,
                           "item_level": 344
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.8021,
-                            "absolute": 2393.6831,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249986
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271490
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16711,41 +16442,22 @@
                         "id": 270164,
                         "slot": "trinket",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3317,
-                            "percentage": 2.4979
-                          },
                           "Marksmanship": {
                             "score": 3931,
                             "percentage": 2.2315
+                          },
+                          "Beast Mastery": {
+                            "score": 102,
+                            "percentage": 0.0429
                           }
                         },
                         "alternative": {
                           "item": 270173,
-                          "percentage": 5.452,
+                          "percentage": 5.0304,
                           "absolute": 8863.1282,
                           "item_level": 344
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.4979,
-                            "absolute": 3317.882,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 249343
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 281215
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16764,6 +16476,16 @@
                                 "id": 281215
                               }
                             }
+                          },
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.0429,
+                            "absolute": 102.7482,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
                           }
                         ]
                       },
@@ -16772,10 +16494,6 @@
                         "id": 268200,
                         "slot": "main_hand",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 13116,
-                            "percentage": 9.8748
-                          },
                           "Marksmanship": {
                             "score": 1021,
                             "percentage": 0.5799
@@ -16783,30 +16501,11 @@
                         },
                         "alternative": {
                           "item": 268207,
-                          "percentage": 15.8159,
-                          "absolute": 21007.9826,
+                          "percentage": 0.8318,
+                          "absolute": 1994.1579,
                           "item_level": 344
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 9.8748,
-                            "absolute": 13116.5312,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 251174
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 268207
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16832,18 +16531,14 @@
                   },
                   {
                     "name": "Sszorak",
-                    "encounter_percentage": 8.856100000000001,
-                    "encounter_absolute": 13432,
+                    "encounter_percentage": 3.8544,
+                    "encounter_absolute": 6790,
                     "items": [
                       {
                         "name": "Ferocious Scaleboots",
                         "id": 268233,
                         "slot": "feet",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1913,
-                            "percentage": 1.4406
-                          },
                           "Marksmanship": {
                             "score": 2109,
                             "percentage": 1.1973
@@ -16856,25 +16551,6 @@
                           "item_level": 318
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.4406,
-                            "absolute": 1913.5179,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 249990
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 268258
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16901,41 +16577,13 @@
                         "id": 270920,
                         "slot": "legs",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2089,
-                            "percentage": 1.5729
-                          },
                           "Marksmanship": {
                             "score": 1560,
                             "percentage": 0.8855
                           }
                         },
-                        "alternative": {
-                          "item": 268237,
-                          "percentage": 2.7262,
-                          "absolute": 3621.1914,
-                          "item_level": 344
-                        },
+                        "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.5729,
-                            "absolute": 2089.2826,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 249987
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271491
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -16962,10 +16610,6 @@
                         "id": 268252,
                         "slot": "finger",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2640,
-                            "percentage": 1.9882
-                          },
                           "Marksmanship": {
                             "score": 3121,
                             "percentage": 1.7716
@@ -16973,25 +16617,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.9882,
-                            "absolute": 2640.8509,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 268290
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 281029
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17017,56 +16642,14 @@
                   },
                   {
                     "name": "The Twin Fangs",
-                    "encounter_percentage": 6.589700000000001,
-                    "encounter_absolute": 9169,
+                    "encounter_percentage": 0.965,
+                    "encounter_absolute": 1699,
                     "items": [
-                      {
-                        "name": "Amulet of the Twin Fangs",
-                        "id": 268251,
-                        "slot": "neck",
-                        "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1546,
-                            "percentage": 1.1643
-                          }
-                        },
-                        "alternative": {
-                          "item": 271638,
-                          "percentage": 1.5214,
-                          "absolute": 2020.8609,
-                          "item_level": 318
-                        },
-                        "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.1643,
-                            "absolute": 1546.5664,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 268291
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 268265
-                              }
-                            }
-                          }
-                        ]
-                      },
                       {
                         "name": "Venomcast Effigy",
                         "id": 270916,
                         "slot": "head",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2210,
-                            "percentage": 1.664
-                          },
                           "Marksmanship": {
                             "score": 140,
                             "percentage": 0.0797
@@ -17074,30 +16657,11 @@
                         },
                         "alternative": {
                           "item": 268230,
-                          "percentage": 2.3836,
+                          "percentage": 2.1792,
                           "absolute": 3839.6584,
                           "item_level": 318
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.664,
-                            "absolute": 2210.3223,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249988
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271492
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17124,41 +16688,13 @@
                         "id": 268223,
                         "slot": "chest",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3714,
-                            "percentage": 2.7964
-                          },
                           "Marksmanship": {
                             "score": 1559,
                             "percentage": 0.8853
                           }
                         },
-                        "alternative": {
-                          "item": 270928,
-                          "percentage": 2.8358,
-                          "absolute": 3766.697,
-                          "item_level": 321
-                        },
+                        "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.7964,
-                            "absolute": 3714.4345,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249310
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271876
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17184,49 +16720,25 @@
                   },
                   {
                     "name": "The Coiled Altar",
-                    "encounter_percentage": 16.3411,
-                    "encounter_absolute": 24744,
+                    "encounter_percentage": 7.9116,
+                    "encounter_absolute": 14507,
                     "items": [
                       {
                         "name": "Zul'jin's Guillotine Technique",
                         "id": 270173,
                         "slot": "trinket",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 7241,
-                            "percentage": 5.452
-                          },
                           "Marksmanship": {
                             "score": 8863,
                             "percentage": 5.0304
+                          },
+                          "Beast Mastery": {
+                            "score": 1251,
+                            "percentage": 0.5221
                           }
                         },
-                        "alternative": {
-                          "item": 270175,
-                          "percentage": 5.3258,
-                          "absolute": 9383.5943,
-                          "item_level": 344
-                        },
+                        "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 5.452,
-                            "absolute": 7241.8314,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 298,
-                                "id": 249343
-                              },
-                              "new": {
-                                "item_level": 341,
-                                "id": 281215
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17245,6 +16757,16 @@
                                 "id": 281215
                               }
                             }
+                          },
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.5221,
+                            "absolute": 1251.6826,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
                           }
                         ]
                       },
@@ -17253,10 +16775,6 @@
                         "id": 268231,
                         "slot": "shoulder",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 3615,
-                            "percentage": 2.7222
-                          },
                           "Marksmanship": {
                             "score": 1827,
                             "percentage": 1.0373
@@ -17264,25 +16782,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 2.7222,
-                            "absolute": 3615.8391,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249986
-                              },
-                              "new": {
-                                "item_level": 344,
-                                "id": 271490
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17309,13 +16808,13 @@
                         "id": 268253,
                         "slot": "back",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1529,
-                            "percentage": 1.1518
-                          },
                           "Marksmanship": {
                             "score": 1669,
                             "percentage": 0.9474
+                          },
+                          "Beast Mastery": {
+                            "score": 897,
+                            "percentage": 0.3744
                           }
                         },
                         "alternative": {
@@ -17325,25 +16824,6 @@
                           "item_level": 318
                         },
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.1518,
-                            "absolute": 1529.9311,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 285,
-                                "id": 239656
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 251132
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17362,6 +16842,16 @@
                                 "id": 251132
                               }
                             }
+                          },
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.3744,
+                            "absolute": 897.6575,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
                           }
                         ]
                       }
@@ -17369,18 +16859,14 @@
                   },
                   {
                     "name": "Ula'tek",
-                    "encounter_percentage": 6.317500000000001,
-                    "encounter_absolute": 9195,
+                    "encounter_percentage": 2.7493,
+                    "encounter_absolute": 5410,
                     "items": [
                       {
                         "name": "Slumbering Coil Curio",
                         "id": 270909,
                         "slot": null,
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 5925,
-                            "percentage": 4.461
-                          },
                           "Marksmanship": {
                             "score": 3270,
                             "percentage": 1.8565
@@ -17388,16 +16874,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 4.461,
-                            "absolute": 5925.473,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": null
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -17409,12 +16885,65 @@
                             "outdated": null
                           }
                         ]
+                      },
+                      {
+                        "name": "Awoken Dreadfang Cuirass",
+                        "id": 271876,
+                        "slot": "chest",
+                        "score_by_spec": {
+                          "Beast Mastery": {
+                            "score": 146,
+                            "percentage": 0.061
+                          }
+                        },
+                        "alternative": {
+                          "item": 268223,
+                          "percentage": 0.8853,
+                          "absolute": 1559.9136,
+                          "item_level": 324
+                        },
+                        "wishes": [
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.061,
+                            "absolute": 146.3455,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Caustic Repose Greatbow",
+                        "id": 268207,
+                        "slot": "main_hand",
+                        "score_by_spec": {
+                          "Beast Mastery": {
+                            "score": 1994,
+                            "percentage": 0.8318
+                          }
+                        },
+                        "alternative": null,
+                        "wishes": [
+                          {
+                            "specialization": "Beast Mastery",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
+                            "upgrade": null,
+                            "percentage": 0.8318,
+                            "absolute": 1994.1579,
+                            "manually_edited": false,
+                            "comment": null,
+                            "outdated": null
+                          }
+                        ]
                       }
                     ]
                   }
                 ],
-                "total_percentage": 88.835,
-                "total_absolute": 131125
+                "total_percentage": 32.2985,
+                "total_absolute": 58149
               }
             },
             {
@@ -17426,12 +16955,12 @@
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-18T21:38:08.000Z",
+                  "Beast Mastery": "2027-01-02T06:11:57.000Z",
                   "Marksmanship": "2026-08-27T00:09:04.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "vrCen9Dy7LpQd3sk7yij7Q",
+                  "Beast Mastery": "3TXNgLo9wggboyBQ4w9p5c",
                   "Marksmanship": "rusz8RWZu5x9xC9J9Ez2ag",
                   "Survival": null
                 },
@@ -18796,12 +18325,12 @@
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-19T18:20:48.000Z",
+                  "Beast Mastery": "2027-01-02T06:11:49.000Z",
                   "Marksmanship": "2026-08-27T00:09:02.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "bes43To3jzc9Lz4y6jZ8uE",
+                  "Beast Mastery": "sAAwQsY5WV937oa85y5UL6",
                   "Marksmanship": "4scaRAyCREDgW81L4Re4Pp",
                   "Survival": null
                 },
@@ -19870,25 +19399,25 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Beast Mastery": "2026-08-18T21:39:52.000+00:00",
+                  "Beast Mastery": "2027-01-02T06:14:15.000+00:00",
                   "Marksmanship": "2026-08-27T00:10:07.000+00:00",
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-18T21:38:38.000Z",
+                  "Beast Mastery": "2027-01-02T06:12:01.000Z",
                   "Marksmanship": "2026-08-27T00:09:08.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "3XZuxPuXVqkLBwoYSvqXeR",
+                  "Beast Mastery": "rKQYZZKaKDkvVV5Biq7Hik",
                   "Marksmanship": "m9kwS4GR2xEJL6R6kmNCHB",
                   "Survival": null
                 },
                 "encounters": [
                   {
                     "name": "Nymrissa Wavecaller",
-                    "encounter_percentage": 7.347200000000001,
-                    "encounter_absolute": 11182,
+                    "encounter_percentage": 3.3628,
+                    "encounter_absolute": 5975,
                     "items": [
                       {
                         "name": "Alluring Bubbleband",
@@ -19896,35 +19425,26 @@
                         "slot": "finger",
                         "score_by_spec": {
                           "Beast Mastery": {
-                            "score": 1750,
-                            "percentage": 1.3176
+                            "score": 190,
+                            "percentage": 0.0793
                           }
                         },
                         "alternative": {
                           "item": 268252,
-                          "percentage": 1.9882,
+                          "percentage": 1.7716,
                           "absolute": 3121.3667,
                           "item_level": 324
                         },
                         "wishes": [
                           {
                             "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
+                            "timestamp": "2027-01-02T06:14:15.000+00:00",
                             "upgrade": null,
-                            "percentage": 1.3176,
-                            "absolute": 1750.1023,
+                            "percentage": 0.0793,
+                            "absolute": 190.0216,
                             "manually_edited": false,
                             "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 193708
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 281029
-                              }
-                            }
+                            "outdated": null
                           }
                         ]
                       },
@@ -19933,10 +19453,6 @@
                         "id": 268217,
                         "slot": "wrist",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 1293,
-                            "percentage": 0.9737
-                          },
                           "Marksmanship": {
                             "score": 1097,
                             "percentage": 0.6227
@@ -19944,25 +19460,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 0.9737,
-                            "absolute": 1293.3739,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 285,
-                                "id": 244584
-                              },
-                              "new": {
-                                "item_level": 331,
-                                "id": 244584
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -19989,10 +19486,6 @@
                         "id": 268238,
                         "slot": "hands",
                         "score_by_spec": {
-                          "Beast Mastery": {
-                            "score": 2354,
-                            "percentage": 1.7724
-                          },
                           "Marksmanship": {
                             "score": 4688,
                             "percentage": 2.6608
@@ -20000,25 +19493,6 @@
                         },
                         "alternative": null,
                         "wishes": [
-                          {
-                            "specialization": "Beast Mastery",
-                            "timestamp": "2026-08-18T21:39:52.000+00:00",
-                            "upgrade": null,
-                            "percentage": 1.7724,
-                            "absolute": 2354.2556,
-                            "manually_edited": false,
-                            "comment": null,
-                            "outdated": {
-                              "old": {
-                                "item_level": 289,
-                                "id": 249989
-                              },
-                              "new": {
-                                "item_level": 334,
-                                "id": 271493
-                              }
-                            }
-                          },
                           {
                             "specialization": "Marksmanship",
                             "timestamp": "2026-08-27T00:10:07.000+00:00",
@@ -20043,8 +19517,8 @@
                     ]
                   }
                 ],
-                "total_percentage": 7.347200000000001,
-                "total_absolute": 11182
+                "total_percentage": 3.3628,
+                "total_absolute": 5975
               }
             },
             {
@@ -20056,12 +19530,12 @@
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-18T21:38:08.000Z",
+                  "Beast Mastery": "2027-01-02T06:11:57.000Z",
                   "Marksmanship": "2026-08-27T00:09:04.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "vrCen9Dy7LpQd3sk7yij7Q",
+                  "Beast Mastery": "3TXNgLo9wggboyBQ4w9p5c",
                   "Marksmanship": "rusz8RWZu5x9xC9J9Ez2ag",
                   "Survival": null
                 },
@@ -20237,12 +19711,12 @@
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-19T18:20:48.000Z",
+                  "Beast Mastery": "2027-01-02T06:11:49.000Z",
                   "Marksmanship": "2026-08-27T00:09:02.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "bes43To3jzc9Lz4y6jZ8uE",
+                  "Beast Mastery": "sAAwQsY5WV937oa85y5UL6",
                   "Marksmanship": "4scaRAyCREDgW81L4Re4Pp",
                   "Survival": null
                 },
@@ -20363,17 +19837,17 @@
               "difficulty": "mythic",
               "wishlist": {
                 "updated_at": {
-                  "Beast Mastery": "2026-08-18T21:39:52.000+00:00",
+                  "Beast Mastery": "2027-01-02T06:14:15.000+00:00",
                   "Marksmanship": "2026-08-27T00:10:07.000+00:00",
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-18T21:38:38.000Z",
+                  "Beast Mastery": "2027-01-02T06:12:01.000Z",
                   "Marksmanship": "2026-08-27T00:09:08.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "3XZuxPuXVqkLBwoYSvqXeR",
+                  "Beast Mastery": "rKQYZZKaKDkvVV5Biq7Hik",
                   "Marksmanship": "m9kwS4GR2xEJL6R6kmNCHB",
                   "Survival": null
                 },
@@ -20398,12 +19872,12 @@
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-18T21:38:08.000Z",
+                  "Beast Mastery": "2027-01-02T06:11:57.000Z",
                   "Marksmanship": "2026-08-27T00:09:04.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "vrCen9Dy7LpQd3sk7yij7Q",
+                  "Beast Mastery": "3TXNgLo9wggboyBQ4w9p5c",
                   "Marksmanship": "rusz8RWZu5x9xC9J9Ez2ag",
                   "Survival": null
                 },
@@ -20428,12 +19902,12 @@
                   "Survival": null
                 },
                 "report_uploaded_at": {
-                  "Beast Mastery": "2026-08-19T18:20:48.000Z",
+                  "Beast Mastery": "2027-01-02T06:11:49.000Z",
                   "Marksmanship": "2026-08-27T00:09:02.000Z",
                   "Survival": null
                 },
                 "report_id": {
-                  "Beast Mastery": "bes43To3jzc9Lz4y6jZ8uE",
+                  "Beast Mastery": "sAAwQsY5WV937oa85y5UL6",
                   "Marksmanship": "4scaRAyCREDgW81L4Re4Pp",
                   "Survival": null
                 },
