@@ -1498,7 +1498,7 @@ function RaiderLinks({ url, site, raiders, onLock }: { url: string; site: string
         <div className={`links-lock ${locked ? "on" : ""}`}>
           <p>
             <b>{locked ? "Locked: raiders need their link to save" : "Unlocked: anyone can change any wishlist"}</b>
-            <span>{locked ? "Officers can still change anyone."
+            <span>{locked ? "To fix someone's wishlist, open their link in a private window."
               : !workerReady ? "You can't lock yet. Healer sims need their own key first, or they would stop saving."
               : "Send everyone their link first. After you lock, raiders without one can't save."}</span>
           </p>
@@ -1597,7 +1597,8 @@ export default function App() {
     [linkState, setLinkState] = useState<"idle" | "checking" | "unknown" | "unsupported" | "unreachable">(
       () => (localStorage.getItem(NEW_RAIDER_KEY) ? "checking" : "idle")),
     [linksOpened, setLinksOpened] = useState(0),
-    [raiderLock, setRaiderLock] = useState(false),
+    // null until the script says. Not knowing must never show the picker.
+    [raiderLock, setRaiderLock] = useState<boolean | null>(null),
     [siteUrl, setSiteUrl] = useState(""),
     [saveError, setSaveError] = useState(""),
     [officerUnlocked, setOfficerUnlocked] = useState(false),
@@ -1787,7 +1788,7 @@ export default function App() {
         const url = String(config.wishlistApiUrl || "").trim();
         setWishlistApiUrl(url);
         setSiteUrl(String(config.siteUrl || "").trim());
-        if (!url) return;
+        if (!url) { setRaiderLock(false); return; }
         setSyncState("loading");
         const response = await fetch(url, { cache: "no-store" });
         const payload = await response.json();
@@ -1926,10 +1927,21 @@ export default function App() {
       return false;
     }
   };
-  // The one raider this browser is for. Officers can open anybody.
-  const ownId = !officerUnlocked && linked && data?.characters.some((c) => c.id === linked.id) ? linked.id : null,
-    // Locked, with no link and no officer session: there is no wishlist to open.
-    needsLink = raiderLock && !officerUnlocked && !ownId;
+  // The one raider this browser is for, officers included. To fix somebody
+  // else's list, an officer opens that raider's link.
+  const ownId = linked && data?.characters.some((c) => c.id === linked.id) ? linked.id : null,
+    // Locked, with no link: there is no wishlist to open.
+    needsLink = raiderLock !== false && !ownId;
+  // A tab opened before the lock went on would go on offering everybody, so ask
+  // again whenever the wishlist is opened.
+  useEffect(() => {
+    if (!wishlistApiUrl || view !== "wishlist" || raiderLock !== false) return;
+    let cancelled = false;
+    postAction(wishlistApiUrl, { action: "whoAmI" }, "whoAmI")
+      .then((reply) => { if (!cancelled && reply?.raiderLock) setRaiderLock(true); })
+      .catch(() => { /* a save would still be refused */ });
+    return () => { cancelled = true; };
+  }, [wishlistApiUrl, view, raiderLock]);
   useEffect(() => {
     if (!wishlistApiUrl || !data || simResumeAttempted.current) return;
     let pending: any = null;
@@ -3419,15 +3431,17 @@ export default function App() {
               unsupported: "Personal links are not switched on yet. Your link is saved and will work once they are.",
               unreachable: "Could not check your personal link. Reload the page to try again.",
             }[linkState];
-            // While loading, an officer's session has not been checked yet.
-            if ((needsLink && syncState !== "loading") || linkState === "checking")
+            const finding = raiderLock === null && syncState !== "error";
+            if (needsLink || linkState === "checking")
               return (
                 <section className="wishlist-page wish-gate">
                   <h2>My wishlist</h2>
-                  {linkState === "checking" ? <p role="status">{linkNotice}</p> : <>
+                  {linkState === "checking" ? <p role="status">{linkNotice}</p>
+                    : finding ? <p role="status">Loading your wishlist…</p>
+                    : raiderLock === null ? <p role="alert">Google did not answer, so your wishlist could not load. Reload the page to try again.</p> : <>
                     <p role={linkNotice ? "alert" : undefined}>{linkNotice || "Open the personal link an officer sent you. It takes you straight to your own wishlist, and this browser remembers it."}</p>
                     <p>No link yet? Ask an officer for yours.</p>
-                    <button type="button" onClick={() => { setView("decisions"); setOfficerPrompt(true); }}><Shield /> I'm an officer</button>
+                    <button type="button" onClick={() => { setView("decisions"); if (!officerUnlocked) setOfficerPrompt(true); }}><Shield /> {officerUnlocked ? "Get my link from Personal links" : "I'm an officer"}</button>
                   </>}
                 </section>
               );
@@ -3882,13 +3896,7 @@ export default function App() {
                   <div className="wish-who">
                   {ownId ? <div className="wish-me">
                     <small>Your character</small>
-                    <p><strong style={{ color: colors[c.class] }}>{c.name}</strong>
-                    <button type="button" onClick={() => {
-                      if (!window.confirm(`Remove ${c.name}'s personal link from this browser? You will need the link again to get back in.`)) return;
-                      localStorage.removeItem(RAIDER_KEY);
-                      localStorage.removeItem(LINKED_RAIDER);
-                      setLinked(null);
-                    }}>Not you?</button></p>
+                    <p><strong style={{ color: colors[c.class] }}>{c.name}</strong></p>
                   </div> :
                   <label>
                     <small>Character</small>

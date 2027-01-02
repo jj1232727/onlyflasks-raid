@@ -1829,7 +1829,6 @@ footer .data-freshness{width:100%}
 .wishlist-page .simc-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:10px}.wishlist-page .simc-actions>span{flex:1 1 240px;color:#b9afb3}
 .wishlist-page .simc-action-buttons{display:flex;flex-wrap:wrap;gap:8px}.wishlist-page .simc-action-buttons button{padding:0 16px;border:0;border-radius:8px;background:#ffc83d;color:#201603;font-weight:800;cursor:pointer}.wishlist-page .simc-action-buttons .refresh-sims{display:inline-flex;align-items:center;gap:7px;border:1px solid #4b4044;background:none;color:#e5dade;font-weight:600}.wishlist-page .simc-action-buttons button:disabled{opacity:.45;cursor:not-allowed}
 .wish-me small{display:block;margin-bottom:5px;color:#b9afb3;font-size:13px}.wish-me p{display:flex;align-items:center;gap:12px;min-height:44px;margin:0}.wish-me strong{font-size:20px}
-.wish-me button{min-height:36px;padding:0 4px;border:0;background:none;color:#b9afb3;font-size:13px;text-decoration:underline;cursor:pointer}
 .wish-link-notice{margin:14px 0 0;padding:12px 14px;border:1px solid #8a6a28;border-radius:10px;background:#241b10;color:#f5ead7;font-size:15px}
 .wish-gate{max-width:560px}.wish-gate p{color:#d8ced2;font-size:16px;line-height:1.5}
 .wish-gate button{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 16px;border:1px solid #4b4044;border-radius:8px;background:none;color:#e5dade;font-size:15px;cursor:pointer}.wish-gate button svg{width:17px}
@@ -1839,5 +1838,5 @@ footer .data-freshness{width:100%}
 .links-lock p{flex:1 1 260px;margin:0}.links-lock b{display:block;color:#f5ead7;font-size:15px}.links-lock p span{color:#cfc4c8;font-size:14px}.links-confirm{display:flex;gap:8px}
 .raider-links ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px 12px;margin:0;padding:0 14px 14px;list-style:none}
 .raider-links li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:50px;padding:6px 8px 6px 12px;border:1px solid #2f2934;border-radius:9px;background:#141118}.raider-links li strong{flex:1;font-size:15px}.raider-links li em{color:#cfc4c8;font-size:13px;font-style:normal}
-.wish-gate button:focus-visible,.wish-me button:focus-visible,.raider-links button:focus-visible{outline:2px solid #ffc83d;outline-offset:2px}
+.wish-gate button:focus-visible,.raider-links button:focus-visible{outline:2px solid #ffc83d;outline-offset:2px}
 @media(max-width:600px){.raider-links ul{grid-template-columns:minmax(0,1fr)}}
