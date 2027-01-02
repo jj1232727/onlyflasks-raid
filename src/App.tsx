@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronDown,
   CircleAlert,
@@ -20,7 +21,6 @@ import { isBeforeReset, lastWeeklyReset, simStatus, simTimestamps } from "./raid
 import {
   BIS_RANK,
   tierIdsForClass,
-  tierRosterSummary,
   tierSetStatus,
   trackLetter,
   trackName as currentSeasonTrackName,
@@ -38,7 +38,15 @@ import {
   slot,
 } from "./gear-slots.js";
 import { catalyzedCopy, statsMatch as catalystStatsMatch } from "./catalyst.js";
+import { bossGain, dropGain, stillNeeds, topItemLevel } from "./loot-needs.js";
+import { tierSources, type TierSourceKind } from "./tier-sources.js";
+import { wishDetails } from "./wish-details.js";
+import { isKeyItem, keyColumn, type KeyColumn } from "./key-items.js";
+import { WISHLIST_GROUPS, samePick, unsavedChanges, wishlistSlots, withoutDuplicates } from "./wishlist-view.js";
+import { crestCap, crestsEarned, CRESTS_PER_RANK, vaultRow } from "./raider-resources.js";
+import { matchesQuery, slotWords, sortRows, type SortValue } from "./list-controls.js";
 import { playedSpec, simmedSpecsOf } from "./loot-specs.js";
+import { keyFromHash, personalLink, readIdentity, withAccess, type LinkedRaider } from "./raider-link.js";
 import { classIds, droptimizerPayload, raidbotDifficulty, simcValue, specIds } from "./raidbots.js";
 import { qeReportId, qeReportSummary, qeReportUrl } from "./qe-report.js";
 import {
@@ -97,6 +105,7 @@ type RosterStatus = "Main" | "Trial" | "Fill" | "Alt";
 // see bossLevel and the EXTRA_RAIDS merge in scripts/build-app-data.js.
 type Boss = {
   name: string;
+  encounterId?: number;
   items: Item[];
   raid?: string;
   levels?: Record<Difficulty, number>;
@@ -112,6 +121,7 @@ type Data = {
     fetchedAt?: string;
     period?: number;
     periodInfo?: any;
+    crests?: Record<string, { earned: Record<string, number>; uncapped: Record<string, Record<string, number>> }>;
     characters?: any[];
   };
   raiderio?: { fetchedAt?: string; characters?: any[] };
@@ -238,6 +248,9 @@ const wishlistIsCustomized = (items: Item[], baseline: Item[]) => {
 const TIER_SLOTS = ["HEAD", "SHOULDER", "CHEST", "HANDS", "LEGS"],
   TIER_SLOT_SET = new Set(TIER_SLOTS);
 const TIER_VERDICT_ORDER: Record<string, number> = { drop: 0, charge: 1, self: 2, done: 3 };
+const TIER_ROUTE_LABEL: Record<TierSourceKind, string> = {
+  token: "Tier token", curio: "Tier curio (any slot)", catalyst: "Catalyst into tier",
+};
 const TIER_SLOT_HELP: Record<string, string> = {
   tier: "Tier equipped — slot satisfied",
   stored: "Tier piece is in their bags — they just need to put it on",
@@ -246,15 +259,45 @@ const TIER_SLOT_HELP: Record<string, string> = {
   unknown: "Convertible base — charge balance unknown, the SimC addon does not export this season's catalyst currency yet",
   missing: "Nothing here the Catalyst can use — needs a drop",
 };
-const VIEWS = ["overview", "bosses", "tier", "contested", "audit", "decisions", "history", "wishlist"] as const;
+const VIEWS = ["overview", "bosses", "readiness", "decisions", "history", "wishlist"] as const;
 type View = (typeof VIEWS)[number];
+// A personal link's key, and the raider it belongs to. A key just opened waits
+// under NEW until the board says whose it is, so a mistyped link cannot knock
+// out one that works.
+const RAIDER_KEY = "onlyflasks-raider-key",
+  NEW_RAIDER_KEY = "onlyflasks-raider-key-new",
+  LINKED_RAIDER = "onlyflasks-raider";
+// Runs before anything reads the hash as a page name. Takes the key out of the
+// address bar, so it is not in the next screenshot or stream.
+function takeKeyFromUrl() {
+  const key = keyFromHash(window.location.hash);
+  if (!key) return false;
+  try { localStorage.setItem(NEW_RAIDER_KEY, key); } catch { /* storage is blocked */ }
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/wishlist`);
+  return true;
+}
+takeKeyFromUrl();
+const readLinkedRaider = (): LinkedRaider | null => {
+  try {
+    const raider = JSON.parse(localStorage.getItem(LINKED_RAIDER) || "null");
+    return raider?.id > 0 && localStorage.getItem(RAIDER_KEY) ? raider : null;
+  } catch { return null; }
+};
+const signed = (payload: any) => withAccess(payload, {
+  raiderKey: localStorage.getItem(RAIDER_KEY) || "",
+  token: localStorage.getItem("onlyflasks-officer-session") || "",
+});
 // The tab lives in the URL so a view can be linked, bookmarked, reloaded into,
 // and walked with the browser's back button.
 const viewFromHash = (): View => {
   const raw = window.location.hash.replace(/^#\/?/, "");
+  // Contested loot became part of Loot decisions; keep old links working.
+  if (raw === "contested") return "decisions";
+  // Tier sets and Raid audit were merged into Readiness.
+  if (raw === "tier" || raw === "audit") return "readiness";
   return (VIEWS as readonly string[]).includes(raw) ? (raw as View) : "overview";
 };
-type NavCounts = { tonight: number; actions: number; history: number; tierNeedsBoss: number };
+type NavCounts = { contested: number; notReady: number; history: number };
 // Grouped so the bar reads as three jobs — plan the night, make the call, look
 // things up — instead of seven equal-weight buttons. Each destination gets its
 // own icon; badges say whether a number is a task or just a total.
@@ -268,24 +311,11 @@ const NAV_TABS: {
 }[] = [
   { id: "overview", label: "BiS coverage", icon: <LayoutDashboard />, group: "plan" },
   { id: "bosses", label: "Boss targets", icon: <Skull />, group: "plan" },
-  { id: "tier", label: "Tier sets", icon: <Shield />, group: "plan", count: (c) => c.tierNeedsBoss, alert: true },
-  { id: "contested", label: "Contested loot", icon: <Swords />, group: "plan", count: (c) => c.tonight },
-  { id: "decisions", label: "Loot decisions", icon: <Gavel />, group: "decide" },
-  { id: "audit", label: "Raid audit", icon: <ClipboardCheck />, group: "decide", count: (c) => c.actions, alert: true },
+  { id: "readiness", label: "Readiness", icon: <ClipboardCheck />, group: "plan", count: (c) => c.notReady, alert: true },
+  { id: "decisions", label: "Loot decisions", icon: <Gavel />, group: "decide", count: (c) => c.contested },
   { id: "history", label: "Loot history", icon: <History />, group: "records", count: (c) => c.history },
   { id: "wishlist", label: "My wishlist", icon: <Star />, group: "records" },
 ];
-// Roster priority is the bucket on contested loot — who gets it first is the
-// call being made. Ordering INSIDE a bucket is by what the item is worth, so
-// the top name in each group is the one it helps most.
-const ROSTER_BUCKET_HINT: Record<RosterStatus, string> = {
-  Main: "first call",
-  Trial: "after mains",
-  Fill: "last",
-  // An alt is still in the room and can still take the item - it is only kept
-  // out of the planning counts, so it belongs in this list rather than hidden.
-  Alt: "alt - excluded from planning",
-};
 // BiS coverage answers "are we done with this difficulty", not "can we clear
 // it". A slot already holding something at that track or better is covered, so
 // there is nothing to gain by running it for that raider.
@@ -591,8 +621,12 @@ const enchantSlots = new Set([
 // `week` carries this raid week's homework: the droptimizer WoWAudit holds and
 // the /simc capture the tier page needs. Both expire at Tuesday's reset, so
 // "ran it once in week one" is not the same as done.
-function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
+// The questions the Readiness page asks of every raider, one column each.
+type CheckId = "sim" | "tier" | "enchants" | "gems" | "embellishments" | "gear";
+type Check = { tone: "ok" | "warn" | "bad"; text: string; title: string };
+function auditRaider(c: Raider, week: { sim?: SimFlag; snapshot?: any }) {
   const issues: {
+    kind: CheckId | "paste";
     severity: "critical" | "warning";
     label: string;
     detail: string;
@@ -602,7 +636,8 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
   if (embellishments.length < 2)
     issues.push({
       severity: "critical",
-      label: "Missing embellishment",
+      kind: "embellishments",
+        label: "Missing embellishment",
       detail: `${embellishments.length}/2 equipped · Add ${2 - embellishments.length} more`,
     });
   for (const item of c.equipment) {
@@ -613,6 +648,7 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
     if (needsEnchant && (item.itemLevel || 0) >= 279 && !enchants.length)
       issues.push({
         severity: "critical",
+        kind: "enchants",
         label: "Missing enchant",
         detail: item.slot.replace("_", " "),
         item,
@@ -627,6 +663,7 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
     )
       issues.push({
         severity: "warning",
+        kind: "enchants",
         label: "Lower-tier enchant",
         detail:
           permanent[0]?.display_string?.replace(/\|A.*$/u, "") || item.slot,
@@ -638,6 +675,7 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
     if (emptySockets.length)
       issues.push({
         severity: "critical",
+        kind: "gems",
         label: "Empty socket",
         detail: `${item.slot.replace("_", " ")} · ${emptySockets.length} empty`,
         item,
@@ -651,6 +689,7 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
     if (lowGems.length)
       issues.push({
         severity: "warning",
+        kind: "gems",
         label: "Lower-tier gem",
         detail: lowGems.map((s: any) => s.item.name).join(", "),
         item,
@@ -662,7 +701,8 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
   if (gems.length && !gems.some((s: any) => / Diamond$/u.test(s.item.name)))
     issues.push({
       severity: "warning",
-      label: "Epic gem missing",
+      kind: "gems",
+        label: "Epic gem missing",
       detail: "No Eversong Diamond equipped",
     });
   const average = displayItemLevel(c.equipment);
@@ -674,35 +714,32 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
   if (filled < 16)
     issues.push({
       severity: "warning",
-      label: "Gear incomplete",
+      kind: "gear",
+        label: "Gear incomplete",
       detail: `${filled}/16 slots equipped`,
     });
   // A missing or stale droptimizer is not cosmetic: simFor drops last week's
   // numbers, so loot ranking silently falls back to item level for this raider.
-  const newestSim = simTimestamps(week?.sims, c.id)[0];
-  if (!newestSim)
+  if (week.sim && week.sim.state !== "current")
     issues.push({
-      severity: "critical",
-      label: "No droptimizer sim",
-      detail: "Never uploaded · loot ranking falls back to item level",
+      kind: "sim",
+      severity: week.sim.state === "changed" ? "warning" : "critical",
+      label: week.sim.state === "none" ? "No sim" : week.sim.state === "outdated" ? "Sim expired at reset" : "Gear changed since the sim",
+      detail: week.sim.title,
     });
-  else if (isBeforeReset(newestSim))
-    issues.push({
-      severity: "critical",
-      label: "Sim expired at reset",
-      detail: `Last run ${new Date(newestSim).toLocaleDateString()} · re-run for this week`,
-    });
-  const capturedAt = week?.snapshot?.capturedAt;
+  const capturedAt = week.snapshot?.capturedAt;
   if (!capturedAt)
     issues.push({
       severity: "warning",
-      label: "No /simc capture",
+      kind: "paste",
+        label: "No /simc capture",
       detail: "Tier pieces, vault, crests and catalyst charges all unknown",
     });
   else if (isBeforeReset(capturedAt))
     issues.push({
       severity: "warning",
-      label: "/simc capture expired",
+      kind: "paste",
+        label: "/simc capture expired",
       detail: `Captured ${new Date(capturedAt).toLocaleDateString()} · vault and charges are last week's`,
     });
   return {
@@ -712,46 +749,7 @@ function auditRaider(c: Raider, week?: { sims?: any; snapshot?: any }) {
     critical: issues.filter((i) => i.severity === "critical").length,
   };
 }
-const unlockedProgress = (slots: number[], thresholds: number[]) =>
-  slots.length ? thresholds[Math.min(slots.length, thresholds.length) - 1] : 0;
-function vaultTip(
-  kind: "raid" | "dungeon" | "world",
-  index: number,
-  value: number | undefined,
-  weekly: any,
-  rio: any,
-) {
-  const thresholds =
-    kind === "raid" ? [2, 4, 6] : kind === "dungeon" ? [1, 4, 8] : [2, 4, 8];
-  const threshold = thresholds[index],
-    label =
-      kind === "raid"
-        ? "raid bosses"
-        : kind === "dungeon"
-          ? "qualifying dungeon runs"
-          : "Delve / World activities";
-  const ordinal =
-    threshold === 1
-      ? "highest"
-      : `${threshold}${threshold === 2 ? "nd" : threshold === 4 ? "th" : "th"}-highest`;
-  let detail =
-    "REPORTED ONLY · WoWAudit supplies the reward level, but public APIs do not expose the underlying weekly activities.";
-  const rioRuns = rio?.weeklyRuns || [];
-  if (kind === "dungeon" && rioRuns.length >= threshold) {
-    const runs = [...rioRuns].sort(
-      (a: any, b: any) =>
-        Number(b.mythic_level || 0) - Number(a.mythic_level || 0),
-    );
-    detail = `ACTIVITY VERIFIED · Raider.IO\n${runs
-      .slice(0, threshold)
-      .map((r: any) => `${r.dungeon} +${r.mythic_level}`)
-      .join(" · ")}`;
-  }
-  return value
-    ? `UNLOCKED · ${value} item level (WoWAudit reported)\nUses the ${ordinal} result after ${threshold} ${label}.\n${detail}`
-    : `LOCKED\nComplete ${threshold} ${label} to unlock this reward choice.`;
-}
-function WowItem({ item, size = 44 }: { item: Item; size?: number }) {
+function WowItem({ item, size = 44, noTooltip = false }: { item: Item; size?: number; noTooltip?: boolean }) {
   const bonus = item.bonusList?.length ? item.bonusList.join(":") : "",
     options = [
       bonus ? `bonus=${bonus}` : "",
@@ -762,10 +760,11 @@ function WowItem({ item, size = 44 }: { item: Item; size?: number }) {
     <a
       className="item-art"
       href={`https://www.wowhead.com/item=${item.itemId}${options.length ? `?${options.join("&")}` : ""}`}
-      data-wowhead={wowhead}
+      {...(noTooltip ? { "data-disable-wowhead-tooltip": "true", "aria-label": item.name } : { "data-wowhead": wowhead })}
       target="_blank" rel="noreferrer"
     >
       <img
+        alt=""
         src={
           item.icon ||
           "https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg"
@@ -776,111 +775,53 @@ function WowItem({ item, size = 44 }: { item: Item; size?: number }) {
     </a>
   );
 }
-function TierResourceSnapshot({ info, visuals, icons = {}, compact = false }: { info: any; visuals: Map<number, Item>; icons?: Record<string, string>; compact?: boolean }) {
-  if (!info?.snapshotAt) return (
-    <div className={`tier-resource-snapshot no-data ${compact ? "compact" : ""}`}>
-      <div className="resource-empty"><CircleAlert /><span><strong>SIMC NEEDED</strong><small>Tier resources not captured</small></span></div>
-    </div>
-  );
-  const catalystId = info.catalystId || MIDNIGHT_S2_CATALYST,
-    catalyst = (CATALYST_CURRENCIES as Record<string, { name: string; icon: string }>)[String(catalystId)],
-    catalystName = catalyst?.name || `Catalyst currency ${catalystId}`,
-    choices = [
-      ...(info.vaultTier || []).map((item: Item) => ({ item, kind: "tier" as const })),
-      ...(info.vaultCatalyst || []).map((item: Item) => ({ item, kind: "catalyst" as const })),
-      ...(info.vaultOther || []).map((item: Item) => ({ item, kind: "other" as const })),
-    ],
-    // Bags are a holding, not something the character is wearing. Own row.
-    bagged = [
-      ...(info.bagTier || []).map((item: Item) => ({ item, kind: "tier" as const })),
-      ...(info.bagBases || []).map((item: Item) => ({ item, kind: "base" as const })),
-    ];
-  const preReset = isBeforeReset(info.snapshotAt);
+// An icon with its own hover card. The open state lives here, not in App, so
+// moving across the grid does not re-render the whole board; `card` is only
+// called while open, so closed icons cost nothing.
+function DropIcon({ item, className, card }: { item: Item; className: string; card: () => ReactNode }) {
+  const [at, setAt] = useState<React.CSSProperties | null>(null),
+    timer = useRef<number | undefined>(undefined),
+    ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (!at) return;
+    const close = () => setAt(null),
+      onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("scroll", close, true); window.removeEventListener("keydown", onKey); };
+  }, [at]);
+  const open = () => {
+      window.clearTimeout(timer.current);
+      const box = ref.current?.getBoundingClientRect();
+      if (!box) return;
+      const width = 300;
+      setAt({
+        width,
+        left: Math.max(8, Math.min(box.left, window.innerWidth - width - 16)),
+        ...(box.bottom > window.innerHeight * 0.6 ? { bottom: window.innerHeight - box.top + 6 } : { top: box.bottom + 6 }),
+      });
+    },
+    // A beat's grace, so the pointer can reach the report link in the card.
+    closeSoon = () => { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setAt(null), 140); };
   return (
-    <div className={`tier-resource-snapshot ${compact ? "compact" : ""}`} title={`SimC captured ${new Date(info.snapshotAt).toLocaleString()}`}>
-      <div className={`snapshot-age ${preReset ? "pre-reset" : ageClass(info.snapshotAt)}`}>
-        {preReset ? <CircleAlert /> : <RefreshCw />}
-        <span>
-          {info.crestsMissing
-            ? `SimC captured ${relativeAge(info.snapshotAt)}, but it exported no currencies — crest counts are unknown. Usually an out-of-date SimulationCraft addon: update it and re-export.`
-            : preReset
-            ? `SimC captured ${relativeAge(info.snapshotAt)} — before this week's reset. Crests, vault and catalyst below are last week's.`
-            : `SimC captured ${relativeAge(info.snapshotAt)}`}
-        </span>
-      </div>
-      <div className="resource-currencies">
-        <a className={`catalyst-currency ${info.catalystCharges === null ? "unknown" : info.catalystCharges > 0 ? "available" : "empty"}`} href={`https://www.wowhead.com/currency=${catalystId}`} data-wowhead={`currency=${catalystId}`} target="_blank" rel="noreferrer" title={info.catalystCharges === null ? `${catalystName} · ${info.catalystUnknownReason || "not reported by the /simc export"}` : `${catalystName} · ${info.catalystCharges} charge${info.catalystCharges === 1 ? "" : "s"}`}>
-          <img src={wowIcon(catalyst?.icon || CATALYST_CURRENCIES[MIDNIGHT_S2_CATALYST].icon)} />
-          <span><strong>{info.catalystCharges ?? "?"}</strong><small>{catalyst ? catalystName.split(" ")[0].toUpperCase() : "CATALYST"}</small></span>
-          {info.catalystDelta !== null && info.catalystDelta !== 0 && <em>{info.catalystDelta > 0 ? "+" : ""}{info.catalystDelta}</em>}
-        </a>
-        {info.bonusRoll && (
-          <a
-            className={`bonus-roll-currency ${info.bonusRoll.quantity === null ? "unknown" : info.bonusRoll.quantity > 0 ? "available" : "empty"}`}
-            href={`https://www.wowhead.com/currency=${info.bonusRoll.id}`}
-            data-wowhead={`currency=${info.bonusRoll.id}`}
-            target="_blank"
-            rel="noreferrer"
-            title={
-              (info.bonusRoll.quantity === null
-                ? `${info.bonusRoll.name} · not reported by this /simc export`
-                : `${info.bonusRoll.name} · ${info.bonusRoll.quantity} to spend`) +
-              (info.bonusRollsWon?.length
-                ? `\n\nWon this season:\n${info.bonusRollsWon.map((won: any) => `  ${won.itemName}${won.sourceName ? ` — ${won.sourceName}` : ""}`).join("\n")}`
-                : "")
-            }
-          >
-            <img src={wowIcon(BONUS_ROLL_CURRENCIES[String(info.bonusRoll.id)]?.icon || "inv_misc_questionmark")} />
-            <span><strong>{info.bonusRoll.quantity ?? "?"}</strong><small>VOIDCORE</small></span>
-            {info.bonusRollsWon?.length > 0 && <em>{info.bonusRollsWon.length} won</em>}
-          </a>
-        )}
-        <div className="crest-icons">
-          {(Object.keys(crestVisuals) as (keyof typeof crestVisuals)[]).map((key) => { const crest = crestVisuals[key]; return (
-            <a href={`https://www.wowhead.com/currency=${crest.id}`} data-wowhead={`currency=${crest.id}`} target="_blank" rel="noreferrer" className={key} key={key}>
-              <img src={wowIcon(crest.icon)} /><span><strong>{info.crestsMissing ? "?" : info.crests?.[key] || 0}</strong><small>{crest.label}</small></span>
-            </a>
-          ); })}
-        </div>
-      </div>
-      <div className="vault-choice-icons">
-        <b>VAULT</b>
-        {choices.length === 0 && <span className="vault-empty">No reward choices unlocked this week.</span>}
-        {choices.map(({ item, kind }, index) => {
-          const visual = { ...item, ...(visuals.get(+item.itemId) || {}), icon: visuals.get(+item.itemId)?.icon || item.icon || icons[String(item.itemId)], bonusList: item.bonusList, itemLevel: item.itemLevel },
-            badge = kind === "tier" ? "TIER" : kind === "catalyst" ? "↻" : "",
-            detail = [visual.itemLevel ? `${visual.itemLevel} ilvl` : "", trackBadge(item), badge].filter(Boolean).join(" · ");
-          return <div className={kind === "tier" ? "exact" : kind} key={`${item.itemId}-${index}`} title={`${visual.name}\n${detail}\n${kind === "tier" ? "Exact tier option" : kind === "catalyst" ? "Can be catalyzed into tier" : "Vault reward choice"}`}>
-            <WowItem item={visual} size={compact ? 32 : 38} />
-            <span><strong>{visual.name}</strong><small>{detail || "—"}</small></span>
-          </div>;
-        })}
-      </div>
-      {bagged.length > 0 && (
-        <div className="vault-choice-icons bags-row">
-          <b>BAGS</b>
-          {bagged.map(({ item, kind }, index) => {
-            const visual = { ...item, ...(visuals.get(+item.itemId) || {}), icon: visuals.get(+item.itemId)?.icon || item.icon || icons[String(item.itemId)], bonusList: item.bonusList, itemLevel: item.itemLevel },
-              detail = [
-                slot(item.slot)[0] + slot(item.slot).slice(1).toLowerCase(),
-                trackBadge(item),
-                kind === "tier" ? "EQUIP IT" : "↻ BASE",
-              ].filter(Boolean).join(" · ");
-            return (
-              <div
-                className={kind === "tier" ? "exact" : "catalyst"}
-                key={`bag-${item.itemId}-${index}`}
-                title={`${visual.name}\n${detail}\n${kind === "tier" ? "Tier piece in their bags — they only need to equip it" : "Catalyst base in their bags"}`}
-              >
-                <WowItem item={visual} size={compact ? 32 : 38} />
-                <span><strong>{visual.name}</strong><small>{detail}</small></span>
-              </div>
-            );
-          })}
-        </div>
+    <span ref={ref} className={className} onMouseEnter={open} onMouseLeave={closeSoon} onFocus={open} onBlur={closeSoon}>
+      <WowItem item={item} size={20} noTooltip />
+      {at && createPortal(
+        <div className="drop-card" role="tooltip" style={at} onMouseEnter={() => window.clearTimeout(timer.current)} onMouseLeave={closeSoon}>{card()}</div>,
+        document.body,
       )}
-    </div>
+    </span>
   );
+}
+// Items with a one-line note, for what is waiting in bags or the vault.
+function ItemNotes({ items }: { items: { item: Item; note: string; tone?: string }[] }) {
+  return <div className="bag-items">{items.map(({ item, note, tone }, index) => (
+    <div key={index} className={tone || ""}>
+      <WowItem item={item} size={34} />
+      <span><strong>{item.name}</strong><small>{[note, slot(item.slot).replace("_", " ").toLowerCase(), trackBadge(item) || (item.itemLevel && `${item.itemLevel} ilvl`)].filter(Boolean).join(" · ")}</small></span>
+    </div>
+  ))}</div>;
 }
 // Every source below is a snapshot taken by a local npm script, so the board can
 // look confidently wrong hours after the game state moved on. Show the age.
@@ -1002,6 +943,129 @@ function CommandPalette({ commands, onClose }: { commands: Command[]; onClose: (
     </div>
   );
 }
+// One row in the wishlist picker. `pick` is exactly what gets saved.
+// `show` is the item to look for in game, which for a catalyst pick is the base.
+type PickOption = { pick: Item; show: Item; group: string; where: string; tags: string[]; taken?: boolean };
+// Choosing one item for one slot. Full screen on a phone.
+function WishlistPicker({ label, current, plain, catalyst, onPick, onClose }: {
+  label: string;
+  current: Item;
+  plain: PickOption[];
+  catalyst: PickOption[];
+  onPick: (item: Item) => void;
+  onClose: () => void;
+}) {
+  const [query, setQuery] = useState(""),
+    [convert, setConvert] = useState(Boolean(current.catalyst) && catalyst.length > 0),
+    box = useRef<HTMLDivElement>(null),
+    close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null, scroll = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // A phone keyboard would cover the list the moment it opened.
+    if (window.matchMedia("(min-width: 700px)").matches) box.current?.querySelector("input")?.focus();
+    else box.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { close.current(); return; }
+      if (event.key !== "Tab" || !box.current) return;
+      const stops = Array.from(box.current.querySelectorAll<HTMLElement>("button:not(:disabled),input")), first = stops[0], last = stops[stops.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === box.current)) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = scroll;
+      opener?.focus();
+    };
+  }, []);
+  const options = convert ? catalyst : plain,
+    found = options.filter((x) => matchesQuery(query, [x.pick.name, x.show.name, x.where, x.group, ...x.tags])),
+    groups = [...new Set(found.map((x) => x.group))];
+  return createPortal(
+    <div className="picker-backdrop" role="presentation" onClick={onClose}>
+      <div className="picker" role="dialog" aria-modal="true" aria-label={`Choose ${label}`} tabIndex={-1} ref={box} onClick={(event) => event.stopPropagation()}>
+        <div className="picker-head">
+          <h3>{label}</h3>
+          <button type="button" className="picker-close" onClick={onClose}>Close</button>
+        </div>
+        {catalyst.length > 0 && <div className="picker-mode" role="group" aria-label="How you will use it">
+          <button type="button" aria-pressed={!convert} onClick={() => setConvert(false)}>Wear as it drops</button>
+          <button type="button" aria-pressed={convert} onClick={() => setConvert(true)}>Catalyze into tier</button>
+        </div>}
+        <label className="list-search picker-search">
+          <Search aria-hidden="true" />
+          <input type="search" value={query} placeholder={convert ? "Search the item you will catalyze" : "Search item, boss, or dungeon"} aria-label="Search items" onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <div className="picker-list">
+          {!found.length && <p className="picker-empty">{query ? `Nothing matches “${query}”.` : "No items for this slot."}</p>}
+          {groups.map((group) => <section key={group}>
+            <h4>{group}</h4>
+            {found.filter((x) => x.group === group).map((x) => {
+              const chosen = samePick(x.pick, current);
+              return <div className={`picker-row ${chosen ? "chosen" : ""}`} key={`${x.pick.itemId}-${x.pick.sourceItemId || 0}`}>
+                <WowItem item={x.show} size={40} />
+                <button type="button" disabled={x.taken} aria-pressed={chosen} onClick={() => onPick(x.pick)}>
+                  <span><strong>{x.show.name}</strong><small>{x.where}</small></span>
+                  <span className="picker-tags">{x.tags.map((tag) => <em key={tag} className={tag.startsWith("+") ? "gain" : ""}>{tag}</em>)}{chosen && <b>Your pick</b>}{x.taken && <em>In your other slot</em>}</span>
+                </button>
+              </div>;
+            })}
+          </section>)}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+type ListState = { query: string; sort: string; flipped: boolean };
+type Sorts<T> = Record<string, { label: string; value: (row: T) => SortValue; desc?: boolean }>;
+const EMPTY_LIST: ListState = { query: "", sort: "", flipped: false };
+// One search and sort bar for every page. The text box keeps its own value and
+// reports after a pause, because each report re-renders the whole board.
+function ListControls({ state, onChange, sorts, standard, placeholder, shown, total }: {
+  state: ListState;
+  onChange: (next: Partial<ListState>) => void;
+  sorts: Sorts<any>;
+  standard: string;
+  placeholder: string;
+  shown: number;
+  total: number;
+}) {
+  const [text, setText] = useState(state.query),
+    report = useRef(onChange);
+  report.current = onChange;
+  useEffect(() => { setText(state.query); }, [state.query]);
+  useEffect(() => {
+    if (text === state.query) return;
+    const timer = window.setTimeout(() => report.current({ query: text }), 150);
+    return () => window.clearTimeout(timer);
+  }, [text]);
+  const descending = Boolean(sorts[state.sort]?.desc) !== state.flipped;
+  return (
+    <div className="list-controls" role="search">
+      <label className="list-search">
+        <Search aria-hidden="true" />
+        <input type="search" value={text} placeholder={placeholder} aria-label={placeholder} onChange={(e) => setText(e.target.value)} />
+      </label>
+      <label className="list-sort">
+        <span>Sort by</span>
+        <select value={state.sort} onChange={(e) => onChange({ sort: e.target.value, flipped: false })}>
+          <option value="">{standard}</option>
+          {Object.entries(sorts).map(([id, sort]) => <option value={id} key={id}>{sort.label}</option>)}
+        </select>
+      </label>
+      {state.sort && (
+        <button type="button" onClick={() => onChange({ flipped: !state.flipped })} aria-label={`Reverse order, now ${descending ? "descending" : "ascending"}`} title="Reverse order">{descending ? "↓" : "↑"}</button>
+      )}
+      <span className="list-count" aria-live="polite">{shown === total ? `${total} shown` : `${shown} of ${total} shown`}</span>
+      {(state.query || state.sort) && <button type="button" onClick={() => { setText(""); onChange(EMPTY_LIST); }}>Reset</button>}
+    </div>
+  );
+}
+// Whether a raider's sims can be trusted right now, shown next to their name.
+type SimFlag = { state: "current" | "changed" | "outdated" | "none"; label: string; title: string; at: string | null };
 function RaiderIdentity({
   c,
   spec,
@@ -1009,6 +1073,7 @@ function RaiderIdentity({
   detail,
   compact = false,
   chip = false,
+  sim,
 }: {
   c: Raider;
   spec: string;
@@ -1016,6 +1081,7 @@ function RaiderIdentity({
   detail?: string;
   compact?: boolean;
   chip?: boolean;
+  sim?: SimFlag;
 }) {
   const role = inferredRole(c);
   // Main is the default and every list is mostly Mains, so a chip on all three
@@ -1035,6 +1101,7 @@ function RaiderIdentity({
         <strong>{c.name}</strong>
         {showChip && <em className={`roster-chip ${status.toLowerCase()}`}>{status.toUpperCase()}</em>}
         {detail && <small>{detail}</small>}
+        {sim && sim.state !== "current" && <em className={`sim-flag ${sim.state}`} title={sim.title}>{sim.label}</em>}
       </span>
     </div>
   );
@@ -1049,9 +1116,10 @@ function qeSimFor(
   item: Item,
   selectedDifficulty: Difficulty,
   selectedSpec: string,
+  allowStale = false,
 ) {
   const report = data.qeReports?.[String(c.id)];
-  if (!report || isBeforeReset(report.capturedAt)) return null;
+  if (!report || (!allowStale && isBeforeReset(report.capturedAt))) return null;
   // A report describes one spec. Do not lend its numbers to another.
   if (report.spec && norm(report.spec) !== norm(selectedSpec)) return null;
   const value = report.difficulties?.[selectedDifficulty]?.[String(item.itemId)];
@@ -1101,12 +1169,12 @@ function logSimcAttempt(
     void fetch(wishlistApiUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
+      body: JSON.stringify(signed({
         action: "logSimcAttempt",
         characterId: c.id, characterName: c.name, lootSpec,
         step, ok, detail: String(detail).slice(0, 500),
         ...(ok ? {} : { simc }),
-      }),
+      })),
     }).catch(() => {});
   } catch {
     /* diagnostics are best effort */
@@ -1190,12 +1258,15 @@ function simFor(
   boss: Boss,
   selectedDifficulty: Difficulty,
   selectedSpec = c.defaultSpec,
+  // Only for views that print the sim's age beside it. Anything that ranks
+  // people for loot must leave this off.
+  allowStale = false,
 ) {
   // QE is the authoritative source for healers, so it outranks a droptimizer
   // rather than merely filling in for a missing one. A healer who also ran
   // Raidbots would otherwise be ranked on a number built for damage.
   if (inferredRole(c) === "Healer") {
-    const healerScore = qeSimFor(data, c, item, selectedDifficulty, selectedSpec);
+    const healerScore = qeSimFor(data, c, item, selectedDifficulty, selectedSpec, allowStale);
     if (healerScore !== null) return healerScore;
   }
   const root = data.sims?.characters || [],
@@ -1218,8 +1289,8 @@ function simFor(
   // A droptimizer only describes the week it ran in. Gear, vault and crests all
   // move at Tuesday's reset, so last week's percentages rank people wrongly —
   // drop them rather than let a stale number decide who gets loot.
-  if (isBeforeReset(difficulty?.wishlist?.updated_at?.[specName]))
-    return qeSimFor(data, c, item, selectedDifficulty, selectedSpec);
+  if (!allowStale && isBeforeReset(difficulty?.wishlist?.updated_at?.[specName]))
+    return qeSimFor(data, c, item, selectedDifficulty, selectedSpec, allowStale);
   const
     specScore = hit?.score_by_spec?.[specName]?.percentage,
     wishScore = hit?.wishes?.find(
@@ -1231,7 +1302,7 @@ function simFor(
   }
   // Generic percentages belong to the spec that generated the report. Do not
   // leak them into a newly selected spec that has not been simulated yet.
-  if (reportIds && !specReportId) return qeSimFor(data, c, item, selectedDifficulty, selectedSpec);
+  if (reportIds && !specReportId) return qeSimFor(data, c, item, selectedDifficulty, selectedSpec, allowStale);
   for (const k of [
     "upgrade_percentage",
     "item_percentage",
@@ -1243,7 +1314,28 @@ function simFor(
     const n = Number(hit?.[k]);
     if (Number.isFinite(n)) return n;
   }
-  return qeSimFor(data, c, item, selectedDifficulty, selectedSpec);
+  return qeSimFor(data, c, item, selectedDifficulty, selectedSpec, allowStale);
+}
+// WoWAudit's own notes on a simmed item: best in slot, outdated, and the report.
+function wishFor(data: Data, c: Raider, item: Item, boss: Boss, selectedDifficulty: Difficulty, selectedSpec: string) {
+  const entry = (data.sims?.characters || []).find((x: any) => +x.id === +c.id),
+    wishlist = simInstanceFor(entry, boss, data)?.difficulties?.find((x: any) => x.difficulty === selectedDifficulty)?.wishlist,
+    hit = wishlist?.encounters?.find((x: any) => norm(x.name) === norm(boss.name))?.items?.find((x: any) => +x.id === +item.itemId),
+    specName = simSpecName(c, selectedSpec),
+    details = wishDetails(hit, specName);
+  return details && { ...details, reportId: String(wishlist?.report_id?.[specName] || "") };
+}
+// When the sims behind a raider's numbers were run, for the spec being shown.
+function simRunAt(data: Data, c: Raider, selectedDifficulty: Difficulty, selectedSpec: string): string | null {
+  const report = data.qeReports?.[String(c.id)];
+  if (inferredRole(c) === "Healer" && report && (!report.spec || norm(report.spec) === norm(selectedSpec)))
+    return report.capturedAt || null;
+  const entry = (data.sims?.characters || []).find((x: any) => +x.id === +c.id),
+    stamps = (entry?.instances || [])
+      .map((x: any) => x.difficulties?.find((d: any) => d.difficulty === selectedDifficulty)?.wishlist?.updated_at?.[simSpecName(c, selectedSpec)])
+      .filter(Boolean)
+      .sort();
+  return stamps[stamps.length - 1] || null;
 }
 function targetSatisfactionReason(data: Data, c: Raider, entry: any, selectedDifficulty: Difficulty, selectedSpec: string) {
   const required = selectedDifficulty === "mythic" ? 3 : selectedDifficulty === "heroic" ? 2 : 1;
@@ -1296,7 +1388,7 @@ async function postAction(url: string, payload: any, what: string) {
   const send = () => fetch(url, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(signed(payload)),
   });
   let result: any, unreached: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -1333,6 +1425,111 @@ async function readJson(response: Response, what: string) {
   }
 }
 
+// Officers only: everyone's personal link, and the lock that makes links matter.
+// Links are never shown on screen, because officers stream and share screens.
+function RaiderLinks({ url, site, raiders, onLock }: { url: string; site: string; raiders: Raider[]; onLock: (locked: boolean) => void }) {
+  const [keys, setKeys] = useState<Record<number, string> | null>(null),
+    [locked, setLocked] = useState(false),
+    [workerReady, setWorkerReady] = useState(false),
+    [busy, setBusy] = useState(""),
+    [error, setError] = useState(""),
+    // The button last used, and the one waiting for a second click.
+    [done, setDone] = useState(""),
+    [confirming, setConfirming] = useState("");
+  const call = async (name: string, payload: any) => {
+    setBusy(name);
+    setError("");
+    try {
+      const reply = await postAction(url, payload, payload.action);
+      if (servedByBoardRead(reply)) throw new Error("Google did not run that. Try again in a moment.");
+      if (!reply.ok) throw new Error(readIdentity(reply).state === "unsupported"
+        ? "Personal links need the new Google script, which is not deployed yet."
+        : reply.error || "That did not work.");
+      return reply;
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : "That did not work.");
+      return null;
+    } finally {
+      setBusy("");
+      setConfirming("");
+    }
+  };
+  const load = async () => {
+    const reply = await call("load", { action: "getRaiderLinks", characters: raiders.map((c) => ({ id: c.id, name: c.name })) });
+    if (!reply?.links) return;
+    setKeys(Object.fromEntries(reply.links.map((link: any) => [link.characterId, link.key])));
+    setLocked(Boolean(reply.raiderLock));
+    setWorkerReady(Boolean(reply.workerReady));
+  };
+  const copy = async (c: Raider, key: string) => {
+    const link = personalLink(site, key);
+    try {
+      await navigator.clipboard.writeText(link);
+      setDone(`copy-${c.id}`);
+      window.setTimeout(() => setDone((current) => (current === `copy-${c.id}` ? "" : current)), 2500);
+    } catch {
+      window.prompt(`${c.name}'s personal link. Copy it from here:`, link);
+    }
+  };
+  const replace = async (c: Raider) => {
+    const reply = await call(`replace-${c.id}`, { action: "resetRaiderLink", characterId: c.id });
+    if (!reply?.key) return;
+    setKeys((current) => ({ ...current, [c.id]: reply.key }));
+    setDone(`replace-${c.id}`);
+  };
+  const lock = async (next: boolean) => {
+    const reply = await call("lock", { action: "setRaiderLock", locked: next });
+    if (!reply) return;
+    setLocked(Boolean(reply.raiderLock));
+    onLock(Boolean(reply.raiderLock));
+  };
+  return (
+    <details className="roster-control raider-links" onToggle={(e) => { if (e.currentTarget.open && !keys && !busy) void load(); }}>
+      <summary>
+        <span>
+          <b>Personal links</b>
+          <small>One private link per raider. It opens their own wishlist.</small>
+        </span>
+        <ChevronDown />
+      </summary>
+      {error && <p className="links-error" role="alert">{error} {!keys && <button type="button" onClick={() => void load()}>Try again</button>}</p>}
+      {busy === "load" && <p role="status">Getting everyone's link…</p>}
+      {keys && <>
+        <div className={`links-lock ${locked ? "on" : ""}`}>
+          <p>
+            <b>{locked ? "Locked: raiders need their link to save" : "Unlocked: anyone can change any wishlist"}</b>
+            <span>{locked ? "Officers can still change anyone."
+              : !workerReady ? "You can't lock yet. Healer sims need their own key first, or they would stop saving."
+              : "Send everyone their link first. After you lock, raiders without one can't save."}</span>
+          </p>
+          {confirming === "lock"
+            ? <span className="links-confirm">
+                <button type="button" className="strong" disabled={Boolean(busy)} onClick={() => void lock(!locked)}>{locked ? "Yes, unlock" : "Yes, lock it"}</button>
+                <button type="button" onClick={() => setConfirming("")}>Cancel</button>
+              </span>
+            : <button type="button" disabled={Boolean(busy) || (!locked && !workerReady)} onClick={() => setConfirming("lock")}>{busy === "lock" ? "Saving…" : locked ? "Unlock" : "Lock"}</button>}
+        </div>
+        <ul>
+          {[...raiders].sort((x, y) => x.name.localeCompare(y.name, undefined, { sensitivity: "base" })).filter((c) => keys[c.id]).map((c) => (
+            <li key={c.id}>
+              <strong style={{ color: colors[c.class] }}>{c.name}</strong>
+              {confirming === `replace-${c.id}` ? <>
+                <em>Their old link stops working.</em>
+                <button type="button" className="strong" disabled={Boolean(busy)} onClick={() => void replace(c)}>Replace</button>
+                <button type="button" onClick={() => setConfirming("")}>Cancel</button>
+              </> : <>
+                {done === `replace-${c.id}` && <em role="status">New link ready. Copy it.</em>}
+                <button type="button" aria-label={`Copy ${c.name}'s link`} onClick={() => void copy(c, keys[c.id])}>{done === `copy-${c.id}` ? "Copied" : "Copy link"}</button>
+                <button type="button" aria-label={`Replace ${c.name}'s link`} disabled={Boolean(busy)} onClick={() => setConfirming(`replace-${c.id}`)}>{busy === `replace-${c.id}` ? "Replacing…" : "Replace"}</button>
+              </>}
+            </li>
+          ))}
+        </ul>
+      </>}
+    </details>
+  );
+}
+
 export default function App() {
   const simResumeAttempted = useRef(false);
   // True while the poll below is watching a droptimizer it has seen pending, so
@@ -1340,7 +1537,12 @@ export default function App() {
   const watchedPendingSim = useRef(false);
   const [data, setData] = useState<Data | null>(null),
     [liveSims, setLiveSims] = useState<any>(null),
-    [bossIndex, setBoss] = useState(0),
+    [onlyProblems, setOnlyProblems] = useState(false),
+    [openRaiders, setOpenRaiders] = useState<Set<number>>(() => new Set()),
+    // Search and sort, remembered per page while the board is open.
+    [lists, setLists] = useState<Partial<Record<View, ListState>>>({}),
+    // null is every boss at once, which is where Loot decisions opens.
+    [bossIndex, setBoss] = useState<number | null>(null),
     [difficulty, setDifficulty] = useState<Difficulty>(
       () =>
         (localStorage.getItem("onlyflasks-difficulty") as Difficulty) ||
@@ -1360,6 +1562,9 @@ export default function App() {
           localStorage.getItem("onlyflasks-custom-wishlists-v3") || "{}",
         ),
     ),
+    // What the guild's sheet holds, so the page can say what is still unsaved.
+    [sharedWishlists, setSharedWishlists] = useState<Record<number, Item[]>>({}),
+    [pickingSlot, setPickingSlot] = useState<number | null>(null),
     [simcSnapshots, setSimcSnapshots] = useState<Record<number, any>>({}),
     [specSaveError, setSpecSaveError] = useState(""),
     [staleSimsError, setStaleSimsError] = useState(""),
@@ -1387,6 +1592,14 @@ export default function App() {
       return Number.isFinite(stored) && stored > 0 ? stored : null;
     }),
     [wishlistApiUrl, setWishlistApiUrl] = useState(""),
+    // Who this browser's personal link belongs to, and how checking it went.
+    [linked, setLinked] = useState<LinkedRaider | null>(readLinkedRaider),
+    [linkState, setLinkState] = useState<"idle" | "checking" | "unknown" | "unsupported" | "unreachable">(
+      () => (localStorage.getItem(NEW_RAIDER_KEY) ? "checking" : "idle")),
+    [linksOpened, setLinksOpened] = useState(0),
+    [raiderLock, setRaiderLock] = useState(false),
+    [siteUrl, setSiteUrl] = useState(""),
+    [saveError, setSaveError] = useState(""),
     [officerUnlocked, setOfficerUnlocked] = useState(false),
     [officerPrompt, setOfficerPrompt] = useState(false),
     [officerPassphrase, setOfficerPassphrase] = useState(""),
@@ -1422,7 +1635,11 @@ export default function App() {
     return () => { cancelled = true; };
   }, [reloadToken]);
   useEffect(() => {
-    const onHashChange = () => setView(viewFromHash());
+    const onHashChange = () => {
+      // A personal link pasted into a tab that already has the board open.
+      if (takeKeyFromUrl()) setLinksOpened((n) => n + 1);
+      setView(viewFromHash());
+    };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
@@ -1447,6 +1664,49 @@ export default function App() {
   useEffect(() => {
     if (viewFromHash() !== view) window.location.hash = `#/${view}`;
   }, [view]);
+  // Ask whose link this is. A link just opened is checked before it replaces the
+  // one already saved; a saved one is checked again on each visit, because an
+  // officer may have replaced it.
+  useEffect(() => {
+    if (!wishlistApiUrl) return;
+    const fresh = localStorage.getItem(NEW_RAIDER_KEY) || "",
+      raiderKey = fresh || localStorage.getItem(RAIDER_KEY) || "";
+    if (!raiderKey) return;
+    let cancelled = false;
+    if (fresh) setLinkState("checking");
+    void (async () => {
+      let answer: ReturnType<typeof readIdentity>;
+      try {
+        answer = readIdentity(await postAction(wishlistApiUrl, { action: "whoAmI", raiderKey }, "whoAmI"));
+      } catch {
+        answer = { state: "unreachable" };
+      }
+      if (cancelled) return;
+      if (answer.state === "known") {
+        localStorage.setItem(RAIDER_KEY, raiderKey);
+        localStorage.setItem(LINKED_RAIDER, JSON.stringify(answer.raider));
+        if (fresh) {
+          localStorage.removeItem(NEW_RAIDER_KEY);
+          localStorage.setItem("onlyflasks-wishlist-character", String(answer.raider.id));
+          setWishlistCharacter(answer.raider.id);
+          setPickingSlot(null);
+          setSimcText(readSimcDrafts()[String(answer.raider.id)] || "");
+        }
+        setLinked(answer.raider);
+        setLinkState("idle");
+      } else if (answer.state === "unknown") {
+        localStorage.removeItem(NEW_RAIDER_KEY);
+        if (!fresh) {
+          localStorage.removeItem(RAIDER_KEY);
+          localStorage.removeItem(LINKED_RAIDER);
+          setLinked(null);
+        }
+        setLinkState("unknown");
+      // A saved link that cannot be checked right now is still theirs.
+      } else setLinkState(fresh ? answer.state : "idle");
+    })();
+    return () => { cancelled = true; };
+  }, [wishlistApiUrl, linksOpened]);
   useEffect(() => {
     if (liveSims) setData((current) => current ? { ...current, sims: liveSims } : current);
   }, [liveSims]);
@@ -1526,6 +1786,7 @@ export default function App() {
       .then(async (config) => {
         const url = String(config.wishlistApiUrl || "").trim();
         setWishlistApiUrl(url);
+        setSiteUrl(String(config.siteUrl || "").trim());
         if (!url) return;
         setSyncState("loading");
         const response = await fetch(url, { cache: "no-store" });
@@ -1542,6 +1803,7 @@ export default function App() {
         // under, and both outrank anything cached in this browser.
         for (const [characterId, lootSpec] of Object.entries(payload.lootSpecs || {}))
           if (lootSpec) sharedSpecs[+characterId] = String(lootSpec);
+        setRaiderLock(Boolean(payload.raiderLock));
         setRosterStatuses(payload.rosterStatuses || {});
         setSimcSnapshots(payload.simcSnapshots || {});
         setQeReports(payload.qeReports || {});
@@ -1570,6 +1832,7 @@ export default function App() {
         // been saved - silently, on the next reload, with no way to notice.
         // Server wins where the server has a row; a local-only draft survives.
         setCustomWishlists((current) => ({ ...current, ...lists }));
+        setSharedWishlists(lists);
         setSpecs((current) => ({ ...current, ...sharedSpecs }));
         localStorage.setItem(
           "onlyflasks-custom-wishlists-v3",
@@ -1663,13 +1926,19 @@ export default function App() {
       return false;
     }
   };
+  // The one raider this browser is for. Officers can open anybody.
+  const ownId = !officerUnlocked && linked && data?.characters.some((c) => c.id === linked.id) ? linked.id : null,
+    // Locked, with no link and no officer session: there is no wishlist to open.
+    needsLink = raiderLock && !officerUnlocked && !ownId;
   useEffect(() => {
     if (!wishlistApiUrl || !data || simResumeAttempted.current) return;
     let pending: any = null;
     try { pending = JSON.parse(localStorage.getItem("onlyflasks-pending-sim-refresh-v1") || "null"); } catch { /* ignore damaged local state */ }
     if (!pending?.before || !pending?.characterId || !pending?.selectedSpec) return;
     const character = data.characters.find((entry) => +entry.id === +pending.characterId);
-    if (!character) return;
+    // Someone else's sim, started here before this browser had a link. The
+    // script's own timer finishes it.
+    if (!character || (ownId && character.id !== ownId)) return;
     simResumeAttempted.current = true;
     setWishlistCharacter(character.id);
     if (Array.isArray(pending.reportUrls))
@@ -1717,7 +1986,7 @@ export default function App() {
   // Restore the pasted export on a reload, for whichever character the panel
   // will land on - it resolves that inside JSX, so mirror the same fallback
   // here. Only fills an empty box, so it can never overwrite live typing.
-  const panelCharacterId = wishlistCharacter ?? data?.characters?.[0]?.id ?? null;
+  const panelCharacterId = ownId ?? wishlistCharacter ?? data?.characters?.[0]?.id ?? null;
   useEffect(() => {
     if (panelCharacterId === null) return;
     setSimcText((current) => current || readSimcDrafts()[String(panelCharacterId)] || "");
@@ -1913,79 +2182,16 @@ export default function App() {
     customWishlists[c.id] ||
     data?.bis.lists[specFor(c)]?.items ||
     [];
-  const model = useMemo(() => {
-    if (!data) return [];
-    const boss = data.raid.bosses[bossIndex],
-      expected = bossLevel(boss, difficulty, bossIndex),
-      targetTrack = tracks[difficulty];
-    return boss.items
-      .map((item) => {
-        const people = data.characters.filter((c) => !isAltRaider(c, rosterStatuses)).flatMap((c) => {
-          const chosen = specFor(c),
-            list = wishlistFor(c),
-            target = list.find(
-              (t) =>
-                +t.itemId === +item.itemId ||
-                Number(t.sourceItemId) === +item.itemId ||
-                norm(t.name) === norm(item.name) ||
-                (item.tierToken &&
-                  !t.catalyst &&
-                  tokenFitsClass(item, c) &&
-                  isExplicitTierTarget(data, c, t) &&
-                  slot(t.slot) === slot(item.slot)),
-            );
-          if (!target) return [];
-          const cur = equipped(c, item, keptForOwnTargets(c, list));
-          if (targetSatisfiedAtTrack(data, c, target, targetTrack)) return [];
-          return [
-            {
-              c,
-              cur,
-              // Everything worn in the slot group. Rings and trinkets fill two
-              // slots and we cannot know which one they would actually swap, so
-              // the card shows both rather than claiming one is kept.
-              worn: equippedGroup(c, item),
-              target,
-              sim: simFor(data, c, item, boss, difficulty, chosen),
-              ilvl: cur ? expected - (cur.itemLevel || 0) : expected,
-            },
-          ];
-        });
-        people.sort((a, b) => {
-          const roleDifference =
-            priorityValue(a.c, rosterStatuses) -
-            priorityValue(b.c, rosterStatuses);
-          if (roleDifference) return roleDifference;
-          return a.sim !== null && b.sim === null
-            ? -1
-            : a.sim === null && b.sim !== null
-              ? 1
-              : a.sim !== null && b.sim !== null
-                ? b.sim - a.sim
-                : b.ilvl - a.ilvl;
-        });
-        return { item, people };
-      })
-      .filter((x) => x.people.length);
-    // playedSpecs belongs here even though nothing above names it: specFor
-    // falls back to it, and it is what a fresh /simc paste changes. Left out,
-    // this list kept ranking people on the spec the board assumed before the
-    // paste, while the per-boss counts in the nav - which are computed inline
-    // on every render, not memoised - moved immediately. Same predicate, two
-    // different answers on the same screen: a boss advertising three raiders
-    // who need it, opening onto a list with none of them. Clicking to another
-    // boss and back changed bossIndex and quietly fixed it, which is why it
-    // read as random.
-  }, [data, bossIndex, specs, playedSpecs, difficulty, rosterStatuses, customWishlists]);
-  const tonight = useMemo(() => {
+  // Every weapon, trinket and cantrip somebody still needs.
+  const keyDrops = useMemo(() => {
     if (!data) return [];
     return data.raid.bosses
       .flatMap((boss, bossIndex) => {
         const expected = bossLevel(boss, difficulty, bossIndex),
           targetTrack = tracks[difficulty];
         return boss.items.flatMap((item) => {
-          const people = data.characters
-            .filter((c) => !isAltRaider(c, rosterStatuses))
+          if (!isKeyItem(item)) return [];
+          const everyone = data.characters
             .flatMap((c) => {
               const chosen = specFor(c),
                 list = wishlistFor(c);
@@ -1993,23 +2199,30 @@ export default function App() {
                 (t) =>
                   +t.itemId === +item.itemId ||
                   Number(t.sourceItemId) === +item.itemId ||
-                  norm(t.name) === norm(item.name) ||
-                  (item.tierToken &&
-                    !t.catalyst &&
-                    tokenFitsClass(item, c) &&
-                    isExplicitTierTarget(data, c, t) &&
-                    slot(t.slot) === slot(item.slot)),
+                  norm(t.name) === norm(item.name),
               );
-              if (!target) return [];
+              const sim = simFor(data, c, item, boss, difficulty, chosen);
+              // A sim from this week is a claim on its own: a raider whose
+              // wishlist names another trinket still gains from this one.
+              if (!target && !(sim !== null && sim > 0 && itemEligibleForSpec(item, c, chosen)))
+                return [];
               const cur = equipped(c, item, keptForOwnTargets(c, list));
-              if (targetSatisfiedAtTrack(data, c, target, targetTrack))
+              if (!stillNeeds({
+                satisfied: !target || targetSatisfiedAtTrack(data, c, target, targetTrack),
+                sim,
+                wornCopy: c.equipment.find((i) => +i.itemId === +item.itemId),
+                top: topItemLevel(boss, difficulty),
+              }))
                 return [];
               return [
                 {
                   c,
-                  cur,
-                  sim: simFor(data, c, item, boss, difficulty, chosen),
-                  ilvl: cur ? expected - (cur.itemLevel || 0) : expected,
+                  // Everything worn in the slot group. Trinkets fill two slots and
+                  // we cannot know which one they would swap, so show both.
+                  worn: equippedGroup(c, item),
+                  target,
+                  sim,
+                  ilvl: dropGain({ expected, worn: cur, itemId: item.itemId, top: topItemLevel(boss, difficulty) }),
                 },
               ];
             })
@@ -2027,20 +2240,19 @@ export default function App() {
                       : b.ilvl - a.ilvl)
               );
             });
-          const highImpact =
-            slot(item.slot) === "TRINKET" ||
-            ["MAIN_HAND", "OFF_HAND"].includes(slot(item.slot)) ||
-            item.specialEffect;
-          return highImpact && people.length > 1
-            ? [{ boss, bossIndex, item, people, expected }]
+          // Alts do not contest the raid team's loot, but when nobody on the
+          // team needs a drop, an alt who does is the answer to who gets it.
+          const team = everyone.filter((p) => !isAltRaider(p.c, rosterStatuses)),
+            people = team.length ? team : everyone;
+          return people.length
+            ? [{ boss, bossIndex, item, people, expected, contested: team.length > 1 }]
             : [];
         });
       })
-      .sort((a, b) => b.people.length - a.people.length)
-      .slice(0, 12);
-    // Same omission as `model` above, and the same fix: specFor reads
-    // playedSpecs. Contested loot hid it better - it has no inline counter to
-    // disagree with, so it just went quietly stale until something else moved.
+      .sort((a, b) => b.people.length - a.people.length);
+    // playedSpecs belongs here even though nothing above names it: specFor falls
+    // back to it, and it is what a fresh /simc paste changes. Left out, this list
+    // keeps ranking people on the spec the board assumed before the paste.
   }, [data, specs, playedSpecs, difficulty, rosterStatuses, customWishlists]);
   if (loadError)
     return (
@@ -2070,22 +2282,33 @@ export default function App() {
       ...data.raid.bosses.flatMap((entry) => entry.items),
       ...Object.values(data.bis.lists).flatMap((entry) => entry.items),
     ].map((item) => [+item.itemId, item])),
-    boss = data.raid.bosses[bossIndex],
     activityById = new Map(
       (data.auditActivity?.characters || []).map((x: any) => [+x.id, x.data]),
     ),
-    raiderById = new Map(
-      (data.raiderio?.characters || []).map((x: any) => [+x.id, x]),
-    ),
+    simFlags = new Map(data.characters.map((c): [number, SimFlag] => {
+      const spec = specFor(c), at = simRunAt(data, c, difficulty, spec);
+      if (!at) return [c.id, { state: "none", label: "No sim", at, title: `No ${difficulty} sim for ${spec}.` }];
+      if (isBeforeReset(at)) return [c.id, {
+        state: "outdated", label: `Old sim · ${relativeAge(at)}`, at,
+        title: `Simmed ${new Date(at).toLocaleString()}, before this week's reset. Not used to rank loot - they need to sim again.`,
+      }];
+      // Simmed this week, but WoWAudit says they have swapped gear since.
+      const entry = (data.sims?.characters || []).find((x: any) => +x.id === +c.id),
+        slots = inferredRole(c) === "Healer" && data.qeReports?.[String(c.id)] ? [] : [...new Set<string>((entry?.instances || []).flatMap((x: any) =>
+          (x.difficulties?.find((d: any) => d.difficulty === difficulty)?.wishlist?.encounters || []).flatMap((e: any) =>
+            (e.items || []).filter((item: any) => item.slot && wishDetails(item, simSpecName(c, spec))?.outdated).map((item: any) => String(item.slot).replace("_", " ")))))];
+      return [c.id, slots.length
+        ? { state: "changed", label: "Gear changed", at, title: `Simmed ${relativeAge(at)}, but their gear has changed since: ${slots.join(", ")}.` }
+        : { state: "current", label: relativeAge(at) || "Current", at, title: `Simmed ${new Date(at).toLocaleString()}` }];
+    })),
     audits = data.characters
-      .map((c) => auditRaider(c, { sims: data.sims, snapshot: simcSnapshots[c.id] }))
+      .map((c) => auditRaider(c, { sim: simFlags.get(c.id), snapshot: simcSnapshots[c.id] }))
       .sort(
         (a, b) =>
           b.critical - a.critical ||
           b.issues.length - a.issues.length ||
           a.c.name.localeCompare(b.c.name),
       ),
-    actionCount = audits.filter((x) => x.issues.length).length,
     paletteCommands: Command[] = [
       ...NAV_TABS.map((tab, index) => ({
         id: `view-${tab.id}`,
@@ -2101,7 +2324,8 @@ export default function App() {
         kind: "Boss",
         run: () => { setBoss(index); setView("bosses"); },
       })),
-      ...data.characters.map((c) => ({
+      // These open a wishlist, so only the ones this browser may open.
+      ...data.characters.filter((c) => (ownId ? c.id === ownId : !needsLink)).map((c) => ({
         id: `raider-${c.id}`,
         label: c.name,
         hint: `${c.class} · ${specFor(c) || c.role}`,
@@ -2116,8 +2340,9 @@ export default function App() {
         run: () => { setDifficulty(value); localStorage.setItem("onlyflasks-difficulty", value); },
       })),
     ],
-    tierStatus = data.characters
-      .filter((c) => !isAltRaider(c, rosterStatuses))
+    // Icons for bonus-roll wins the item lists do not picture.
+    historyIcons = new Map<number, string>((data.lootHistory?.history_items || []).filter((row: any) => row.icon).map((row: any) => [+row.item_id, wowIcon(/_(\d{6,})$/.exec(row.icon)?.[1] || row.icon)])),
+    tierAll = data.characters
       .map((c) => {
         const snapshot = simcSnapshots[c.id],
           snapshotBags: Item[] = snapshot?.bags || [],
@@ -2170,17 +2395,18 @@ export default function App() {
             myth: Number(snapshot.upgradeCurrencies?.[MIDNIGHT_S2_CRESTS.myth] || 0),
           } : null,
           crestsMissing: Boolean(snapshot && !hasCurrencyData(snapshot)),
-          // Bonus rolls: what is left to spend, and what has already been won
-          // with them this season. The second half matters to a loot council -
-          // a raider who bonus-rolled their neck last week got that for free.
+          // Bonus rolls left to spend; null when the paste did not say.
           bonusRoll: snapshot
             ? { ...bonusRollBalance(snapshot), name: BONUS_ROLL_CURRENCIES[String(bonusRollBalance(snapshot).id)]?.name || "Bonus roll" }
             : null,
-          bonusRollsWon: (snapshot?.bonusRolls || []).map((roll: any) => ({
-            ...roll,
-            itemName: visualItems.get(+roll.itemId)?.name || `Item ${roll.itemId}`,
-            sourceName: visualItems.get(+roll.source)?.name || "",
-          })),
+          crestsEarned: {
+            myth: crestsEarned(data.auditActivity?.crests?.[c.id], "Myth"),
+            hero: crestsEarned(data.auditActivity?.crests?.[c.id], "Hero"),
+            champion: crestsEarned(data.auditActivity?.crests?.[c.id], "Champion"),
+          },
+          crestCaps: Object.fromEntries(Object.entries(MIDNIGHT_S2_CRESTS).map(([key, id]) => [key, crestCap(
+            data.auditActivity?.periodInfo?.current_season?.metadata, id, data.auditActivity?.periodInfo?.current_period,
+          )])),
           snapshotAt: snapshot?.capturedAt || null,
         };
       })
@@ -2192,48 +2418,67 @@ export default function App() {
           b.pieces - a.pieces ||
           a.c.name.localeCompare(b.c.name),
       ),
-    rosterTier = tierRosterSummary(tierStatus),
-    // The only question this page answers: who is not at 4PC yet.
-    tierCounts = {
-      four: tierStatus.filter((row) => row.pieces >= 4).length,
-      three: tierStatus.filter((row) => row.pieces === 3).length,
-      two: tierStatus.filter((row) => row.pieces === 2).length,
-      under: tierStatus.filter((row) => row.pieces < 2).length,
-      self: tierStatus.filter((row) => row.pieces < 4 && row.reachable >= 4).length,
-    },
+    readiness = audits.map((row) => {
+      const { c, issues, average } = row, tier = tierAll.find((x) => x.c.id === c.id)!, flag = simFlags.get(c.id)!,
+        from = (kind: CheckId, good: string, bad: (list: typeof issues) => string): Check => {
+          // The sim and the /simc paste are one chore, so they share a column.
+          const list = issues.filter((issue) => issue.kind === kind || (kind === "sim" && issue.kind === "paste"));
+          return {
+            tone: !list.length ? "ok" : list.some((issue) => issue.severity === "critical") ? "bad" : "warn",
+            text: list.length ? bad(list) : good,
+            title: list.map((issue) => `${issue.label}: ${issue.item ? `${issue.item.slot.replace("_", " ").toLowerCase()} (${issue.item.name})` : issue.detail}`).join("\n") || "Nothing to fix",
+          };
+        },
+        critical = (list: typeof issues) => list.filter((issue) => issue.severity === "critical").length,
+        missingOr = (word: string) => (list: typeof issues) => critical(list) ? `${critical(list)} missing` : word,
+        captured = simcSnapshots[c.id]?.capturedAt,
+        checks: Record<CheckId, Check> = {
+          // When only one half is behind, say which one.
+          sim: from("sim", flag.label, (list) => {
+            const simLate = list.some((issue) => issue.kind === "sim"), pasteLate = list.some((issue) => issue.kind === "paste"),
+              simAgo = relativeAge(flag.at || undefined) || "old";
+            if (!simLate) return captured ? `Paste ${relativeAge(captured) || "old"}` : "No paste";
+            if (flag.state === "changed") return pasteLate ? "Gear changed, old paste" : "Gear changed";
+            if (!pasteLate) return flag.state === "none" ? "No sim" : `Sim ${simAgo}`;
+            return flag.state === "none" ? (captured ? "No sim, old paste" : "None") : captured ? simAgo : `${simAgo}, no paste`;
+          }),
+          tier: tier.pieces >= 4
+            ? { tone: "ok", text: "4/4", title: `${tier.pieces} tier pieces equipped` }
+            : tier.verdict === "self"
+              ? { tone: "warn", text: `${tier.pieces}/4`, title: isBeforeReset(captured)
+                  ? `Could reach 4pc from bags or catalyst charges, going by a /simc paste from ${relativeAge(captured)}. Ask them to paste again.`
+                  : "Can reach 4pc now from bags or catalyst charges" }
+              : { tone: "bad", text: `${tier.pieces}/4`, title: tier.verdict === "charge" ? "Needs a catalyst charge or a drop" : "Needs a tier drop" },
+          enchants: from("enchants", "Done", missingOr("Low rank")),
+          gems: from("gems", "Done", missingOr("Improve")),
+          embellishments: from("embellishments", "2/2", () => `${Math.min(c.equipment.filter((item) => item.embellished).length, 2)}/2`),
+          gear: from("gear", String(average || "-"), () => `${average || "-"}, empty slot`),
+        },
+        weekly: any = activityById.get(+c.id) || {}, vault = weekly.vault_options || {},
+        best = data.auditActivity?.periodInfo?.current_season?.metadata?.great_vault,
+        vaults = [
+          { label: "Raid", top: "Mythic", ...vaultRow(vault.raids, best?.raid) },
+          { label: "Dungeons", top: "+10 or higher", ...vaultRow(vault.dungeons, best?.dungeon) },
+          { label: "World", top: "tier 8 or higher", ...vaultRow(vault.world, best?.delve) },
+        ];
+      return {
+        ...row, tier, checks, vaults,
+        alt: isAltRaider(c, rosterStatuses),
+        vaultSlots: vaults.reduce((sum, group) => sum + group.slots.length, 0),
+        toFix: Object.values(checks).filter((check) => check.tone !== "ok").length,
+      };
+    }).sort((a, b) => Number(a.alt) - Number(b.alt) || b.toFix - a.toFix || a.c.name.localeCompare(b.c.name)),
+    readinessTeam = readiness.filter((row) => !row.alt),
     navCounts: NavCounts = {
-      tonight: tonight.length,
-      actions: actionCount,
+      contested: keyDrops.filter((x) => x.contested).length,
+      notReady: readinessTeam.filter((row) => row.toFix).length,
       history: data.lootHistory?.history_items?.length || 0,
-      tierNeedsBoss: tierCounts.two + tierCounts.under,
     },
-    tierById = new Map(tierStatus.map((row) => [row.c.id, row])),
-    tierSummary = {
-      fourPiece: tierStatus.filter((row) => row.equippedCount >= 4).length,
-      twoPiece: tierStatus.filter(
-        (row) => row.equippedCount >= 2 && row.equippedCount < 4,
-      ).length,
-      building: tierStatus.filter((row) => row.equippedCount < 2).length,
-      complete: tierStatus.filter(
-        (row) => row.slots.length > 0 && row.equippedCount === row.slots.length,
-      ).length,
-    },
-    overviewSlots = [
-      "HEAD",
-      "NECK",
-      "SHOULDER",
-      "BACK",
-      "CHEST",
-      "WRIST",
-      "HANDS",
-      "WAIST",
-      "LEGS",
-      "FEET",
-      "FINGER",
-      "TRINKET",
-      "MAIN_HAND",
-      "OFF_HAND",
-    ],
+    overviewSlots: KeyColumn[] = ["TRINKET", "MAIN_HAND", "OFF_HAND", "CANTRIP"],
+    // Wishlist rows do not carry effect text, so a cantrip is recognised by the
+    // raid drop it names. Effects on dungeon and crafted items are not recorded.
+    raidItemById = new Map(data.raid.bosses.flatMap((x) => x.items).map((item) => [+item.itemId, item])),
+    columnOf = (target: Item) => keyColumn(raidItemById.get(+target.itemId) || target),
     raidSources = data.raid.bosses.flatMap((raidBoss, bossOrder) =>
       raidBoss.items.map((item) => ({ item, raidBoss, bossOrder })),
     ),
@@ -2322,17 +2567,20 @@ export default function App() {
             },
           ];
         });
-        const exactCount = targets.filter(
+        // Coverage counts only what the board argues about. `targets` stays whole,
+        // because boss targets still plans around ordinary armor and tier.
+        const keyTargets = targets.filter((x) => columnOf(x.target)),
+          exactCount = targets.filter(
             (x) => x.exact && !x.suboptimal,
           ).length,
           mythCount = targets.filter((x) => x.state === "myth").length,
           heroCount = targets.filter((x) => x.state === "hero").length,
           championCount = targets.filter((x) => x.state === "champion").length,
           readiness = (["normal", "heroic", "mythic"] as Difficulty[]).reduce((result, selectedDifficulty) => {
-            result[selectedDifficulty] = targets.filter((entry) => targetSatisfiedAtDifficulty(data, c, entry, selectedDifficulty, specFor(c))).length;
+            result[selectedDifficulty] = keyTargets.filter((entry) => targetSatisfiedAtDifficulty(data, c, entry, selectedDifficulty, specFor(c))).length;
             return result;
           }, {} as Record<Difficulty, number>);
-        return { c, targets, exactCount, readiness, mythCount, heroCount, championCount };
+        return { c, targets, keyTargets, exactCount, readiness, mythCount, heroCount, championCount };
       })
       .sort(
         (a, b) =>
@@ -2345,7 +2593,7 @@ export default function App() {
     // the percentage down and hides where the raid actually stands.
     countedOverview = weeklyOverview.filter((row) => !isAltRaider(row.c, rosterStatuses)),
     overviewInsights = (["normal", "heroic", "mythic"] as Difficulty[]).map((selectedDifficulty) => {
-      const evaluated = countedOverview.flatMap((row) => row.targets.map((entry) => ({
+      const evaluated = countedOverview.flatMap((row) => row.keyTargets.map((entry) => ({
           reason: targetSatisfactionReason(data, row.c, entry, selectedDifficulty, specFor(row.c)),
         }))),
         total = evaluated.length,
@@ -2353,15 +2601,14 @@ export default function App() {
         higher = evaluated.filter((x) => x.reason === "higher").length,
         sim = evaluated.filter((x) => x.reason === "sim").length,
         satisfied = bis + higher + sim,
-        complete = countedOverview.filter((row) => row.targets.length > 0 && row.readiness[selectedDifficulty] === row.targets.length).length;
+        complete = countedOverview.filter((row) => row.keyTargets.length > 0 && row.readiness[selectedDifficulty] === row.keyTargets.length).length;
       return { difficulty: selectedDifficulty, total, satisfied, complete, bis, higher, sim };
     }),
-    bossAnalyticsFor = (selectedDifficulty: Difficulty) => data.raid.bosses
-      .map((raidBoss, bossOrder) => {
+    bossClaimsFor = (rows: typeof weeklyOverview, raidBoss: Boss, bossOrder: number, selectedDifficulty: Difficulty, allowStale = false) => {
         const targetTrackOrder =
             selectedDifficulty === "mythic" ? 3 : selectedDifficulty === "heroic" ? 2 : 1,
           expected = bossLevel(raidBoss, selectedDifficulty, bossOrder);
-        const wishlistClaims: any[] = countedOverview.flatMap((row) =>
+        const wishlistClaims: any[] = rows.flatMap((row) =>
             row.targets
               .filter(
                 (x) =>
@@ -2378,6 +2625,7 @@ export default function App() {
                     raidBoss,
                     selectedDifficulty,
                     specFor(row.c),
+                    allowStale,
                   ),
                   ilvlGain = expected - (x.current?.itemLevel || 0),
                   equalOrHigher = currentTrackOrder >= targetTrackOrder;
@@ -2395,7 +2643,7 @@ export default function App() {
                 ];
               }),
           ),
-          simulatedNonBis: any[] = countedOverview.flatMap((row) => raidBoss.items.flatMap((item) => {
+          simulatedNonBis: any[] = rows.flatMap((row) => raidBoss.items.flatMap((item) => {
             const selectedSpec = specFor(row.c);
             // A catalyst claim's target is the tier piece, but the item this boss
             // drops is the base — so matching on the target alone let the base
@@ -2403,11 +2651,18 @@ export default function App() {
             // the same raider. Match the source too: that is what falls on the
             // floor, and it is the row a council actually sees.
             if (!itemEligibleForSpec(item, row.c, selectedSpec) || wishlistClaims.some((claim) => claim.c.id === row.c.id && (+claim.target.itemId === +item.itemId || +claim.source.item.itemId === +item.itemId))) return [];
-            const sim = simFor(data, row.c, item, raidBoss, selectedDifficulty, selectedSpec);
+            const sim = simFor(data, row.c, item, raidBoss, selectedDifficulty, selectedSpec, allowStale);
             if (sim === null || sim <= 0) return [];
             const current = equipped(row.c, item);
+            // An old sim cannot say a copy they have since been given is an upgrade.
+            if (allowStale && +(current?.itemId || 0) === +item.itemId && simFor(data, row.c, item, raidBoss, selectedDifficulty, selectedSpec) === null) return [];
             return [{ target: item, source: { item, raidBoss, bossOrder }, inRaid: true, current, state: "sim-upgrade", catalystReady: false, catalystStatMatch: null, suboptimal: false, exact: false, c: row.c, sim, ilvlGain: expected - (current?.itemLevel || 0), trackUpgrade: currentSeasonTrackOrder(current) < targetTrackOrder, simUpgradeOnly: true }];
-          })),
+          }));
+        return { wishlistClaims, simulatedNonBis };
+    },
+    bossAnalyticsFor = (selectedDifficulty: Difficulty) => data.raid.bosses
+      .map((raidBoss, bossOrder) => {
+        const { wishlistClaims, simulatedNonBis } = bossClaimsFor(countedOverview, raidBoss, bossOrder, selectedDifficulty),
           claims: any[] = [...wishlistClaims, ...simulatedNonBis],
           raiders = [...new Map(claims.map((x) => [x.c.id, x.c])).values()],
           missing = wishlistClaims.filter((x) => !x.exact || x.suboptimal),
@@ -2449,6 +2704,87 @@ export default function App() {
       heroic: bossAnalyticsFor("heroic"),
       mythic: bossAnalyticsFor("mythic"),
     },
+    itemLabel = (itemId: number, itemLevel?: number | null) => {
+      const name = visualItems.get(itemId)?.name || data.characters.flatMap((c) => c.equipment).find((x) => +x.itemId === itemId)?.name;
+      return <><a href={`https://www.wowhead.com/item=${itemId}`} data-disable-wowhead-tooltip="true" target="_blank" rel="noreferrer">{name || `item ${itemId}`}</a>{itemLevel ? ` (${itemLevel})` : ""}</>;
+    },
+    dropCard = (c: Raider, spec: string, raidBoss: Boss, x: { item: Item; route?: TierSourceKind; bis: boolean; sim: number | null }) => {
+      const wish = wishFor(data, c, x.item, raidBoss, difficulty, spec),
+        // Healers are scored from QE Live, so WoWAudit's notes are about a
+        // different number whenever the two disagree.
+        fromWowaudit = Boolean(wish && wish.percentage !== null && x.sim !== null && Math.abs(wish.percentage - x.sim) < 0.0001),
+        at = fromWowaudit ? wish!.simmedAt : x.sim !== null ? simRunAt(data, c, difficulty, spec) : null;
+      return <>
+        <strong>{x.item.name}</strong>
+        <ul>
+          {x.bis && <li className="star">On their {customWishlists[c.id] ? "saved wishlist" : "Icy Veins list (no saved wishlist)"}</li>}
+          {x.route && <li className={`route tier-${x.route}`}>{TIER_ROUTE_LABEL[x.route]}</li>}
+          {fromWowaudit && x.item.slot && wish!.bestInSlot && <li className="good">Best simmed item for this slot on {difficulty}</li>}
+          {fromWowaudit && wish!.better && <li className="info">Simmed better for this slot: {itemLabel(wish!.better.itemId, wish!.better.itemLevel)} +{wish!.better.percentage.toFixed(2)}%</li>}
+          {fromWowaudit && wish!.outdated && <li className="warn">Outdated sim. Their gear in this slot changed{wish!.outdated.before && wish!.outdated.now ? <>: simmed with {itemLabel(wish!.outdated.before.itemId, wish!.outdated.before.itemLevel)}, now wearing {itemLabel(wish!.outdated.now.itemId, wish!.outdated.now.itemLevel)}</> : " since it was run"}.</li>}
+          {at && isBeforeReset(at) && <li className="warn">Run before this week's reset, so not used to rank loot.</li>}
+          {fromWowaudit && wish!.edited && <li className="info">Edited by hand on WoWAudit.</li>}
+          {fromWowaudit && wish!.comment && <li className="info">Note: {wish!.comment}</li>}
+        </ul>
+        <div className="drop-card-sim">
+          <b>{x.sim !== null ? `${x.sim > 0 ? "+" : ""}${x.sim.toFixed(2)}%` : "No sim"}</b>
+          <span>{spec}</span>
+          {at && <span>{relativeAge(at)}</span>}
+          {fromWowaudit && wish!.reportId && <a href={`https://www.raidbots.com/simbot/report/${wish!.reportId}`} target="_blank" rel="noreferrer">Report</a>}
+        </div>
+      </>;
+    },
+    // Raider by boss. Unlike the ranking, this keeps last week's sims - each row
+    // prints how old they are, and old numbers are drawn dimmed.
+    bossMatrix = view !== "bosses" ? [] : weeklyOverview.map((row) => {
+      const snapshot = simcSnapshots[row.c.id],
+        spec = specFor(row.c),
+        simAt = simRunAt(data, row.c, difficulty, spec),
+        // Worked out here rather than read from tierStatus, which leaves alts out.
+        tier = tierSetStatus<Item>({
+          equipment: row.c.equipment,
+          bags: snapshot?.bags || [],
+          tierIds: tierIdsForClass(data.auditActivity?.periodInfo?.current_season?.tier_items_by_slot, classIds[row.c.class]),
+          charges: currentCatalystBalance(snapshot)?.quantity ?? null,
+        }),
+        missingTier = tier.slots.filter((s) => s.state !== "tier").map((s) => s.slot),
+        cells = data.raid.bosses.map((raidBoss, bossOrder) => {
+          const { wishlistClaims, simulatedNonBis } = bossClaimsFor([row], raidBoss, bossOrder, difficulty, true),
+            claims = [...wishlistClaims, ...simulatedNonBis].sort((a, b) => (b.sim ?? -1) - (a.sim ?? -1)),
+            drops = [...new Map(claims.map((x) => [+x.source.item.itemId, x])).values()],
+            sources = tierSources(raidBoss, missingTier, classArmor[row.c.class]),
+            listed = new Set(drops.map((x) => +x.source.item.itemId)),
+            routeOf = (itemId: number) => sources.find((x) => +x.item.itemId === itemId)?.kind;
+          return {
+            drops,
+            sources,
+            icons: [
+              // Below 4PC every route to a missing piece is worth seeing, listed or
+              // not. At 4PC a fifth piece adds no bonus, so only colour what is there.
+              ...(tier.pieces < 4 ? sources.filter((x) => !listed.has(+x.item.itemId)) : []).map((x) => ({
+                item: x.item, route: x.kind as TierSourceKind | undefined, bis: false,
+                sim: simFor(data, row.c, x.item, raidBoss, difficulty, spec, true),
+              })),
+              ...drops.map((x) => ({
+                item: x.source.item as Item, route: routeOf(+x.source.item.itemId), bis: !x.simUpgradeOnly, sim: x.sim as number | null,
+              })),
+            ],
+            tier: tier.pieces < 4 && sources.some((x) => x.kind !== "catalyst"),
+            bis: wishlistClaims.length,
+            gain: bossGain(drops.map((x) => ({ sim: x.sim, slot: x.source.item.slot })), slot),
+          };
+        });
+      return {
+        c: row.c, spec, simAt, cells, tier,
+        stale: isBeforeReset(simAt),
+        alt: isAltRaider(row.c, rosterStatuses),
+        total: cells.reduce((sum, cell) => sum + cell.gain, 0),
+        crests: snapshot && hasCurrencyData(snapshot)
+          ? (["myth", "hero", "champion"] as const).map((key) => Number(snapshot.upgradeCurrencies?.[MIDNIGHT_S2_CRESTS[key]] || 0))
+          : null,
+        catalyst: currentCatalystBalance(snapshot)?.quantity ?? null,
+      };
+    }).sort((a, b) => b.total - a.total || a.c.name.localeCompare(b.c.name)),
     bossPlanning = data.raid.bosses.map((raidBoss, bossOrder) => {
       const values = (["normal", "heroic", "mythic"] as Difficulty[]).reduce((result, selectedDifficulty) => {
         result[selectedDifficulty] = bossAnalyticsByDifficulty[selectedDifficulty].find((row) => row.raidBoss.name === raidBoss.name)!;
@@ -2456,6 +2792,113 @@ export default function App() {
       }, {} as Record<Difficulty, ReturnType<typeof bossAnalyticsFor>[number]>);
       return { raidBoss, bossOrder, values, score: values.normal.score + values.heroic.score + values.mythic.score };
     }).sort((a, b) => b.score - a.score || a.bossOrder - b.bossOrder);
+  const list = lists[view] || EMPTY_LIST,
+    setList = (next: Partial<ListState>) => setLists((all) => ({ ...all, [view]: { ...(all[view] || EMPTY_LIST), ...next } })),
+    arrange = <T,>(rows: T[], fields: (row: T) => unknown[], sorts: Sorts<T>) => {
+      const found = rows.filter((row) => matchesQuery(list.query, fields(row))), sort = sorts[list.sort];
+      return sort ? sortRows(found, sort.value, Boolean(sort.desc) !== list.flipped) : found;
+    },
+    controls = (sorts: Sorts<any>, shown: number, total: number, standard: string, placeholder: string) => (
+      <ListControls key={view} state={list} onChange={setList} sorts={sorts} shown={shown} total={total} standard={standard} placeholder={placeholder} />
+    ),
+    noMatch = <div className="empty">Nothing matches “{list.query}”.</div>,
+    raiderFields = (c: Raider) => [c.name, c.class, specFor(c), inferredRole(c), rosterStatusOf(c, rosterStatuses), simFlags.get(c.id)?.label, simFlags.get(c.id)?.state === "current" ? "current" : ""],
+    // Age of the sim, so "oldest first" is a list of who to chase. Never simmed
+    // has no age and sits at the end.
+    simAge = (c: Raider) => { const at = simFlags.get(c.id)?.at; return at ? Date.now() - Date.parse(at) : null; },
+    raiderSorts = <T extends { c: Raider }>(): Sorts<T> => ({
+      name: { label: "Name", value: (row) => row.c.name },
+      class: { label: "Class", value: (row) => row.c.class },
+      sim: { label: "Oldest sim", value: (row) => simAge(row.c), desc: true },
+    }),
+    overviewSorts: Sorts<(typeof weeklyOverview)[number]> = {
+      missing: { label: `Most missing (${difficulty})`, value: (row) => row.keyTargets.length - row.readiness[difficulty], desc: true },
+      covered: { label: `Most covered (${difficulty})`, value: (row) => row.keyTargets.length ? row.readiness[difficulty] / row.keyTargets.length : null, desc: true },
+      ...raiderSorts(),
+    },
+    overviewRows = view !== "overview" ? [] : arrange(weeklyOverview, (row) => [...raiderFields(row.c), ...row.keyTargets.map((x) => x.target.name)], overviewSorts),
+    matrixSorts: Sorts<(typeof bossMatrix)[number]> = {
+      ...raiderSorts(),
+      bis: { label: "Most BiS needed", value: (row) => row.cells.reduce((sum, cell) => sum + cell.bis, 0), desc: true },
+      tier: { label: "Fewest tier pieces", value: (row) => row.tier.pieces },
+      myth: { label: "Myth crests", value: (row) => row.crests?.[0], desc: true },
+      hero: { label: "Hero crests", value: (row) => row.crests?.[1], desc: true },
+      champion: { label: "Champion crests", value: (row) => row.crests?.[2], desc: true },
+      catalyst: { label: "Catalyst charges", value: (row) => row.catalyst, desc: true },
+      ...Object.fromEntries(data.raid.bosses.map((raidBoss, index) => [`boss-${index}`, {
+        label: `Gain from ${raidBoss.name}`, value: (row: (typeof bossMatrix)[number]) => row.cells[index].gain || null, desc: true,
+      }])),
+    },
+    matrixRows = arrange(bossMatrix, (row) => [...raiderFields(row.c), ...row.cells.flatMap((cell, index) => cell.icons.length ? [data.raid.bosses[index].name, ...cell.icons.map((x) => x.item.name)] : [])], matrixSorts),
+    // A column heading that sorts by itself; pressing it again reverses.
+    sortButton = (id: string, label: React.ReactNode, title: string, sorts: Sorts<any> = matrixSorts) => {
+      const active = list.sort === id, descending = Boolean(sorts[id]?.desc) !== list.flipped;
+      return <button type="button" className={`sort-head ${active ? "active" : ""}`} title={title} aria-label={active ? `${title}, ${descending ? "descending" : "ascending"}` : title} onClick={() => setList(active ? { flipped: !list.flipped } : { sort: id, flipped: false })}>{label}<i aria-hidden="true">{active ? (descending ? "↓" : "↑") : "↕"}</i></button>;
+    },
+    // Worst first: red, then amber, then done.
+    checkSort = (id: CheckId, label: string) => ({ label, desc: true, value: (row: (typeof readiness)[number]) => ({ ok: 0, warn: 1, bad: 2 })[row.checks[id].tone] }),
+    readinessSorts: Sorts<(typeof readiness)[number]> = {
+      name: { label: "Name", value: (row) => row.c.name },
+      class: { label: "Class", value: (row) => row.c.class },
+      sim: { label: "Sim: oldest first", value: (row) => simAge(row.c) ?? Number.MAX_SAFE_INTEGER, desc: true },
+      tier: { label: "Fewest tier pieces", value: (row) => row.tier.pieces },
+      enchants: checkSort("enchants", "Enchant problems"),
+      gems: checkSort("gems", "Gem problems"),
+      embellishments: checkSort("embellishments", "Embellishment problems"),
+      gear: { label: "Lowest item level", value: (row) => row.average || null },
+      crests: { label: "Most Myth crests earned", value: (row) => row.tier.crestsEarned.myth?.earned ?? null, desc: true },
+      crestsHeld: { label: "Most Myth crests held", value: (row) => row.tier.crests?.myth ?? null, desc: true },
+      rolls: { label: "Most bonus rolls left", value: (row) => row.tier.bonusRoll?.quantity ?? null, desc: true },
+      vault: { label: "Fewest vault slots", value: (row) => row.vaultSlots },
+    },
+    // One line for all three: they share the same weekly rule.
+    crestCapNow = tierAll[0]?.crestCaps.myth,
+    crestCapText = crestCapNow === null ? "earned has no cap" : crestCapNow ? "earned / season cap" : "earned this season",
+    crestCapTitle = `Earned: this season's total, from WoWAudit.${crestCapNow === null ? " Blizzard has removed the cap." : crestCapNow ? " Crests from sources that ignore the cap are left out of the capped number." : ""}\nHave: what they held at their last /simc paste. Dimmed if that was before this week's reset.`,
+    readinessRows = view !== "readiness" ? [] : arrange(
+      onlyProblems ? readiness.filter((row) => row.toFix) : readiness,
+      (row) => [...raiderFields(row.c), row.toFix ? "not ready" : "all set", ...row.issues.flatMap((issue) => [issue.label, slotWords(issue.item?.slot), issue.item?.name]), ...row.tier.slots.filter((s) => s.state !== "tier").map((s) => `missing ${s.slot} tier`), row.tier.pieces < 4 ? "missing tier" : ""],
+      readinessSorts,
+    ),
+    tierSlotHelp = (c: Raider, slots: { slot: string; state: string }[], s: { slot: string; state: string }) => {
+      const label = s.slot[0] + s.slot.slice(1).toLowerCase();
+      if (s.state === "tier") return `${label}: has tier`;
+      const missing = slots.filter((x) => x.state !== "tier").map((x) => x.slot);
+      return [`${label}: no tier. Get it from:`, ...(["token", "curio", "catalyst"] as const).flatMap((kind) => {
+        const from = data.raid.bosses.filter((raidBoss) => tierSources(raidBoss, missing, classArmor[c.class]).some((x) => x.kind === kind && x.slots.includes(s.slot)));
+        return from.length ? [`${TIER_ROUTE_LABEL[kind]}: ${from.map((x) => x.name).join(", ")}`] : [];
+      })].join("\n");
+    },
+    tierPips = (c: Raider, slots: { slot: string; state: string }[]) => <div className="tier-pips">{slots.map((s) => {
+      const label = s.slot[0] + s.slot.slice(1).toLowerCase();
+      return <i key={s.slot} className={s.state === "tier" ? "on" : ""} title={tierSlotHelp(c, slots, s)} aria-label={`${label}: ${s.state === "tier" ? "has tier" : "no tier"}`}>{label.slice(0, 2)}</i>;
+    })}</div>,
+    decisionSorts: Sorts<(typeof keyDrops)[number]> = {
+      sim: { label: "Biggest sim gain", value: (row) => row.people.reduce<number | null>((best, p) => p.sim === null ? best : Math.max(best ?? p.sim, p.sim), null), desc: true },
+      boss: { label: "Boss order", value: (row) => row.bossIndex },
+      item: { label: "Item name", value: (row) => row.item.name },
+      type: { label: "Item type", value: (row) => keyColumn(row.item) },
+    },
+    decisionRows = view !== "decisions" ? [] : arrange(
+      keyDrops.filter((x) => bossIndex === null || x.bossIndex === bossIndex),
+      (row) => [row.item.name, slotWords(row.item.slot), row.item.armorType, { TRINKET: "trinket", MAIN_HAND: "weapon", OFF_HAND: "weapon offhand", CANTRIP: "cantrip" }[keyColumn(row.item)!], row.boss.name, ...row.people.flatMap((p) => raiderFields(p.c))],
+      decisionSorts,
+    ),
+    historyItems: any[] = data.lootHistory?.history_items || [],
+    raiderOf = new Map(data.characters.map((c) => [+c.id, c])),
+    historySorts: Sorts<any> = {
+      date: { label: "Oldest first", value: (h) => Date.parse(h.awarded_at) },
+      player: { label: "Raider", value: (h) => raiderOf.get(+h.character_id)?.name },
+      item: { label: "Item name", value: (h) => h.name },
+      response: { label: "Response", value: (h) => h.response_type?.name },
+      difficulty: { label: "Difficulty", value: (h) => ["normal", "heroic", "mythic"].indexOf(h.difficulty), desc: true },
+    },
+    historyRows = view !== "history" ? [] : arrange(historyItems, (h) => {
+      const c = raiderOf.get(+h.character_id);
+      // Not who handed it out: that is the loot master on most rows, so
+      // searching their name returned everyone's loot.
+      return [h.name, slotWords(h.slot), h.difficulty, h.note, h.response_type?.name, c?.name, c?.class, new Date(h.awarded_at).toLocaleDateString(), new Date(h.awarded_at).toLocaleDateString(undefined, { month: "long" })];
+    }, historySorts);
   return (
     <>
       {paletteOpen && (
@@ -2543,8 +2986,8 @@ export default function App() {
                 <p className="rune">Tuesday planning board</p>
                 <h2>Overall BiS coverage</h2>
                 <p>
-                  Every overall wishlist target—including raid, Mythic+,
-                  crafted, and catalyst gear—on one board.
+                  Trinkets, weapons, and cantrips (raid armor and jewelry with a
+                  special effect). Ordinary armor is left out.
                 </p>
               </div>
             </div>
@@ -2573,21 +3016,20 @@ export default function App() {
                 instead. Hover either one for the detail.
               </small>
             </div>
+            {controls(overviewSorts, overviewRows.length, weeklyOverview.length, "Roster priority", "Search raider, class, or item")}
+            {!overviewRows.length && noMatch}
             <div className="overview-scroll">
-              <div className="overview-grid">
+              <div className="overview-grid key-items">
                 <div className="overview-corner">
                   <b>Raider</b>
                   <small>BiS · track coverage</small>
                 </div>
                 {overviewSlots.map((slotName) => (
                   <div className="overview-slot" key={slotName}>
-                    {slotName
-                      .replace("MAIN_HAND", "WEAPON")
-                      .replace("OFF_HAND", "OFFHAND")
-                      .replace("SHOULDER", "SHOULDERS")}
+                    {{ TRINKET: "TRINKETS", MAIN_HAND: "WEAPON", OFF_HAND: "OFFHAND", CANTRIP: "CANTRIPS" }[slotName]}
                   </div>
                 ))}
-                {weeklyOverview.map((row) => (
+                {overviewRows.map((row) => (
                   <Fragment key={row.c.id}>
                     <div
                       className="overview-player"
@@ -2603,16 +3045,15 @@ export default function App() {
                           spec={specFor(row.c)}
                           status={rosterStatuses[row.c.id] || row.c.rosterStatus || "Main"}
                           compact
+                          sim={simFlags.get(row.c.id)}
                         />
                         <div className="overview-coverage">
-                          {(["normal", "heroic", "mythic"] as Difficulty[]).map((selectedDifficulty) => <strong className={selectedDifficulty} key={selectedDifficulty}><b>{row.readiness[selectedDifficulty]}</b>/{row.targets.length}<small> {selectedDifficulty[0].toUpperCase()}</small></strong>)}
+                          {(["normal", "heroic", "mythic"] as Difficulty[]).map((selectedDifficulty) => <strong className={selectedDifficulty} key={selectedDifficulty}><b>{row.readiness[selectedDifficulty]}</b>/{row.keyTargets.length}<small> {selectedDifficulty[0].toUpperCase()}</small></strong>)}
                         </div>
                       </span>
                     </div>
                     {overviewSlots.map((slotName) => {
-                      const cells = row.targets.filter(
-                        (x) => slot(x.target.slot) === slotName,
-                      );
+                      const cells = row.keyTargets.filter((x) => columnOf(x.target) === slotName);
                       return (
                         <div
                           className={`overview-cell ${cells.length ? "" : "na"}`}
@@ -2713,6 +3154,62 @@ export default function App() {
               <div><p className="rune">Weekly route planning</p><h2>Boss targets</h2><p>Ranked for the selected difficulty using current-season gear, wishlist gaps, and verified sims.</p></div>
               <div className="difficulty-picker">{(["normal", "heroic", "mythic"] as Difficulty[]).map((value) => <button className={difficulty === value ? "selected" : ""} key={value} onClick={() => { setDifficulty(value); localStorage.setItem("onlyflasks-difficulty", value); }}>{value}</button>)}</div>
             </div>
+            <p className="boss-matrix-note">
+              <span className="tier-token">Tier token</span><span className="tier-curio">Curio (any slot)</span><span className="tier-catalyst">Catalyst into tier</span><span className="bis">BiS list</span>
+              Coloured icons fill a tier slot they are missing; hover a dashed slot letter to see every boss for it. Each % adds the best sim per slot. Dimmed = simmed before this week's reset.
+            </p>
+            {controls(matrixSorts, matrixRows.length, bossMatrix.length, "Total sim gain", "Search raider, class, item, or boss")}
+            {!matrixRows.length && noMatch}
+            <div className="boss-matrix-wrap" tabIndex={0} role="region" aria-label="Upgrades by raider and boss">
+              <table className="boss-matrix">
+                <thead>
+                  <tr>
+                    <th scope="col" className="who" aria-sort={list.sort === "name" ? (Boolean(matrixSorts["name"]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>{sortButton("name", "Name", "Sort by name")}</th>
+                    <th scope="col" className="tier-col" aria-sort={list.sort === "tier" ? (Boolean(matrixSorts["tier"]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>{sortButton("tier", "Tier", "Sort by tier pieces")}<small>{bossMatrix.filter((row) => !row.alt && row.tier.pieces >= 4).length}/{bossMatrix.filter((row) => !row.alt).length} have 4pc</small></th>
+                    <th scope="col" className="num myth" aria-sort={list.sort === "myth" ? (Boolean(matrixSorts["myth"]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>{sortButton("myth", "Myth", "Sort by myth crests")}<small>crests</small></th>
+                    <th scope="col" className="num hero" aria-sort={list.sort === "hero" ? (Boolean(matrixSorts["hero"]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>{sortButton("hero", "Hero", "Sort by hero crests")}<small>crests</small></th>
+                    <th scope="col" className="num champion" aria-sort={list.sort === "champion" ? (Boolean(matrixSorts["champion"]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>{sortButton("champion", "Champ", "Sort by champion crests")}<small>crests</small></th>
+                    <th scope="col" className="num" aria-sort={list.sort === "catalyst" ? (Boolean(matrixSorts["catalyst"]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>{sortButton("catalyst", "Catalyst", "Sort by catalyst charges")}<small>charges</small></th>
+                    {data.raid.bosses.map((raidBoss, index) => {
+                      const team = bossMatrix.filter((row) => !row.alt),
+                        gain = team.reduce((sum, row) => sum + row.cells[index].gain, 0),
+                        bis = team.reduce((sum, row) => sum + row.cells[index].bis, 0),
+                        tier = team.filter((row) => row.cells[index].tier).length;
+                      return <th scope="col" key={raidBoss.name} aria-sort={list.sort === `boss-${index}` ? (Boolean(matrixSorts[`boss-${index}`]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>
+                        <button type="button" title={`${raidBoss.name} - open in Loot decisions. Totals leave out alts.`} onClick={() => { setBoss(index); setView("decisions"); }}>
+                          <span><b>{gain > 0 ? `${gain.toFixed(2)}%` : "-"}</b><em>{bis} BiS</em>{tier > 0 && <em className="tier-need">{tier} tier</em>}</span>
+                          <strong>{raidBoss.name}</strong>
+                        </button>
+                        {sortButton(`boss-${index}`, "Sort", `Sort by gain from ${raidBoss.name}`)}
+                      </th>;
+                    })}
+                  </tr>
+                </thead>
+                <tbody>
+                  {matrixRows.map((row) => <tr key={row.c.id} className={row.stale ? "stale" : ""}>
+                    <th scope="row" className="who">
+                      <RaiderIdentity c={row.c} spec={row.spec} status={rosterStatusOf(row.c, rosterStatuses)} compact chip />
+                      <div><b>{row.total > 0 ? `${row.total.toFixed(2)}%` : "-"}</b><span className={`sim-flag ${simFlags.get(row.c.id)!.state}`} title={simFlags.get(row.c.id)!.title}>{simFlags.get(row.c.id)!.label}</span></div>
+                    </th>
+                    <td className="tier-col">
+                      <b className={row.tier.pieces >= 4 ? "done" : "short"}>{Math.min(row.tier.pieces, 4)}/4</b>
+                      {tierPips(row.c, row.tier.slots)}
+                      {row.tier.pieces < 4 && <small>{row.tier.verdict === "self" ? (isBeforeReset(simcSnapshots[row.c.id]?.capturedAt) ? "4pc possible (old paste)" : "Can make 4pc now") : row.tier.verdict === "charge" ? "Needs a charge or drop" : "Needs a drop"}</small>}
+                    </td>
+                    {(["myth", "hero", "champion"] as const).map((key, index) => <td key={key} className={`num ${key}`}>{row.crests ? row.crests[index] : "?"}</td>)}
+                    <td className="num">{row.catalyst ?? "?"}</td>
+                    {row.cells.map((cell, index) => <td key={data.raid.bosses[index].name}>
+                      {cell.icons.length ? <>
+                        <div className="cell-head"><b>{cell.gain > 0 ? `${cell.gain.toFixed(2)}%` : "-"}</b>{cell.bis > 0 && <em>{cell.bis} BiS</em>}{cell.tier && <em className="tier-need">Tier</em>}</div>
+                        <div className="cell-items">{cell.icons.map((x) => <DropIcon key={x.item.itemId} item={x.item} className={`${x.bis ? "bis" : ""} ${x.route ? `tier-${x.route}` : ""}`} card={() => dropCard(row.c, row.spec, data.raid.bosses[index], x)} />)}</div>
+                      </> : <span className="nothing">-</span>}
+                    </td>)}
+                  </tr>)}
+                </tbody>
+              </table>
+            </div>
+            <details className="boss-ranking">
+            <summary>Boss ranking and item details <ChevronDown /></summary>
             <div className="boss-target-table">
               <div className="boss-target-columns"><span>#</span><span>Boss</span><span>Players</span><span>BiS gaps</span><span>Sim upgrades</span><span>Weapons / trinkets</span><span>Tier</span><span>Best sim</span></div>
               {bossAnalyticsByDifficulty[difficulty].map((row, index) => <details className="boss-target-entry" key={row.raidBoss.name}>
@@ -2745,115 +3242,104 @@ export default function App() {
                 </div>}
               </details>)}
             </div>
+            </details>
           </section>
         )}
-        {view === "tier" && (
-          <section className="tier-page">
-            <div className="plan-head">
+        {view === "readiness" && (
+          <section className="readiness-page">
+            <div className="boss-target-head">
               <div>
-                <p className="rune">Set completion</p>
-                <h2>Tier sets</h2>
-                <p>Who has 4PC, who can get there alone, and who needs a kill.</p>
+                <p className="rune">Before you pull</p>
+                <h2>Readiness</h2>
+                <p>Green is done, amber can be better, red needs fixing. Click a raider for the items behind it and what is in their vault.</p>
               </div>
+              <div className="ready-total"><strong>{readinessTeam.filter((row) => !row.toFix).length}<small>/{readinessTeam.length}</small></strong><span>fully ready</span></div>
             </div>
-            {/* Explain the row of "?" once, at the top, instead of leaving
-                twenty-six of them on the cards reading as twenty-six broken
-                pastes. This is not per-raider and nothing they do fixes it, so
-                it does not belong on a raider's card. */}
-            {tierStatus.some((row) => row.catalystCharges === null && row.snapshotAt) && (
-              <div className="source-warning">
-                <CircleAlert />
-                <div>
-                  <strong>Catalyst charges show “?” — update OnlyFlasks Loot Export.</strong>
-                  <span>
-                    The SimC addon walks a fixed list of catalyst currency ids that has not
-                    been updated for this season, so no <code>/simc</code> paste carries a
-                    Venomblight Manaflux balance — Raidbots gets the same four out-of-date
-                    ids from the same export. The guild addon now adds the missing id at
-                    login: update it, <code>/reload</code>, and re-paste. Until a raider
-                    does, their charges stay unknown. Everything else here — equipped tier,
-                    bags, Vault and crests — is unaffected.
-                  </span>
-                </div>
-              </div>
-            )}
-          <section className="tier-board">
-            <div className="plan-section-title">
-              <div>
-                <p className="rune">Set completion</p>
-                <h3>Tier set status</h3>
-              </div>
-              <span>
-                Equipped tier, stored bases, Vault options, and captured catalyst resources
-              </span>
+            <div className="ready-tools">
+              {controls(readinessSorts, readinessRows.length, readiness.length, "Most to fix", "Search raider, class, or “missing enchant”")}
+              <label className="ready-toggle"><input type="checkbox" checked={onlyProblems} onChange={(e) => setOnlyProblems(e.target.checked)} /> Hide raiders who are ready</label>
             </div>
-            <div className="tier-verdicts">
-              <div className="tier-verdict done">
-                <strong>{tierCounts.four}</strong>
-                <span>AT 4PC</span>
-                <em>Done — stop prioritising tier for them</em>
-              </div>
-              <div className="tier-verdict three">
-                <strong>{tierCounts.three}</strong>
-                <span>AT 3PC</span>
-                <em>One piece from 4 — cheapest to close out</em>
-              </div>
-              <div className="tier-verdict two">
-                <strong>{tierCounts.two}</strong>
-                <span>AT 2PC</span>
-                <em>Two pieces short of the 4-set</em>
-              </div>
-              <div className="tier-verdict under">
-                <strong>{tierCounts.under}</strong>
-                <span>UNDER 2PC</span>
-                <em>0 or 1 piece — furthest out</em>
-              </div>
-              <div className="tier-verdict self">
-                <strong>{tierCounts.self}</strong>
-                <span>CAN SELF-SOLVE</span>
-                <em>Reach 4PC from bags or charges, no loot needed</em>
-              </div>
-            </div>
-            <div className="tier-legend">
-              <span className="k-tier"><i />Tier equipped</span>
-              <span className="k-ready"><i />Worn base, charge in hand</span>
-              <span className="k-waiting"><i />Worn base, no charge</span>
-              <span className="k-unknown"><i />Worn base, charges unknown</span>
-              <span className="k-missing"><i />Nothing usable equipped</span>
-              <span className="legend-split">
-                Letter = track of the item they have on:
-                <b className="tC">C</b> Champion / Normal
-                <b className="tH">H</b> Hero / Heroic
-                <b className="tM">M</b> Myth / Mythic
-                <b className="tX">—</b> nothing usable
-              </span>
-            </div>
-            <div className="tier-grid">
-              {tierStatus.map(
-                ({ c, slots, equippedCount, storedCount, readyCount, waitingCount, trackMix, setBonus, reachable, reachableBonus, hiddenUpgrade, freePieces, catalysable, catalystCharges, catalystUnknownReason: chargesUnknownWhy, catalystId, catalystDelta, vaultTier, vaultCatalyst, vaultOther, bagTier, bagBases, crests, crestsMissing, bonusRoll, bonusRollsWon, snapshotAt }) => (
-                <div
-                  className={`tier-person ${equippedCount === 5 ? "tier-complete" : ""} ${hiddenUpgrade ? "tier-actionable" : ""}`}
-                  key={c.id}
-                  style={
-                    { "--class": colors[c.class] } as React.CSSProperties
-                  }
-                >
-                  <div className="tier-card-head">
-                    <RaiderIdentity c={c} spec={specFor(c)} status={rosterStatuses[c.id] || c.rosterStatus || "Main"} />
-                    <span
-                      className={`tier-charges ${catalystCharges === null ? "unknown" : catalystCharges ? "has" : "none"}`}
-                      title={catalystCharges === null ? chargesUnknownWhy : `${catalystCharges} Venomblight Manaflux held`}
-                    >
-                      <strong>{catalystCharges ?? "?"}</strong>
-                      <small>CATA</small>
-                    </span>
-                    <span className={`tier-bonus b${setBonus}`} title={`${equippedCount} tier pieces equipped\nSet bonuses count pieces, not tracks.`}>
-                      <strong>{setBonus ? `${setBonus}PC` : "0PC"}</strong>
-                      <small>{equippedCount}/5</small>
-                    </span>
-                  </div>
+            {!readinessRows.length && (list.query ? noMatch : <div className="empty">Everyone is ready.</div>)}
+            <div className="ready-wrap" tabIndex={0} role="region" aria-label="Readiness by raider">
+              <table className="ready-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{sortButton("name", "Raider", "Sort by name", readinessSorts)}</th>
+                    {([["sim","Sim"],["tier","Tier"],["enchants","Enchants"],["gems","Gems"],["embellishments","Embellish"],["gear","Item level"]] as [CheckId, string][]).map(([id, label]) => {
+                      const good = readinessTeam.filter((row) => row.checks[id].tone === "ok").length;
+                      return <th scope="col" key={id} aria-sort={list.sort === id ? (Boolean(readinessSorts[id]?.desc) !== list.flipped ? "descending" : "ascending") : undefined}>
+                        {sortButton(id, label, `Sort by ${label.toLowerCase()}`, readinessSorts)}
+                        {id === "gear"
+                          ? <b className="plain">{Math.round(readinessTeam.reduce((sum, row) => sum + row.average, 0) / Math.max(1, readinessTeam.length))}<small> avg</small></b>
+                          : <b className={good === readinessTeam.length ? "all" : good >= readinessTeam.length * 0.8 ? "most" : "few"} title={`${good} of ${readinessTeam.length} raiders are fine. Alts are not counted.`}>{good}<small>/{readinessTeam.length}</small></b>}
+                      </th>;
+                    })}
+                    <th scope="col" title={crestCapTitle}>{sortButton("crests", "Crests", "Sort by Myth crests earned", readinessSorts)}<span className={`vault-head crest-trio ${crestCapNow ? "capped" : ""}`}><em /><i className="myth">Myth</i><i className="hero">Hero</i><i className="champion">Champ</i></span><span className="crest-cap">{crestCapText}</span></th>
+                    <th scope="col" title="Bonus rolls they can still use, from their last /simc paste">{sortButton("rolls", "Rolls", "Sort by bonus rolls left", readinessSorts)}<span className="vault-head">left</span></th>
+                    <th scope="col">{sortButton("vault", "Vault", "Sort by vault slots", readinessSorts)}<span className="vault-head">raid · dungeon · world</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {readinessRows.map(({ c, issues, tier, checks, vaults, vaultSlots, toFix }) => {
+                    const isOpen = openRaiders.has(c.id),
+                      toggle = () => setOpenRaiders((all) => { const next = new Set(all); if (!next.delete(c.id)) next.add(c.id); return next; });
+                    return <Fragment key={c.id}>
+                      <tr className={`ready-row ${isOpen ? "open" : ""}`} onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button")) toggle(); }}>
+                        <th scope="row">
+                          <div className="ready-who">
+                            <RaiderIdentity c={c} spec={specFor(c)} status={rosterStatusOf(c, rosterStatuses)} compact chip />
+                            <span className={`ready-count ${toFix ? "" : "done"}`}>{toFix ? `${toFix} to fix` : "Ready"}</span>
+                            <button type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Hide" : "Show"} details for ${c.name}`} onClick={toggle}><ChevronDown /></button>
+                          </div>
+                        </th>
+                        {(["sim","tier","enchants","gems","embellishments","gear"] as CheckId[]).map((id) => <td key={id}>
+                          <div className="ready-check">
+                            <span className={`ready-cell ${checks[id].tone}`} title={checks[id].title}>{checks[id].text}</span>
+                            {id === "tier" && tierPips(c, tier.slots)}
+                          </div>
+                        </td>)}
+                        <td><div className={`crest-trio ${crestCapNow ? "capped" : ""}`} title={(["myth", "hero", "champion"] as const).map((key) => {
+                          const earned = tier.crestsEarned[key], held = tier.crests?.[key];
+                          return `${crestVisuals[key].label}: ${earned ? `${earned.earned.toLocaleString()} earned` : "earned unknown"}, ${held === undefined ? "amount held unknown" : `${held.toLocaleString()} held (${Math.floor(held / CRESTS_PER_RANK)} upgrades)`}`;
+                        }).join("\n") + `\n${tier.crests ? `Held is from their /simc paste ${relativeAge(tier.snapshotAt)}` : tier.snapshotAt ? "Their /simc paste has no crest data" : "No /simc paste yet, so what they hold is unknown"}`}>
+                          <em>Earned</em>{(["myth", "hero", "champion"] as const).map((key) => {
+                            const earned = tier.crestsEarned[key], cap = tier.crestCaps[key];
+                            return <i key={key} className={`${key} ${cap && earned && earned.counted >= cap ? "at-cap" : ""}`}>{!earned ? "?" : cap ? <>{earned.counted.toLocaleString()}<small>/{cap.toLocaleString()}</small></> : earned.earned.toLocaleString()}</i>;
+                          })}
+                          <em>Have</em>{(["myth", "hero", "champion"] as const).map((key) => <i key={key} className={`have ${isBeforeReset(tier.snapshotAt) ? "old" : ""}`}>{tier.crests ? tier.crests[key].toLocaleString() : "?"}</i>)}
+                        </div></td>
+                        <td><strong className={`rolls-left ${isBeforeReset(tier.snapshotAt) ? "old" : tier.bonusRoll?.quantity ? "some" : ""}`} title={tier.bonusRoll?.quantity == null ? "Unknown until they paste /simc" : `${tier.bonusRoll.quantity} bonus ${tier.bonusRoll.quantity === 1 ? "roll" : "rolls"} left, from their paste ${relativeAge(tier.snapshotAt)}`}>{tier.bonusRoll?.quantity ?? "?"}</strong></td>
+                        <td><span className="vault-dots" role="img" aria-label={`${vaultSlots} of 9 vault slots: ${vaults.map((v) => `${v.label} ${v.slots.length} of 3${v.slots.some((s) => s.low) ? `, ${v.slots.filter((s) => s.low).length} below the best reward` : ""}`).join("; ")}`} title={vaults.map((v) => `${v.label}: ${v.slots.length}/3 slots${v.slots.length ? ` (item level ${v.slots.map((s) => s.level).join(", ")})` : ""}${v.slots.some((s) => s.low) ? `\n  Red is below the best reward, ${v.best}: needs ${v.top}` : ""}`).join("\n")}>{vaults.map((v) => <span key={v.label}>{[0, 1, 2].map((i) => <i key={i} className={!v.slots[i] ? "" : v.slots[i].low ? "low" : "on"} />)}</span>)}</span></td>
+                      </tr>
+                      {isOpen && (() => {
+                        // Only what the row above cannot show: which item, where
+                        // it is, and what they won. Sim age, paste age, crests and
+                        // vault progress are already in their columns.
+                        const fixes = issues.filter((issue) => issue.item),
+                          look = (item: any): Item => {
+                            const known = visualItems.get(+item.itemId);
+                            return { ...item, ...(known || {}), name: known?.name || item.name || `Item ${item.itemId}`, icon: known?.icon || item.icon || data.itemIcons?.[String(item.itemId)] || historyIcons.get(+item.itemId), bonusList: item.bonusList, itemLevel: item.itemLevel };
+                          },
+                          // The best way to fill each slot that has no tier yet.
+                          bagged = tier.slots.filter((s) => s.state !== "tier").flatMap((s) => {
+                            const best = (items: Item[]) => items.filter((item) => slot(item.slot) === s.slot).sort((x, y) => (y.itemLevel || 0) - (x.itemLevel || 0))[0],
+                              piece = best(tier.bagTier), base = best(tier.bagBases);
+                            return piece ? [{ item: look(piece), note: "equip it", tone: "tier" }] : base ? [{ item: look(base), note: "catalyze it", tone: "base" }] : [];
+                          }),
+                          thisWeek = Boolean(tier.snapshotAt) && !isBeforeReset(tier.snapshotAt),
+                          missing = new Set(tier.slots.filter((s) => s.state !== "tier").map((s) => s.slot)),
+                          // Only call out tier where it fills a hole.
+                          choices = !thisWeek ? [] : [
+                            ...tier.vaultTier.map((item) => missing.has(slot(item.slot)) ? { item: look(item), note: "tier they're missing", tone: "tier" } : { item: look(item), note: "tier" }),
+                            ...tier.vaultCatalyst.map((item) => missing.has(slot(item.slot)) ? { item: look(item), note: "catalyze for missing tier", tone: "base" } : { item: look(item), note: "" }),
+                            ...tier.vaultOther.map((item) => ({ item: look(item), note: "" })),
+                          ];
+                        return <tr className="ready-detail-row"><td colSpan={10}>
+                          <div className="ready-detail" style={{ "--class": colors[c.class] } as React.CSSProperties}>
+                            <section>
+                              <h3>Tier <small title={tier.catalystCharges === null ? tier.catalystUnknownReason : "Each charge turns one piece into tier."}><b>{tier.catalystCharges ?? "?"}</b> catalyst {tier.catalystCharges === 1 ? "charge" : "charges"}</small></h3>
                   <div className="tier-slots">
-                    {slots.map(({ slot: slotName, state, evidence, source, sourceTrack }) => (
+                    {tier.slots.map(({ slot: slotName, state, evidence, source, sourceTrack }) => (
                       <div
                         className={`tier-slot-visual ${state}`}
                         key={slotName}
@@ -2884,356 +3370,69 @@ export default function App() {
                       </div>
                     ))}
                   </div>
-                  {/* Tier view: only what can become tier. A vault full of trinkets and
-                      weapons is worth seeing, but not here - the audit view shows
-                      the whole vault, this one answers "can I complete a set". */}
-                  <TierResourceSnapshot info={{ catalystCharges, catalystUnknownReason: chargesUnknownWhy, catalystId, catalystDelta, vaultTier, vaultCatalyst, vaultOther: [], bagTier, bagBases, crests, crestsMissing, bonusRoll, bonusRollsWon, snapshotAt }} visuals={visualItems} icons={data.itemIcons || {}} />
-                </div>
-              ))}
-            </div>
-          </section>
-          </section>
-        )}
-        {view === "contested" && (
-          <section className="plan-page">
-            <div className="plan-head">
-              <div>
-                <p className="rune">Pre-raid briefing</p>
-                <h2>Contested loot</h2>
-                <p>Only decisions involving multiple raiders.</p>
-              </div>
-              <div className="difficulty-picker">
-                {(["normal", "heroic", "mythic"] as Difficulty[]).map(
-                  (value) => (
-                    <button
-                      className={difficulty === value ? "selected" : ""}
-                      key={value}
-                      onClick={() => {
-                        setDifficulty(value);
-                        localStorage.setItem("onlyflasks-difficulty", value);
-                      }}
-                    >
-                      {value}
-                    </button>
-                  ),
-                )}
-              </div>
-            </div>
-            {officerUnlocked ? (
-              <>
-              <details className="roster-control">
-                <summary>
-                  <span>
-                    <b>Roster priority</b>
-                    <small>
-                      Main roles → Trial roles → Fill roles · combat role
-                      inferred automatically{" "}
-                      {rosterSaveState === "saving"
-                        ? "· Saving…"
-                        : rosterSaveState === "saved"
-                          ? "· Saved"
-                          : rosterSaveState === "error"
-                            ? "· Save failed"
-                            : ""}
-                    </small>
-                  </span>
-                  <ChevronDown />
-                </summary>
-                <div className="roster-priority-grid">
-                  {data.characters.map((c) => {
-                    const value =
-                      rosterStatuses[c.id] || c.rosterStatus || "Main";
-                    return (
-                      <label
-                        key={c.id}
-                        style={
-                          { "--class": colors[c.class] } as React.CSSProperties
-                        }
-                      >
-                        <RaiderIdentity c={c} spec={specFor(c)} status={value} compact />
-                        <select
-                          value={value}
-                          disabled={rosterSaveState === "saving"}
-                          onChange={(e) =>
-                            saveRosterStatus(c, e.target.value as RosterStatus)
-                          }
-                        >
-                          {(["Main", "Trial", "Fill", "Alt"] as RosterStatus[]).map(
-                            (p) => (
-                              <option key={p}>{p}</option>
-                            ),
-                          )}
-                        </select>
-                      </label>
-                    );
-                  })}
-                </div>
-              </details>
-              <details className="roster-control simc-log-control" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open && simcLog === null) void loadSimcLog(); }}>
-                <summary>
-                  <span>
-                    <b>/simc paste log</b>
-                    <small>
-                      Every paste and what became of it - the answer to &quot;I simmed and it is not showing&quot;
-                      {simcLogState === "loading" ? " · Loading…" : simcLogState === "error" ? " · Failed" : simcLog ? ` · ${simcLog.length} recorded` : ""}
-                    </small>
-                  </span>
-                  <ChevronDown />
-                </summary>
-                <div className="simc-log">
-                  <div className="simc-log-actions">
-                    <button type="button" onClick={() => void loadSimcLog()} disabled={simcLogState === "loading"}>
-                      <RefreshCw /> Refresh
-                    </button>
-                    <label>
-                      <input type="checkbox" checked={simcLogFailedOnly} onChange={(e) => setSimcLogFailedOnly(e.target.checked)} />
-                      Failures only
-                    </label>
-                  </div>
-                  {simcLogState === "error" && <p className="simc-log-error">{simcLogError}</p>}
-                  {simcLog && !simcLog.length && <p className="muted">No pastes recorded yet.</p>}
-                  {simcLog && simcLog.length > 0 && (() => {
-                    const rows = simcLogFailedOnly ? simcLog.filter((row) => !row.ok) : simcLog;
-                    if (!rows.length) return <p className="muted">No failures recorded.</p>;
-                    return (
-                      <div className="simc-log-rows">
-                        <div className="simc-log-head"><span>When</span><span>Raider</span><span>Loot spec</span><span>Step</span><span>Result</span><span>Detail</span><span>Export</span></div>
-                        {rows.map((row, index) => (
-                          <div className={`simc-log-row ${row.ok ? "ok" : "failed"}`} key={`${row.at}-${index}`}>
-                            <span>{String(row.at).replace("T", " ").slice(0, 19)}</span>
-                            <span>{row.characterName}</span>
-                            <span>{row.lootSpec || "(none)"}</span>
-                            <span>{row.step}</span>
-                            <span>{row.ok ? "OK" : "FAILED"}</span>
-                            <span title={row.detail}>{row.detail}</span>
-                            <button
-                              type="button"
-                              className="simc-log-export"
-                              title={`Show the /simc stored for ${row.characterName}`}
-                              onClick={() => void loadSimcExport(row.characterId, row.characterName)}
-                            >
-                              /simc
-                            </button>
+                              {bagged.length > 0 && <><h4>In their bags for the missing slots</h4><ItemNotes items={bagged} /></>}
+                            </section>
+                            <div className="ready-side">
+                              {fixes.length > 0 && <section>
+                                <h3>Gear to fix</h3>
+                                <ItemNotes items={fixes.map((issue) => ({ item: issue.item!, note: issue.label.toLowerCase(), tone: "fix" }))} />
+                              </section>}
+                              <section>
+                                <h3>In their vault</h3>
+                                {choices.length > 0 ? <ItemNotes items={choices} />
+                                  : <p>{!thisWeek ? "Unknown. Needs a /simc paste from this week." : "No vault items in this week's paste."}</p>}
+                              </section>
+                            </div>
                           </div>
-                        ))}
-                      </div>
-                    );
-                  })()}
-                  {simcExportState === "error" && <p className="simc-log-error">{simcExportError}</p>}
-                  {simcExport && (
-                    <div className="simc-export-view">
-                      <div className="simc-export-head">
-                        <strong>{simcExport.characterName}</strong>
-                        {simcExport.pending ? (
-                          <small>Loading…</small>
-                        ) : (
-                          <small>
-                            {simcExport.lootSpec || "(no spec)"} · captured {String(simcExport.capturedAt || "").replace("T", " ").slice(0, 19)} · {(simcExport.simc || "").length.toLocaleString()} chars
-                          </small>
-                        )}
-                        <span className="simc-export-actions">
-                          {!simcExport.pending && (
-                            <button
-                              type="button"
-                              className={simcExportCopied ? `copy-${simcExportCopied}` : ""}
-                              onClick={() => void copyExport(simcExport.simc || "")}
-                            >
-                              {simcExportCopied === "copied"
-                                ? "Copied"
-                                : simcExportCopied === "failed"
-                                  ? "Selected — press Ctrl+C"
-                                  : "Copy"}
-                            </button>
-                          )}
-                          {!simcExport.pending && (
-                            <button type="button" onClick={selectExportText}>Select all</button>
-                          )}
-                          <button type="button" onClick={() => { setSimcExport(null); setSimcExportError(""); }}>Close</button>
-                        </span>
-                      </div>
-                      {!simcExport.pending && (
-                        <pre
-                          ref={simcExportRef}
-                          tabIndex={0}
-                          onKeyDown={(e) => {
-                            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
-                              e.preventDefault();
-                              selectExportText();
-                            }
-                          }}
-                        >
-                          {simcExport.simc}
-                        </pre>
-                      )}
-                    </div>
-                  )}
+                        </td></tr>;
+                      })()}
+                    </Fragment>;
+                  })}
+                </tbody>
+              </table>
+            </div>
+            {tierAll.some((row) => row.catalystCharges === null && row.snapshotAt) && (
+              <div className="source-warning">
+                <CircleAlert />
+                <div>
+                  <strong>Catalyst charges show “?” — update OnlyFlasks Loot Export.</strong>
+                  <span>
+                    The SimC addon walks a fixed list of catalyst currency ids that has not
+                    been updated for this season, so no <code>/simc</code> paste carries a
+                    Venomblight Manaflux balance — Raidbots gets the same four out-of-date
+                    ids from the same export. The guild addon now adds the missing id at
+                    login: update it, <code>/reload</code>, and re-paste. Until a raider
+                    does, their charges stay unknown. Everything else here — equipped tier,
+                    bags, Vault and crests — is unaffected.
+                  </span>
                 </div>
-              </details>
-              </>
-            ) : (
-              <div className="officer-gate">
-                {officerPrompt ? (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      officerLogin();
-                    }}
-                  >
-                    <input
-                      type="password"
-                      autoFocus
-                      value={officerPassphrase}
-                      onChange={(e) => setOfficerPassphrase(e.target.value)}
-                      placeholder="Officer passphrase"
-                      autoComplete="current-password"
-                    />
-                    <button disabled={officerBusy || !officerPassphrase}>
-                      {officerBusy ? "Checking…" : "Unlock"}
-                    </button>
-                    <button
-                      type="button"
-                      className="cancel"
-                      onClick={() => {
-                        setOfficerPrompt(false);
-                        setOfficerError("");
-                      }}
-                    >
-                      Cancel
-                    </button>
-                    {officerError && <small>{officerError}</small>}
-                  </form>
-                ) : (
-                  <button onClick={() => setOfficerPrompt(true)}>
-                    <Shield /> Officer access
-                  </button>
-                )}
               </div>
             )}
-
-            <div className="plan-section-title contested-title">
-              <div>
-                <p className="rune">Needs discussion</p>
-                <h3>Contested weapons & trinkets</h3>
-              </div>
-              <span>{tonight.length} decisions</span>
-            </div>
-            <div className="plan-list">
-              {tonight.length ? (
-                tonight.map(({ boss, item, people, expected }) => (
-                  <article
-                    className="plan-row contested"
-                    key={`${boss.name}-${item.itemId}`}
-                  >
-                    <WowItem
-                      item={{ ...item, itemLevel: expected }}
-                      size={48}
-                    />
-                    <div className="plan-drop">
-                      <strong>{item.name}</strong>
-                      <div className="plan-meta">
-                        <span
-                          className={`type ${
-                            slot(item.slot) === "TRINKET"
-                              ? "trinket"
-                              : ["MAIN_HAND", "OFF_HAND"].includes(
-                                    slot(item.slot),
-                                  )
-                                ? "weapon"
-                                : "effect"
-                          }`}
-                          title={item.effectText}
-                        >
-                          {slot(item.slot) === "TRINKET"
-                            ? "TRINKET"
-                            : ["MAIN_HAND", "OFF_HAND"].includes(
-                                  slot(item.slot),
-                                )
-                              ? "WEAPON"
-                              : "SPECIAL EFFECT"}
-                        </span>
-                        <span className="drop-boss">
-                          <small>DROPS FROM</small>
-                          {boss.name}
-                        </span>
-                        <span className="drop-level">
-                          {expected}
-                          <small> ILVL · {tracks[difficulty]}</small>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="contender-buckets">
-                      {(["Main", "Trial", "Fill", "Alt"] as RosterStatus[]).map((groupStatus) => {
-                        const group = people
-                          .filter((p) => (rosterStatuses[p.c.id] || p.c.rosterStatus || "Main") === groupStatus)
-                          .sort((a, b) => {
-                            // Value first: an unsimmed raider cannot outrank a
-                            // measured gain, and ties fall back to roster order.
-                            const as = a.sim ?? Number.NEGATIVE_INFINITY,
-                              bs = b.sim ?? Number.NEGATIVE_INFINITY;
-                            if (as !== bs) return bs - as;
-                            return (
-                              b.ilvl - a.ilvl ||
-                              priorityValue(a.c, rosterStatuses) - priorityValue(b.c, rosterStatuses)
-                            );
-                          });
-                        if (!group.length) return null;
-                        return (
-                          <section className={`contender-bucket ${groupStatus.toLowerCase()}`} key={groupStatus}>
-                            <div className="bucket-head">
-                              <strong>{groupStatus}</strong>
-                              <em>{ROSTER_BUCKET_HINT[groupStatus]}</em>
-                              <span>{group.length}</span>
-                            </div>
-                            <div className="contenders">
-                              {group.map((p) => {
-                                return (
-                                  <div
-                                    className={`contender ${groupStatus.toLowerCase()}`}
-                                    key={p.c.id}
-                                    style={{ "--class": colors[p.c.class] } as React.CSSProperties}
-                                  >
-                                    <RaiderIdentity
-                                      c={p.c}
-                                      spec={specFor(p.c)}
-                                      status={groupStatus}
-                                      compact
-                                    />
-                                    <div className="contender-gain">
-                                      <span className={`gain-sim ${p.sim === null ? "none" : p.sim > 0 ? "up" : p.sim < 0 ? "down" : "flat"}`}>
-                                        <strong>{p.sim === null ? "—" : `${p.sim > 0 ? "+" : ""}${p.sim.toFixed(2)}%`}</strong>
-                                        <small>{p.sim === null ? "NO SIM" : "SIM"}</small>
-                                      </span>
-                                      <span className={`gain-ilvl ${p.ilvl > 0 ? "up" : p.ilvl < 0 ? "down" : "flat"}`}>
-                                        <strong>{p.ilvl > 0 ? "+" : ""}{p.ilvl}</strong>
-                                        <small>ILVL</small>
-                                      </span>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </section>
-                        );
-                      })}
-                    </div>
-                    <strong className="contest-count">
-                      {people.length}
-                      <small> candidates</small>
-                    </strong>
-                  </article>
-                ))
-              ) : (
-                <div className="empty">
-                  No contested weapons or trinkets for this difficulty.
-                </div>
-              )}
-            </div>
           </section>
         )}
         {view === "wishlist" &&
           (() => {
+            const linkNotice = {
+              idle: "",
+              checking: "Checking your personal link…",
+              unknown: "That personal link does not work. It may have been replaced, so ask an officer for a new one.",
+              unsupported: "Personal links are not switched on yet. Your link is saved and will work once they are.",
+              unreachable: "Could not check your personal link. Reload the page to try again.",
+            }[linkState];
+            // While loading, an officer's session has not been checked yet.
+            if ((needsLink && syncState !== "loading") || linkState === "checking")
+              return (
+                <section className="wishlist-page wish-gate">
+                  <h2>My wishlist</h2>
+                  {linkState === "checking" ? <p role="status">{linkNotice}</p> : <>
+                    <p role={linkNotice ? "alert" : undefined}>{linkNotice || "Open the personal link an officer sent you. It takes you straight to your own wishlist, and this browser remembers it."}</p>
+                    <p>No link yet? Ask an officer for yours.</p>
+                    <button type="button" onClick={() => { setView("decisions"); setOfficerPrompt(true); }}><Shield /> I'm an officer</button>
+                  </>}
+                </section>
+              );
             const c =
-              data.characters.find((x) => x.id === wishlistCharacter) ||
+              data.characters.find((x) => x.id === panelCharacterId) ||
               data.characters[0];
             if (!c)
               return (
@@ -3278,18 +3477,19 @@ export default function App() {
             const submit = async () => {
               if (!wishlistApiUrl) return;
               setSyncState("saving");
+              setSaveError("");
               try {
                 const response = await fetch(wishlistApiUrl, {
                   method: "POST",
                   headers: { "Content-Type": "text/plain;charset=utf-8" },
-                  body: JSON.stringify({
+                  body: JSON.stringify(signed({
                     characterId: c.id,
                     characterName: c.name,
                     characterClass: c.class,
                     lootSpec: selectedSpec,
                     wishlist: current,
                     version: 1,
-                  }),
+                  })),
                 });
                 const payload = await readJson(response, "saveWishlist");
                 if (!payload.ok)
@@ -3305,6 +3505,7 @@ export default function App() {
                 setSimcSnapshots(shared.simcSnapshots || {});
                 setQeReports(shared.qeReports || {});
                 setQeQueue(shared.qeQueue || {});
+                setSharedWishlists(verifiedLists);
                 setCustomWishlists(verifiedLists);
                 setSpecs((existing) => ({ ...existing, ...verifiedSpecs }));
                 localStorage.setItem("onlyflasks-custom-wishlists-v3", JSON.stringify(verifiedLists));
@@ -3313,6 +3514,7 @@ export default function App() {
                 setTimeout(() => setSyncState("idle"), 2500);
               } catch (error) {
                 console.error(error);
+                setSaveError(error instanceof Error ? error.message : "");
                 setSyncState("error");
               }
             };
@@ -3568,56 +3770,128 @@ export default function App() {
             const uniqueCandidates = [...candidateMap.values()].filter((i) =>
               itemEligibleForSpec(i, c, selectedSpec),
             );
-            const rows = current
-              .map((item, originalIndex) => ({ item, originalIndex }))
-              .filter(
-                ({ item }) => !["SHIRT", "TABARD"].includes(slot(item.slot)),
-              );
+            const savedList = sharedWishlists[c.id] || baseline,
+              unsaved = unsavedChanges(current, savedList),
+              wanted = new Set([...current, ...baseline].flatMap((i) => [+i.itemId, Number(i.sourceItemId || 0)])),
+              snapshot = simcSnapshots[c.id],
+              bags: Item[] = snapshot && !isBeforeReset(snapshot.capturedAt) ? snapshot.bags || [] : [],
+              byId = (id?: number) => visualItems.get(Number(id)) || uniqueCandidates.find((i) => +i.itemId === Number(id)),
+              isCrafted = (i: Item) => Boolean(i.crafted || /craft/i.test(i.drop || "")),
+              // Raid drops carry no boss of their own, and some guide entries
+              // describe the source in a sentence. The boss table knows both.
+              where = (i: Item) => {
+                if (isCrafted(i)) return i.drop || "Crafted";
+                const boss = data.raid.bosses.find((b) => b.items.some((x) => +x.itemId === +i.itemId));
+                return [...new Set(boss ? [boss.name, boss.raid || data.raid.raid] : [i.encounter || i.drop, i.source].filter(Boolean))].join(" · ") || "Raid";
+              },
+              // Where this slot stands today, best news first.
+              standing = (target: Item): { tone: "have" | "close" | "need"; text: string } => {
+                const exact = c.equipment.find((i) => +i.itemId === +target.itemId),
+                  base = target.sourceItemId ? c.equipment.find((i) => +i.itemId === Number(target.sourceItemId)) : undefined,
+                  worn = exact || catalyzedInSlot(data, c, target);
+                if (exact && target.catalyst && catalystStatsMatch(exact, byId(target.sourceItemId)) === false)
+                  return { tone: "close", text: `Equipped ${exact.itemLevel}, from a different base` };
+                if (worn) return { tone: "have", text: `Equipped ${worn.itemLevel}` };
+                if (base) return { tone: "close", text: "Wearing the base, catalyze it" };
+                if (bags.some((i) => +i.itemId === +target.itemId || +i.itemId === Number(target.sourceItemId || 0))) return { tone: "close", text: "In your bags" };
+                const now = equippedGroup(c, target);
+                return { tone: "need", text: now.length === 1 ? `Wearing ${now[0].name} ${now[0].itemLevel}` : "Not equipped" };
+              },
+              rows = wishlistSlots(current).map((row) => ({ ...row, standing: standing(row.item) })),
+              equippedCount = rows.filter((row) => row.standing.tone === "have").length,
+              pictured = (i: Item): Item => ({ ...i, icon: i.icon || data.itemIcons?.[String(i.itemId)] || historyIcons.get(+i.itemId) }),
+              // Until the sheet answers, the list on screen may not be theirs.
+              loading = syncState === "loading";
+            const wishlistSorts: Sorts<(typeof rows)[number]> = {
+              worn: { label: "Still needed first", value: (row) => ["need", "close", "have"].indexOf(row.standing.tone) },
+              item: { label: "Item name", value: (row) => row.item.name },
+              source: { label: "Source", value: (row) => row.item.drop || "" },
+            };
+            const wishlistRows = arrange(rows, (row) => [
+              row.item.name, row.label, slotWords(row.key), row.item.drop, byId(row.item.sourceItemId)?.name,
+              isCrafted(row.item) ? "crafted" : "", row.item.catalyst ? "catalyst tier" : "",
+              { have: "equipped", close: "almost", need: "needed" }[row.standing.tone],
+            ], wishlistSorts);
+            // Everything the picker can offer for one slot.
+            const picking = rows.find((row) => row.originalIndex === pickingSlot),
+              optionsFor = (row: (typeof rows)[number]) => {
+                const tierId = Number(tierIdForTargetSlot(data, c, row.item) || 0),
+                  tierMeta = Object.values(data.bis.lists).flatMap((x) => x.items).find((i) => +i.itemId === tierId),
+                  choices = withoutDuplicates(uniqueCandidates.filter((i) => slot(i.slot) === row.key && !i.catalyst), wanted),
+                  others = new Set(rows.filter((x) => x.key === row.key && x.originalIndex !== row.originalIndex).map((x) => +x.item.itemId)),
+                  gain = (i: Item) => {
+                    const boss = data.raid.bosses.find((b) => b.items.some((x) => +x.itemId === +i.itemId)),
+                      value = boss ? simFor(data, c, i, boss, difficulty, selectedSpec) : null;
+                    return value !== null && value > 0 ? [`+${value.toFixed(1)}% sim`] : [];
+                  },
+                  option = (pick: Item, from: Item, group: string): PickOption => ({
+                    pick, show: pictured(from), group, where: where(from), taken: others.has(+pick.itemId),
+                    tags: [...gain(from), ...(c.equipment.some((i) => +i.itemId === +from.itemId) ? ["Equipped"] : []), ...(from.secondaryStats || []).filter((s) => s.value > 0).map((s) => ({ CRIT: "Crit", HASTE: "Haste", MASTERY: "Mastery", VERSATILITY: "Vers" }[s.type.replace(/_RATING$/, "")] || "")).filter(Boolean)],
+                  }),
+                  kind = (i: Item) => isCrafted(i) ? "Crafted" : /mythic/i.test(i.sourceType || "") ? "Mythic+" : "Raid",
+                  order = ["Raid", "Mythic+", "Crafted"],
+                  sorted = [...choices].sort((x, y) => order.indexOf(kind(x)) - order.indexOf(kind(y)) || x.name.localeCompare(y.name)),
+                  convert = (i: Item): Item => ({ ...(row.item.catalyst ? row.item : tierMeta!), slot: row.item.slot, sourceItemId: i.itemId, catalyst: true, crafted: false, drop: `Catalyst from ${i.source || i.drop || i.name}` }),
+                  suggested = baseline.filter((i) => slot(i.slot) === row.key),
+                  // The saved pick always heads the list, even when it is a tier
+                  // piece no boss table names: a list that cannot show what is
+                  // chosen looks like something else is.
+                  lead = (wantCatalyst: boolean) => [
+                    ...suggested.map((i) => ({ i, group: "Icy Veins pick" })),
+                    ...(suggested.some((i) => samePick(i, row.item)) ? [] : [{ i: row.item, group: "Your pick" }]),
+                  ].filter(({ i }) => Boolean(i.catalyst) === wantCatalyst),
+                  build = (wantCatalyst: boolean, rest: Item[]): PickOption[] => {
+                    const top = lead(wantCatalyst).map(({ i, group }) => option(i, wantCatalyst ? byId(i.sourceItemId) || i : i, group));
+                    return [...top, ...rest.map((i) => option(wantCatalyst ? convert(i) : i, i, kind(i))).filter((x) => !top.some((t) => samePick(t.pick, x.pick)))];
+                  };
+                return {
+                  plain: build(false, sorted),
+                  catalyst: tierId && (tierMeta || row.item.catalyst) ? build(true, sorted.filter((i) => !isCrafted(i) && !i.tierToken && +i.itemId !== tierId)) : [],
+                };
+              };
+            const undo = () => {
+              const next = { ...customWishlists };
+              if (sharedWishlists[c.id]) next[c.id] = sharedWishlists[c.id];
+              else delete next[c.id];
+              setCustomWishlists(next);
+              setSyncState("idle");
+              localStorage.setItem("onlyflasks-custom-wishlists-v3", JSON.stringify(next));
+            };
+            const wishRow = (row: (typeof rows)[number]) => {
+              const base = row.item.catalyst ? byId(row.item.sourceItemId) : undefined,
+                changed = !samePick(row.item, savedList[row.originalIndex]);
+              return <div className={`wish-row ${row.standing.tone}`} key={row.originalIndex}>
+                <WowItem item={pictured(row.item)} size={44} />
+                <button type="button" disabled={loading} aria-haspopup="dialog" aria-label={`${row.label}: ${row.item.name}. ${row.standing.text}. Change`} onClick={() => setPickingSlot(row.originalIndex)}>
+                  <span className="wish-main">
+                    <small>{row.label}{changed && <em>Not saved</em>}</small>
+                    <strong>{row.item.name}</strong>
+                    <span>{base ? `Catalyze ${base.name} · ${where(base)}` : where(row.item)}</span>
+                  </span>
+                  <span className="wish-side"><b>{row.standing.text}</b><i>Change</i></span>
+                </button>
+              </div>;
+            };
             return (
               <section className="wishlist-page">
-                <div className="wishlist-hero">
+                <div className="wish-head">
                   <div>
-                    <p className="rune">Raider setup</p>
-                    <h2>Build my wishlist</h2>
-                    <p>
-                      Your saved choices immediately replace the Icy Veins
-                      fallback in loot decisions.
-                    </p>
+                    <h2>My wishlist</h2>
+                    <p>What you want from loot this season. It starts as the Icy Veins list for your spec. Click any slot to change it.</p>
                   </div>
-                  <span
-                    className={customized ? "custom-list" : "fallback-list"}
-                  >
-                    {customized
-                      ? "CUSTOM ACTIVE"
-                      : customWishlists[c.id]
-                        ? "ICY VEINS SAVED"
-                        : "ICY VEINS DEFAULT"}
-                  </span>
-                </div>
-                {staleRaids.length > 0 && (
-                  <div className="wishlist-stale" role="status">
-                    <CircleAlert />
-                    <span>
-                      <b>
-                        This wishlist predates {staleRaids.join(" and ")}.
-                      </b>
-                      <small>
-                        It was saved before that raid was on the board, so it
-                        asks for nothing from it — and the board takes your saved
-                        list over the Icy Veins one. Review the items below and
-                        save again to pick those up.
-                      </small>
-                    </span>
-                  </div>
-                )}
-                <div className="wishlist-steps" aria-label="Wishlist steps">
-                  <span className="active"><b>1</b><em>Choose your character and loot spec</em></span>
-                  <span><b>2</b><em>Change only the items you want</em></span>
-                  <span><b>3</b><em>Save your wishlist</em></span>
-                </div>
-                <div className="wishlist-controls">
+                  <div className="wish-who">
+                  {ownId ? <div className="wish-me">
+                    <small>Your character</small>
+                    <p><strong style={{ color: colors[c.class] }}>{c.name}</strong>
+                    <button type="button" onClick={() => {
+                      if (!window.confirm(`Remove ${c.name}'s personal link from this browser? You will need the link again to get back in.`)) return;
+                      localStorage.removeItem(RAIDER_KEY);
+                      localStorage.removeItem(LINKED_RAIDER);
+                      setLinked(null);
+                    }}>Not you?</button></p>
+                  </div> :
                   <label>
-                    <small>CHARACTER · A–Z</small>
+                    <small>Character</small>
                     <div
                       className="character-select-wrap"
                       style={
@@ -3629,6 +3903,7 @@ export default function App() {
                         value={c.id}
                         onChange={(e) => {
                           setWishlistCharacter(+e.target.value);
+                          setPickingSlot(null);
                           localStorage.setItem("onlyflasks-wishlist-character", e.target.value);
                           setSimcText(readSimcDrafts()[String(+e.target.value)] || "");
                           setSimState("idle");
@@ -3667,12 +3942,14 @@ export default function App() {
                         )}
                       </em>
                     </div>
-                  </label>
+                  </label>}
                   <label>
-                    <small>LOOT SPECIALIZATION</small>
+                    <small>Loot spec</small>
                     <select
                       value={selectedSpec}
                       onChange={(e) => {
+                        // A new spec starts from that spec's Icy Veins list.
+                        if (customized && !window.confirm(`Switch to ${e.target.value}? Your custom picks for ${selectedSpec} will be replaced by the Icy Veins list for the new spec.`)) return;
                         void chooseSpec(c, e.target.value);
                         const nextLists = { ...customWishlists };
                         delete nextLists[c.id];
@@ -3706,62 +3983,38 @@ export default function App() {
                       ))}
                     </select>
                   </label>
-                  <button
-                    className="reset-list"
-                    disabled={!customized}
-                    onClick={() => {
-                      const next = { ...customWishlists };
-                      delete next[c.id];
-                      setCustomWishlists(next);
-                      localStorage.setItem(
-                        "onlyflasks-custom-wishlists-v3",
-                        JSON.stringify(next),
-                      );
-                    }}
-                  >
-                    Restore Icy Veins
-                  </button>
-                  <button
-                    className={`submit-list ${syncState}`}
-                    disabled={
-                      !wishlistApiUrl ||
-                      syncState === "saving" ||
-                      syncState === "loading"
-                    }
-                    onClick={submit}
-                  >
-                    {!wishlistApiUrl
-                      ? "Shared save not configured"
-                      : syncState === "saving"
-                        ? "Submitting…"
-                        : syncState === "saved"
-                            ? "Wishlist saved ✓"
-                          : syncState === "error"
-                            ? "Retry save"
-                            : customized
-                              ? "Save my wishlist"
-                              : "Save loot spec"}
-                  </button>
+                  </div>
                 </div>
-                <div className="wishlist-notice">
-                  <strong>Your list is already filled in</strong>
-                  <span>
-                    Icy Veins is the starting point. Change only what you want, then press <b>Save my wishlist</b>. Choices are limited to valid {selectedSpec} loot.
-                  </span>
-                </div>
-                <details className={`simc-disclosure ${simcOutstanding.length ? "needed" : "done"}`}>
+                {linkNotice && <p className="wish-link-notice" role="status">{linkNotice}</p>}
+                {staleRaids.length > 0 && (
+                  <div className="wishlist-stale" role="status">
+                    <CircleAlert />
+                    <span>
+                      <b>
+                        This wishlist predates {staleRaids.join(" and ")}.
+                      </b>
+                      <small>
+                        It was saved before that raid was on the board, so it
+                        asks for nothing from it — and the board takes your saved
+                        list over the Icy Veins one. Review the items below and
+                        save again to pick those up.
+                      </small>
+                    </span>
+                  </div>
+                )}
+                <details className={`simc-disclosure ${simcOutstanding.length ? "needed" : "done"}`} style={loading ? { visibility: "hidden" } : undefined}>
                   <summary>
                     <span className="simc-summary-copy">
-                      <b>{simcOutstanding.length ? "NEEDED THIS WEEK" : "DONE THIS WEEK"}</b>
+                      <b>{simcOutstanding.length ? "Needed this week" : "Done this week"}</b>
                       <strong>
                         {simcOutstanding.length
-                          ? `Update my simulations — no current ${simcOutstanding.join(" or ")}`
-                          : "Simulations are current for this week"}
+                          ? simcOutstanding.length === 2 ? "Paste your /simc to update your sims" : `Your ${simcOutstanding[0] === "droptimizer sim" ? "sim" : "/simc paste"} is out of date`
+                          : "Your sims are up to date"}
                       </strong>
                       <em>
                         {simcOutstanding.length
-                          ? "Without a sim, loot ranking falls back to item level and your tier, vault and crests stay blank."
-                          : `Sim ${relativeAge(newestSim)} · capture ${relativeAge(captureAt)}. Re-run after Tuesday's reset.`}
+                          ? "One paste runs your sims and fills in your tier, vault and crests."
+                          : `Simmed ${relativeAge(newestSim)}, pasted ${relativeAge(captureAt)}. Do it again after Tuesday's reset.`}
                       </em>
                     </span>
                     <ChevronDown />
@@ -3799,9 +4052,8 @@ export default function App() {
                 <section className={`simc-panel ${simState}`}>
                   <div className="simc-panel-head">
                     <div>
-                      <p className="rune">Raidbots pilot</p>
-                      <h3>Update my loot simulation</h3>
-                      <p>Paste one complete <code>/simc</code> export. We run and upload separate Normal, Heroic, and Mythic raid Droptimizers.</p>
+                      <h3>Update my sims</h3>
+                      <p>Type <code>/simc</code> in game, copy everything, and paste it here. {inferredRole(c) === "Healer" ? "QE Live runs for Normal, Heroic and Mythic." : "Normal, Heroic and Mythic sims run and upload for you."}</p>
                     </div>
                     {simReports.length > 0 && <div className="sim-report-links">{simReports.map((report) => <a className={report.state} href={report.url} target="_blank" rel="noreferrer" key={report.difficulty}><b>{report.difficulty[0].toUpperCase()}</b><span className="sim-report-copy"><strong>{raidbotDifficulty[report.difficulty].label}</strong><small>{report.state === "uploaded" ? "Added to WoWAudit" : report.state === "running" ? "Running on Raidbots" : "Submitted"}</small></span><em>View ↗</em></a>)}</div>}
                   </div>
@@ -3829,7 +4081,7 @@ export default function App() {
                     </div>
                   )}
                   <div className="simc-actions">
-                    <span>{simMessage || "Nothing is submitted until you press Run and upload."}</span>
+                    <span>{simMessage || "Nothing is sent until you press the button."}</span>
                     <div className="simc-action-buttons">
                     <button className="refresh-sims" disabled={!wishlistApiUrl || simState === "submitting" || simState === "running" || simState === "refreshing"} onClick={retrySimRefresh}>
                       <RefreshCw /> Refresh existing sims
@@ -3842,7 +4094,7 @@ export default function App() {
                   {inferredRole(c) === "Healer" && (
                     <div className={`qe-steps ${qeHave.length === 3 ? "done" : qeJob?.state === "error" ? "failed" : qeJob ? "running" : ""}`}>
                       <div className="qe-step-head">
-                        <b>QE LIVE · YOUR LOOT RANKING</b>
+                        <b>QE Live: your loot ranking</b>
                         {/* "Queued" and "running" are different facts and the panel
                             used to call both of them running — so a job still
                             waiting on the worker claimed to be underway, which is
@@ -3866,7 +4118,7 @@ export default function App() {
                             take a report they ran: QE's report API is CORS-open,
                             which is why the board can read one directly. */}
                         <label>
-                          <small>ALREADY RAN IT? PASTE THE QE REPORT LINK</small>
+                          <small>Already ran it? Paste the QE report link</small>
                           <div className="qe-own-row">
                             <input
                               type="text"
@@ -3936,261 +4188,285 @@ export default function App() {
                   )}
                 </section>
                 </details>
-                <div className="wishlist-grid">
-                  {rows.map(({ item: target, originalIndex }, index) => {
-                    const targetSlot = slot(target.slot),
-                      occurrence = rows
-                        .slice(0, index + 1)
-                        .filter((x) => slot(x.item.slot) === targetSlot).length,
-                      repeated = ["FINGER", "TRINKET"].includes(targetSlot),
-                      label = `${targetSlot.replace("_", " ")}${repeated ? ` ${occurrence}` : ""}`,
-                      rawChoices = uniqueCandidates.filter(
-                        (i) => slot(i.slot) === targetSlot && !i.catalyst,
-                      ),
-                      raidSource = target.sourceItemId
-                        ? data.raid.bosses
-                            .flatMap((b) =>
-                              b.items.map((i) => ({
-                                ...i,
-                                source: b.name,
-                                sourceType: "Raid",
-                              })),
-                            )
-                            .find((i) => +i.itemId === Number(target.sourceItemId))
-                        : null,
-                      seasonSource = target.sourceItemId
-                        ? data.seasonLoot?.items.find(
-                            (i) => +i.itemId === Number(target.sourceItemId),
-                          )
-                        : null,
-                      sourceItem = raidSource || seasonSource,
-                      crafted = Boolean(
-                        target.crafted || /craft/i.test(target.drop || ""),
-                      ),
-                      choices = target.catalyst
-                        ? rawChoices.filter((i) => !i.crafted && !i.tierToken)
-                        : rawChoices,
-                      tierKey: Record<string, string> = {
-                        HEAD: "head",
-                        SHOULDER: "shoulder",
-                        CHEST: "chest",
-                        HANDS: "hands",
-                        LEGS: "legs",
-                      },
-                      tierId = Number(
-                        data.auditActivity?.periodInfo?.current_season
-                          ?.tier_items_by_slot?.[classIds[c.class]]?.[
-                          tierKey[targetSlot]
-                        ] || 0,
-                      ),
-                      tierMeta = Object.values(data.bis.lists)
-                        .flatMap((x) => x.items)
-                        .find((i) => +i.itemId === tierId),
-                      canCatalyze = Boolean(
-                        tierId && !crafted && !target.tierToken,
-                      );
-                    const toggleCatalyst = () => {
-                      const next = [...current];
-                      if (target.catalyst) {
-                        const base =
-                          sourceItem ||
-                          uniqueCandidates.find(
-                            (i) => +i.itemId === Number(target.sourceItemId),
-                          );
-                        if (base) next[originalIndex] = base;
-                      } else if (tierMeta) {
-                        next[originalIndex] = {
-                          ...tierMeta,
-                          sourceItemId: target.itemId,
-                          catalyst: true,
-                          crafted: false,
-                          drop: `Catalyst from ${target.drop || target.name}`,
-                        };
-                      }
-                      save(next);
-                    };
-                    return (
-                      <article
-                        className="wishlist-slot"
-                        key={`${targetSlot}-${index}`}
-                      >
-                        <div className="wishlist-slot-label">
-                          <span>{label}</span>
-                          {target.catalyst ? (
-                            <b className="catalyst-tag">CATALYST</b>
-                          ) : crafted ? (
-                            <b className="crafted-tag">CRAFTED</b>
-                          ) : (
-                            <b>DROP</b>
-                          )}
-                        </div>
-                        <div className="wishlist-choice">
-                          <WowItem item={target} size={42} />
-                          <div>
-                            <strong>{target.name}</strong>
-                            <small>
-                              {target.catalyst
-                                ? "Result after Catalyst"
-                                : target.drop || "Selected target"}
-                            </small>
-                          </div>
-                        </div>
-                        {target.catalyst && sourceItem && (
-                          <div className="catalyst-base">
-                            <WowItem item={sourceItem} size={30} />
-                            <div>
-                              <small>BASE ITEM TO CATALYZE</small>
-                              <strong>{sourceItem.name}</strong>
-                              <span>
-                                {sourceItem.encounter
-                                  ? `${sourceItem.encounter} · `
-                                  : ""}
-                                {sourceItem.source || target.drop}
-                              </span>
-                            </div>
-                          </div>
-                        )}
-                        <label className="wishlist-item-picker">
-                          <small>
-                            {target.catalyst
-                              ? "CHOOSE BASE ITEM"
-                              : "CHOOSE TARGET ITEM"}
-                          </small>
-                          <select
-                            value={
-                              target.catalyst
-                                ? target.sourceItemId
-                                : target.itemId
-                            }
-                            onChange={(e) => {
-                              const picked = choices.find(
-                                (i) => +i.itemId === +e.target.value,
-                              );
-                              if (!picked) return;
-                              const next = [...current];
-                              next[originalIndex] = target.catalyst
-                                ? {
-                                    ...target,
-                                    sourceItemId: picked.itemId,
-                                    drop: `Catalyst from ${picked.source || picked.drop || picked.name}`,
-                                  }
-                                : picked;
-                              save(next);
-                            }}
-                          >
-                            {choices.map((i) => (
-                              <option value={i.itemId} key={i.itemId}>
-                                {i.name}
-                                {i.crafted || /craft/i.test(i.drop || "")
-                                  ? " · Crafted"
-                                  : ` · ${i.source || i.drop || "Raid"}`}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        {canCatalyze && (
-                          <button
-                            className={`catalyst-toggle ${target.catalyst ? "active" : ""}`}
-                            onClick={toggleCatalyst}
-                          >
-                            {target.catalyst
-                              ? "Use base item"
-                              : "Catalyze this item"}
-                          </button>
-                        )}
-                      </article>
-                    );
-                  })}
+                <div className="wish-status">
+                  {loading ? <p role="status">Loading your saved list…</p> : <>
+                  <p><b>{equippedCount}</b> of {rows.length} equipped</p>
+                  <div className="wish-bar" aria-hidden="true"><i style={{ width: `${rows.length ? (equippedCount / rows.length) * 100 : 0}%` }} /></div>
+                  <span>{customized ? "Custom list" : "Icy Veins list"}{unsaved ? ", not saved" : sharedWishlists[c.id] ? ", saved" : ""}</span>
+                  {customized && <button type="button" onClick={() => {
+                    if (!window.confirm("Put every slot back to the Icy Veins pick?")) return;
+                    save(baseline);
+                  }}>Reset to Icy Veins</button>}
+                  </>}
                 </div>
+                {controls(wishlistSorts, wishlistRows.length, rows.length, "Gear slot", "Search slot, item, source, or “needed”")}
+                {!wishlistRows.length && noMatch}
+                {list.query || list.sort
+                  ? <div className={`wish-group flat ${loading ? "loading" : ""}`}>{wishlistRows.map(wishRow)}</div>
+                  : <div className={`wish-groups ${loading ? "loading" : ""}`}>{WISHLIST_GROUPS.map((group) => <section className="wish-group" key={group.title}>
+                      <h3>{group.title}</h3>
+                      {group.slots.flatMap((key) => wishlistRows.filter((row) => row.key === key)).map(wishRow)}
+                    </section>)}</div>}
+                {!loading && (unsaved > 0 || syncState === "saving" || syncState === "saved") && (
+                  <div className={`wish-save ${syncState}`} role="status">
+                    <p>{syncState === "saving" ? "Saving…" : syncState === "saved" && !unsaved ? "Saved. Loot decisions now use this list."
+                      : syncState === "error" ? <>That did not save. Your changes are still here.{/personal link|your link|officer session/iu.test(saveError) && <> {saveError}</>}</>
+                      : <><b>{unsaved} {unsaved === 1 ? "change" : "changes"}</b> not saved. Officers cannot see {unsaved === 1 ? "it" : "them"} yet.</>}</p>
+                    {unsaved > 0 && syncState !== "saving" && <>
+                      <button type="button" className="undo" onClick={undo}>Undo</button>
+                      <button type="button" disabled={!wishlistApiUrl} onClick={submit}>{syncState === "error" ? "Try again" : "Save wishlist"}</button>
+                    </>}
+                  </div>
+                )}
+                {picking && <WishlistPicker
+                  key={picking.originalIndex}
+                  label={picking.label}
+                  current={picking.item}
+                  {...optionsFor(picking)}
+                  onClose={() => setPickingSlot(null)}
+                  onPick={(item) => {
+                    const next = [...current];
+                    // Keep the list's own slot name: a weapon filed as "Axe"
+                    // must still land in the slot it was chosen for.
+                    next[picking.originalIndex] = { ...item, slot: picking.item.slot };
+                    save(next);
+                    setPickingSlot(null);
+                  }}
+                />}
               </section>
             );
           })()}
         {view === "decisions" && (
           <>
-            <section className="raid-context">
+            <section className="plan-head decisions-head">
               <div>
-                <p className="rune">Raid difficulty</p>
-                <div className="difficulty-picker">
-                  {(["normal", "heroic", "mythic"] as Difficulty[]).map(
-                    (value) => (
-                      <button
-                        className={difficulty === value ? "selected" : ""}
-                        key={value}
-                        onClick={() => {
-                          setDifficulty(value);
-                          localStorage.setItem("onlyflasks-difficulty", value);
-                        }}
+                <p className="rune">Weapons · trinkets · cantrips</p>
+                <h2>Loot decisions</h2>
+                <p>Only the drops worth a discussion. Ordinary armor and tier live in Boss targets.</p>
+              </div>
+              <div className="difficulty-picker">
+                {(["normal", "heroic", "mythic"] as Difficulty[]).map((value) => (
+                  <button
+                    className={difficulty === value ? "selected" : ""}
+                    key={value}
+                    onClick={() => {
+                      setDifficulty(value);
+                      localStorage.setItem("onlyflasks-difficulty", value);
+                    }}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </section>
+            {officerUnlocked ? (
+              <>
+              <RaiderLinks url={wishlistApiUrl} site={siteUrl || `${window.location.origin}${window.location.pathname}`} raiders={data.characters} onLock={setRaiderLock} />
+              <details className="roster-control">
+                <summary>
+                  <span>
+                    <b>Roster priority</b>
+                    <small>
+                      Main roles → Trial roles → Fill roles · combat role
+                      inferred automatically{" "}
+                      {rosterSaveState === "saving"
+                        ? "· Saving…"
+                        : rosterSaveState === "saved"
+                          ? "· Saved"
+                          : rosterSaveState === "error"
+                            ? "· Save failed"
+                            : ""}
+                    </small>
+                  </span>
+                  <ChevronDown />
+                </summary>
+                <div className="roster-priority-grid">
+                  {data.characters.map((c) => {
+                    const value =
+                      rosterStatuses[c.id] || c.rosterStatus || "Main";
+                    return (
+                      <label
+                        key={c.id}
+                        style={
+                          { "--class": colors[c.class] } as React.CSSProperties
+                        }
                       >
-                        {value}
-                      </button>
-                    ),
+                        <RaiderIdentity c={c} spec={specFor(c)} status={value} compact />
+                        <select
+                          value={value}
+                          disabled={rosterSaveState === "saving"}
+                          onChange={(e) =>
+                            saveRosterStatus(c, e.target.value as RosterStatus)
+                          }
+                        >
+                          {(["Main", "Trial", "Fill", "Alt"] as RosterStatus[]).map(
+                            (p) => (
+                              <option key={p}>{p}</option>
+                            ),
+                          )}
+                        </select>
+                      </label>
+                    );
+                  })}
+                </div>
+              </details>
+              <details className="roster-control simc-log-control" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open && simcLog === null) void loadSimcLog(); }}>
+                <summary>
+                  <span>
+                    <b>/simc paste log</b>
+                    <small>
+                      Every paste and what became of it - the answer to &quot;I simmed and it is not showing&quot;
+                      {simcLogState === "loading" ? " · Loading…" : simcLogState === "error" ? " · Failed" : simcLog ? ` · ${simcLog.length} recorded` : ""}
+                    </small>
+                  </span>
+                  <ChevronDown />
+                </summary>
+                <div className="simc-log">
+                  <div className="simc-log-actions">
+                    <button type="button" onClick={() => void loadSimcLog()} disabled={simcLogState === "loading"}>
+                      <RefreshCw /> Refresh
+                    </button>
+                    <label>
+                      <input type="checkbox" checked={simcLogFailedOnly} onChange={(e) => setSimcLogFailedOnly(e.target.checked)} />
+                      Failures only
+                    </label>
+                  </div>
+                  {simcLogState === "error" && <p className="simc-log-error">{simcLogError}</p>}
+                  {simcLog && !simcLog.length && <p className="muted">No pastes recorded yet.</p>}
+                  {simcLog && simcLog.length > 0 && (() => {
+                    const rows = simcLogFailedOnly ? simcLog.filter((row) => !row.ok) : simcLog;
+                    if (!rows.length) return <p className="muted">No failures recorded.</p>;
+                    return (
+                      <div className="simc-log-rows">
+                        <div className="simc-log-head"><span>When</span><span>Raider</span><span>Loot spec</span><span>Step</span><span>Result</span><span>Detail</span><span>Export</span></div>
+                        {rows.map((row, index) => (
+                          <div className={`simc-log-row ${row.ok ? "ok" : "failed"}`} key={`${row.at}-${index}`}>
+                            <span>{String(row.at).replace("T", " ").slice(0, 19)}</span>
+                            <span>{row.characterName}</span>
+                            <span>{row.lootSpec || "(none)"}</span>
+                            <span>{row.step}</span>
+                            <span>{row.ok ? "OK" : "FAILED"}</span>
+                            <span title={row.detail}>{row.detail}</span>
+                            <button
+                              type="button"
+                              className="simc-log-export"
+                              title={`Show the /simc stored for ${row.characterName}`}
+                              onClick={() => void loadSimcExport(row.characterId, row.characterName)}
+                            >
+                              /simc
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                  {simcExportState === "error" && <p className="simc-log-error">{simcExportError}</p>}
+                  {simcExport && (
+                    <div className="simc-export-view">
+                      <div className="simc-export-head">
+                        <strong>{simcExport.characterName}</strong>
+                        {simcExport.pending ? (
+                          <small>Loading…</small>
+                        ) : (
+                          <small>
+                            {simcExport.lootSpec || "(no spec)"} · captured {String(simcExport.capturedAt || "").replace("T", " ").slice(0, 19)} · {(simcExport.simc || "").length.toLocaleString()} chars
+                          </small>
+                        )}
+                        <span className="simc-export-actions">
+                          {!simcExport.pending && (
+                            <button
+                              type="button"
+                              className={simcExportCopied ? `copy-${simcExportCopied}` : ""}
+                              onClick={() => void copyExport(simcExport.simc || "")}
+                            >
+                              {simcExportCopied === "copied"
+                                ? "Copied"
+                                : simcExportCopied === "failed"
+                                  ? "Selected — press Ctrl+C"
+                                  : "Copy"}
+                            </button>
+                          )}
+                          {!simcExport.pending && (
+                            <button type="button" onClick={selectExportText}>Select all</button>
+                          )}
+                          <button type="button" onClick={() => { setSimcExport(null); setSimcExportError(""); }}>Close</button>
+                        </span>
+                      </div>
+                      {!simcExport.pending && (
+                        <pre
+                          ref={simcExportRef}
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+                              e.preventDefault();
+                              selectExportText();
+                            }
+                          }}
+                        >
+                          {simcExport.simc}
+                        </pre>
+                      )}
+                    </div>
                   )}
                 </div>
-              </div>
-            </section>
-            <nav>
-              {data.raid.bosses.map((b, i) => {
-                const count = b.items.reduce(
-                  (n, item) =>
-                    n +
-                    data.characters.filter((c) => {
-                      const list = wishlistFor(c);
-                      const wanted = list.some(
-                        (t) =>
-                          +t.itemId === +item.itemId ||
-                          Number(t.sourceItemId) === +item.itemId ||
-                          norm(t.name) === norm(item.name) ||
-                          (item.tierToken &&
-                            !t.catalyst &&
-                            tokenFitsClass(item, c) &&
-                            isExplicitTierTarget(data, c, t) &&
-                            slot(t.slot) === slot(item.slot)),
-                      );
-                      if (!wanted) return false;
-                      const target = list.find(
-                          (t) =>
-                            +t.itemId === +item.itemId ||
-                            Number(t.sourceItemId) === +item.itemId ||
-                            norm(t.name) === norm(item.name) ||
-                            (item.tierToken &&
-                              !t.catalyst &&
-                              tokenFitsClass(item, c) &&
-                              isExplicitTierTarget(data, c, t) &&
-                              slot(t.slot) === slot(item.slot)),
-                        ),
-                        satisfied = Boolean(
-                          target &&
-                            targetSatisfiedAtTrack(
-                              data,
-                              c,
-                              target,
-                              tracks[difficulty],
-                            ),
-                        );
-                      return Boolean(target) && !satisfied;
-                    }).length,
-                  0,
-                );
-                return (
-                  <button
-                    className={i === bossIndex ? "active" : ""}
-                    onClick={() => setBoss(i)}
-                    key={b.name}
+              </details>
+              </>
+            ) : (
+              <div className="officer-gate">
+                {officerPrompt ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      officerLogin();
+                    }}
                   >
-                    {b.name}
-                    <b>{count}</b>
+                    <input
+                      type="password"
+                      autoFocus
+                      value={officerPassphrase}
+                      onChange={(e) => setOfficerPassphrase(e.target.value)}
+                      placeholder="Officer passphrase"
+                      autoComplete="current-password"
+                    />
+                    <button disabled={officerBusy || !officerPassphrase}>
+                      {officerBusy ? "Checking…" : "Unlock"}
+                    </button>
+                    <button
+                      type="button"
+                      className="cancel"
+                      onClick={() => {
+                        setOfficerPrompt(false);
+                        setOfficerError("");
+                      }}
+                    >
+                      Cancel
+                    </button>
+                    {officerError && <small>{officerError}</small>}
+                  </form>
+                ) : (
+                  <button onClick={() => setOfficerPrompt(true)}>
+                    <Shield /> Officer access
                   </button>
-                );
-              })}
-            </nav>
-            <section className="section-head">
-              <div>
-                {/* "Boss 9" would be a lie for a boss sitting in its own raid on
-                    its own lockout, so name the instance instead of the rung. */}
-                <p className="rune">{boss.raid && boss.raid !== data.raid.raid ? boss.raid : `Boss ${bossIndex + 1}`}</p>
-                <h2>{boss.name}</h2>
+                )}
               </div>
-            </section>
+            )}
+            <nav aria-label="Filter by boss">
+              <button className={bossIndex === null ? "active" : ""} aria-pressed={bossIndex === null} onClick={() => setBoss(null)}>
+                All bosses
+                <b>{keyDrops.length}</b>
+              </button>
+              {data.raid.bosses.map((b, i) => (
+                <button
+                  className={i === bossIndex ? "active" : ""}
+                  aria-pressed={i === bossIndex}
+                  onClick={() => setBoss(i)}
+                  key={b.name}
+                >
+                  {b.name}
+                  <b>{keyDrops.filter((x) => x.bossIndex === i).length}</b>
+                </button>
+              ))}
+            </nav>
             {/* The footer carries this on every view, but it sits under a full
                 boss's worth of loot cards, which during a raid is the same as
                 not being there. This is the page someone hands out an item
@@ -4207,10 +4483,23 @@ export default function App() {
                 <TrendingUp /> Item-level context
               </span>
             </div>
+            {controls(decisionSorts, decisionRows.length, keyDrops.filter((x) => bossIndex === null || x.bossIndex === bossIndex).length, "Most raiders needing it", "Search item, raider, boss, or type")}
+            {list.query && !decisionRows.length && noMatch}
+            {([true, false]).map((contested) => {
+              const drops = decisionRows.filter((x) => x.contested === contested);
+              if (!drops.length && (!contested || list.query)) return null;
+              return <Fragment key={String(contested)}>
+            <div className="plan-section-title decisions-title">
+              <div>
+                <p className="rune">{contested ? "Needs discussion" : "No competition"}</p>
+                <h3>{contested ? "More than one raider needs it" : "Only one raider needs it"}</h3>
+              </div>
+              <span>{drops.length} {drops.length === 1 ? "item" : "items"}</span>
+            </div>
             <section className="loot-list">
-              {model.length ? (
-                model.map(({ item, people }) => (
-                  <article className="loot" key={item.itemId}>
+              {drops.length ? (
+                drops.map(({ boss, item, people, expected }) => (
+                  <article className="loot" key={`${boss.name}-${item.itemId}`}>
                     <div className="loot-title">
                       <WowItem item={item} size={58} />
                       <div>
@@ -4223,9 +4512,8 @@ export default function App() {
                           {item.name}
                         </a>
                         <p>
-                          {item.slot} <i /> {difficulty}{" "}
-                          {bossLevel(boss, difficulty, bossIndex)} · {tracks[difficulty]}{" "}
-                          track
+                          {boss.name} <i /> {item.slot}{keyColumn(item) === "CANTRIP" ? " cantrip" : ""} <i /> {difficulty}{" "}
+                          {expected} · {tracks[difficulty]} track
                         </p>
                       </div>
                       <strong className={people.length ? "has-needs" : "none"}>
@@ -4236,7 +4524,7 @@ export default function App() {
                     {people.length ? (
                       <div className="candidates">
                         <div className="candidate-head" aria-hidden="true">
-                          <span>Priority</span>
+                          <span>#</span>
                           <span>Raider</span>
                           <span>Currently equipped</span>
                           <span>Upgrade</span>
@@ -4258,6 +4546,7 @@ export default function App() {
                                 spec={specFor(c)}
                                 status={rosterStatuses[c.id] || c.rosterStatus || "Main"}
                                 chip
+                                sim={simFlags.get(c.id)}
                               />
                             </div>
                             <div className="current-card">
@@ -4288,9 +4577,9 @@ export default function App() {
                                   </span>
                                 ))}
                               </div>
-                              {(item.tierToken || target.catalyst) && (
+                              {target?.catalyst && (
                                 <div
-                                  className={`conversion-route ${target.catalyst ? "catalyst" : "token"}`}
+                                  className="conversion-route catalyst"
                                 >
                                   <span
                                     className="conversion-arrow"
@@ -4305,9 +4594,7 @@ export default function App() {
                                     target="_blank" rel="noreferrer"
                                   >
                                     <small>
-                                      {target.catalyst
-                                        ? "CATALYST RESULT"
-                                        : "TIER RESULT"}
+                                      CATALYST RESULT
                                     </small>
                                     <b>{target.name}</b>
                                   </a>
@@ -4368,9 +4655,11 @@ export default function App() {
                   </article>
                 ))
               ) : (
-                <div className="empty">No actionable needs for this boss.</div>
+                <div className="empty">Nothing contested {bossIndex === null ? "on this difficulty" : "from this boss"}.</div>
               )}
             </section>
+              </Fragment>;
+            })}
             <button className="spec-toggle" onClick={() => setOpen(!open)}>
               <ChevronDown className={open ? "rotated" : ""} /> Review assumed
               specs
@@ -4432,8 +4721,11 @@ export default function App() {
                 in the addon.
               </p>
               {data.lootHistory?.history_items?.length ? (
+                <>
+                {controls(historySorts, historyRows.length, historyItems.length, "Newest first", "Search item, raider, slot, response, or month")}
+                {!historyRows.length && noMatch}
                 <div className="history-list">
-                  {data.lootHistory.history_items.map((h: any) => {
+                  {historyRows.map((h: any) => {
                     const c = data.characters.find(
                         (x) => +x.id === +h.character_id,
                       ),
@@ -4493,7 +4785,7 @@ export default function App() {
                         >
                           {h.response_type?.name || "Unknown response"}
                         </span>
-                        <span className={owned ? "verified" : "unverified"}>
+                        <span className={owned ? "verified" : "unverified"} title="From the gear Blizzard's API shows them wearing, refreshed about every 2 hours">
                           {owned ? "EQUIPPED" : "NOT EQUIPPED / NOT DETECTED"}
                         </span>
                         <span></span>
@@ -4501,6 +4793,7 @@ export default function App() {
                     );
                   })}
                 </div>
+                </>
               ) : (
                 <div className="empty">
                   {/* This panel only ever mirrors WoWAudit, so an empty one is
@@ -4517,255 +4810,6 @@ export default function App() {
                   Loot Council sync there, not this board.
                 </div>
               )}
-            </div>
-          </section>
-        )}
-        {view === "audit" && (
-          <section className="audit-page">
-            <div className="audit-hero">
-              <div>
-                <p className="rune">Weekly readiness</p>
-                <h2>Raid audit</h2>
-                <p>
-                  Only exceptions that need attention. Healthy players stay
-                  compact.
-                </p>
-              </div>
-              <div className="audit-kpis">
-                <div className="danger">
-                  <strong>{actionCount}</strong>
-                  <span>need attention</span>
-                </div>
-                <div className="good">
-                  <strong>{audits.length - actionCount}</strong>
-                  <span>ready</span>
-                </div>
-                <div>
-                  <strong>{data.auditActivity?.period || "—"}</strong>
-                  <span>weekly period</span>
-                </div>
-              </div>
-            </div>
-            <div className="source-warning activity-live">
-              <ClipboardCheck />
-              <div>
-                <strong>Weekly activity connected from WoWAudit.</strong>
-                <span>
-                  M0 count and unlocked Dungeon/Delve vault item levels. Everything on
-                  this page is as of the capture below — it does not update on its own.
-                </span>
-              </div>
-            </div>
-            <DataFreshness data={data} />
-            <div className="audit-table">
-              <div className="audit-table-head">
-                <span>Raider</span>
-                <span>Readiness</span>
-                <span>Gear status</span>
-                <span></span>
-              </div>
-              {audits.map(({ c, issues, average }) => {
-                const weekly: any = activityById.get(+c.id) || {},
-                  rio: any = raiderById.get(+c.id),
-                  tierInfo: any = tierById.get(+c.id),
-                  vault = weekly.vault_options || {},
-                  raidVault = Object.values(vault.raids || {}).filter(
-                    Boolean,
-                  ) as number[],
-                  dungeon = Object.values(vault.dungeons || {}).filter(
-                    Boolean,
-                  ) as number[],
-                  delves = Object.values(vault.world || {}).filter(
-                    Boolean,
-                  ) as number[],
-                  mplus = (weekly.dungeons_done || []).length,
-                  raidProgress = unlockedProgress(raidVault, [2, 4, 6]),
-                  worldProgress = Math.max(
-                    Number(weekly.world_quests_done || 0),
-                    unlockedProgress(delves, [2, 4, 8]),
-                  ),
-                  dungeonProgress = Math.max(
-                    Number(weekly.regular_mythic_dungeons_done || 0),
-                    mplus,
-                    unlockedProgress(dungeon, [1, 4, 8]),
-                  );
-                return (
-                  <details
-                    className={`audit-player ${issues.length ? "needs-work" : "ready"}`}
-                    key={c.id}
-                    open={issues.length > 0}
-                  >
-                    <summary>
-                      <div
-                        className="audit-identity"
-                        style={
-                          { "--class": colors[c.class] } as React.CSSProperties
-                        }
-                      >
-                        <RaiderIdentity c={c} spec={specFor(c)} status={rosterStatuses[c.id] || c.rosterStatus || "Main"} compact />
-                      </div>
-                      <span
-                        className={`readiness ${issues.length ? "bad" : "ok"}`}
-                      >
-                        {issues.length
-                          ? `${issues.length} ACTION${issues.length === 1 ? "" : "S"}`
-                          : "READY"}
-                      </span>
-                      <div className="audit-gear-status">
-                        <span
-                          className={`embellishment-count ${c.equipment.filter((item) => item.embellished).length >= 2 ? "complete" : "missing"}`}
-                          title={
-                            c.equipment
-                              .filter((item) => item.embellished)
-                              .map(
-                                (item) =>
-                                  `${item.name}: ${item.embellishmentName}`,
-                              )
-                              .join("\n") || "No embellishments detected"
-                          }
-                        >
-                          <b>
-                            {Math.min(
-                              c.equipment.filter((item) => item.embellished)
-                                .length,
-                              2,
-                            )}
-                            /2
-                          </b>
-                          <small>embellishments</small>
-                        </span>
-                        <strong className="audit-ilvl">
-                          {average || "—"}
-                          <small>avg ilvl</small>
-                        </strong>
-                      </div>
-                      <ChevronDown />
-                    </summary>
-                    <div className="audit-detail">
-                      {issues.length ? (
-                        issues.map((issue, i) => (
-                          <div
-                            className={`audit-issue ${issue.severity}`}
-                            key={i}
-                          >
-                            {issue.item ? (
-                              <WowItem item={issue.item} size={34} />
-                            ) : (
-                              <CircleAlert />
-                            )}
-                            <div>
-                              <strong>
-                                {issue.item
-                                  ? `${issue.detail.split(" · ")[0]} — ${issue.label}`
-                                  : issue.label}
-                              </strong>
-                              {issue.item && <span>{issue.item.name}</span>}
-                              {!issue.item && issue.detail && (
-                                <span>{issue.detail}</span>
-                              )}
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="all-clear">
-                          <ClipboardCheck /> Gear checks passed
-                        </div>
-                      )}
-                      <TierResourceSnapshot info={tierInfo} visuals={visualItems} icons={data.itemIcons || {}} compact />
-                      <div className="vault-placeholder live">
-                        <strong>Weekly activity</strong>
-                        <span className={raidProgress >= 6 ? "done" : "behind"}>
-                          Raid {raidProgress}/6
-                        </span>
-                        <span
-                          className={dungeonProgress >= 8 ? "done" : "behind"}
-                        >
-                          Dungeons {Math.min(dungeonProgress, 8)}/8
-                        </span>
-                        <span
-                          className={
-                            (weekly.regular_mythic_dungeons_done || 0) >= 8
-                              ? "done"
-                              : "behind"
-                          }
-                        >
-                          M0 {weekly.regular_mythic_dungeons_done || 0}
-                        </span>
-                        <span className={mplus >= 8 ? "done" : "behind"}>
-                          Mythic+ {mplus}
-                        </span>
-                        <span
-                          className={worldProgress >= 8 ? "done" : "behind"}
-                        >
-                          Delves / World {Math.min(worldProgress, 8)}/8
-                        </span>
-                      </div>
-                      <div className="vault-rewards">
-                        <strong>Great Vault rewards</strong>
-                        <div>
-                          <b>Raid bosses</b>
-                          {[0, 1, 2].map((i) => (
-                            <span
-                              className={raidVault[i] ? "unlocked" : "locked"}
-                              key={i}
-                            >
-                              {[2, 4, 6][i]} bosses
-                              <em>
-                                {raidVault[i]
-                                  ? `${raidVault[i]} ilvl`
-                                  : "Locked"}
-                              </em>
-                            </span>
-                          ))}
-                        </div>
-                        <div>
-                          <b>Dungeons</b>
-                          {[0, 1, 2].map((i) => {
-                            const verified =
-                              (rio?.weeklyRuns?.length || 0) >= [1, 4, 8][i];
-                            return (
-                              <span
-                                className={`${dungeon[i] ? "unlocked" : "locked"} ${verified ? "vault-choice corroborated" : ""}`}
-                                data-tip={
-                                  verified
-                                    ? vaultTip(
-                                        "dungeon",
-                                        i,
-                                        dungeon[i],
-                                        weekly,
-                                        rio,
-                                      )
-                                    : undefined
-                                }
-                                key={i}
-                              >
-                                {[1, 4, 8][i]} activities
-                                <em>
-                                  {dungeon[i] ? `${dungeon[i]} ilvl` : "Locked"}
-                                </em>
-                              </span>
-                            );
-                          })}
-                        </div>
-                        <div>
-                          <b>Delves / World</b>
-                          {[0, 1, 2].map((i) => (
-                            <span
-                              className={delves[i] ? "unlocked" : "locked"}
-                              key={i}
-                            >
-                              {[2, 4, 8][i]} activities
-                              <em>
-                                {delves[i] ? `${delves[i]} ilvl` : "Locked"}
-                              </em>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </details>
-                );
-              })}
             </div>
           </section>
         )}

@@ -24,11 +24,15 @@ const config = JSON.parse(await readFile("public/app-config.json", "utf8"));
 const api = String(config.wishlistApiUrl || "").trim();
 if (!api) { console.error("No wishlistApiUrl in public/app-config.json."); process.exit(2); }
 
+const workerKey = process.env.QE_WORKER_KEY || "";
+
 const post = async (payload, expect = null, attempt = 1) => {
   const response = await fetch(api, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload),
+    // Lets this keep saving for every healer once the board only takes personal
+    // links. Unset, it posts exactly as it always has.
+    body: JSON.stringify(workerKey ? { ...payload, workerKey } : payload),
     redirect: "follow",
   });
   const text = await response.text();

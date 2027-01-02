@@ -123,7 +123,7 @@ for (const difficulty of difficulties) {
   const label = raidbotDifficulty[difficulty].label;
   process.stdout.write(`  ${label.padEnd(7)} submitting… `);
   const result = await post({
-    action: "submitDroptimizer",
+    action: "submitDroptimizer", token,
     characterId: character.id,
     payload: droptimizerPayload(stored.simc, character, spec, difficulty),
   });
@@ -146,7 +146,7 @@ for (const job of jobs) {
   for (let attempt = 0; attempt < 80 && !done; attempt++) {
     await new Promise((resolve) => setTimeout(resolve, 15000));
     const status = await post({
-      action: "checkDroptimizer", simId: job.simId, upload: true,
+      action: "checkDroptimizer", token, simId: job.simId, upload: true,
       characterId: character.id, characterName: character.name,
       configurationName: "Single Target", replaceManualEdits: false,
     });

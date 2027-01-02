@@ -18,6 +18,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # The same value as QE_WORKER_KEY in the Apps Script properties.
+      QE_WORKER_KEY: ${{ secrets.QE_WORKER_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

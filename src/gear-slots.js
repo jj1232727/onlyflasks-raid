@@ -26,6 +26,9 @@ export const slot = (s) => {
   if (/ring|finger/.test(x)) return "FINGER";
   if (x.includes("trinket")) return "TRINKET";
   if (x.includes("offhand")) return "OFF_HAND";
+  // The Encounter Journal files bows and guns under "Ranged"; they are worn in
+  // the main hand.
+  if (x === "ranged") return "MAIN_HAND";
   if (/weapon|mainhand|onehand|twohand|sword|axe|mace|staff|dagger|polearm|bow|gun|crossbow|warglaive/.test(x))
     return "MAIN_HAND";
   return "";

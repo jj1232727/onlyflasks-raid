@@ -52,6 +52,23 @@ const PENDING_SIM_GIVE_UP_MS = 3 * 60 * 60 * 1000;
 // Finished rows are kept only long enough to be worth reading. 26 raiders at
 // three sims a week fills this steadily, and nothing else would ever clear it.
 const PENDING_SIM_KEEP = 300;
+// Personal links. Each raider has a random key, and whoever holds it can change
+// that one raider and nobody else. The keys sit in this private sheet, never in
+// doGet, the repo or the logs. Officers read them through getRaiderLinks.
+const RAIDER_LINK_SHEET_NAME = 'RaiderLinks';
+const RAIDER_LINK_HEADERS = ['characterId', 'characterName', 'key', 'updatedAt'];
+// 'on' once officers turn the lock on. Anything else leaves saving open to
+// everyone, which is how the board has always worked.
+const RAIDER_LOCK_PROPERTY = 'RAIDER_LOCK';
+// The healer sims run in GitHub Actions and save for every healer, so they get a
+// key of their own. SEEN holds the hash of the last key the worker really sent:
+// it proves the GitHub side is set up before the lock can shut it out.
+const WORKER_KEY_PROPERTY = 'QE_WORKER_KEY';
+const WORKER_SEEN_PROPERTY = 'QE_WORKER_SEEN';
+const WORKER_ACTIONS = ['getQePending', 'setQeQueueState', 'saveQeReport'];
+// What anyone may still call while the lock is on. Everything else, including an
+// action added later or none at all (a wishlist save), needs permission.
+const OPEN_ACTIONS = ['officerLogin', 'officerVerify', 'whoAmI', 'getWowauditSims', 'cacheStatus', 'checkQeDispatch'];
 const OFFICER_HASH_PROPERTY = 'OFFICER_PASSPHRASE_HASH';
 const OFFICER_SESSION_SECONDS = 21600;
 const WOWAUDIT_API_KEY_PROPERTY = 'WOWAUDIT_API_KEY';
@@ -89,7 +106,7 @@ const BOARD_CACHE_SECONDS = 30;
 const CACHE_CHUNK = 90000;
 // Everything else is a write, or leads to one. Over-invalidating costs a few
 // seconds of cache; under-invalidating shows someone last minute's loot data.
-const READ_ONLY_ACTIONS = ['cacheStatus', 'officerVerify', 'getWowauditSims', 'getQePending', 'getSimcLog', 'getSimcExport', 'checkQeDispatch'];
+const READ_ONLY_ACTIONS = ['cacheStatus', 'officerVerify', 'whoAmI', 'getRaiderLinks', 'resetRaiderLink', 'getWowauditSims', 'getQePending', 'getSimcLog', 'getSimcExport', 'checkQeDispatch'];
 
 function cacheRead_(key) {
   try {
@@ -150,7 +167,7 @@ function doGet() {
       lootSpec: String(row[3] || ''), wishlist: JSON.parse(String(row[4] || '[]')),
       updatedAt: String(row[5] || ''), version: Number(row[6] || 1),
     }));
-    var payload = JSON.stringify({ ok: true, wishlists: wishlists, rosterStatuses: getRosterStatuses_(), lootSpecs: getLootSpecs_(), simcSnapshots: getSimcSnapshots_(), qeReports: getQeReports_(), qeQueue: getQeQueue_(), pendingSims: getPendingSims_() });
+    var payload = JSON.stringify({ ok: true, wishlists: wishlists, rosterStatuses: getRosterStatuses_(), lootSpecs: getLootSpecs_(), simcSnapshots: getSimcSnapshots_(), qeReports: getQeReports_(), qeQueue: getQeQueue_(), pendingSims: getPendingSims_(), raiderLock: raiderLockOn_() });
     cacheWrite_(BOARD_CACHE_KEY, payload, BOARD_CACHE_SECONDS);
     return ContentService.createTextOutput(payload).setMimeType(ContentService.MimeType.JSON);
   } catch (error) { return json_({ ok: false, error: String(error.message || error) }); }
@@ -176,6 +193,12 @@ function doPost(event) {
 }
 
 function routePost_(body) {
+  noteWorker_(body);
+  requireAccess_(body);
+  if (body.action === 'whoAmI') return whoAmI_(body);
+  if (body.action === 'getRaiderLinks') return getRaiderLinks_(body);
+  if (body.action === 'resetRaiderLink') return resetRaiderLink_(body);
+  if (body.action === 'setRaiderLock') return setRaiderLock_(body);
   if (body.action === 'officerLogin') return officerLogin_(body);
   if (body.action === 'officerVerify') return json_({ ok: true, authorized: officerAuthorized_(body.token) });
   if (body.action === 'setRosterStatus') return setRosterStatus_(body);
@@ -285,6 +308,122 @@ function officerAuthorized_(token) {
   if (cache.get(key) !== '1') return false;
   cache.put(key, '1', OFFICER_SESSION_SECONDS);
   return true;
+}
+
+function property_(name) { return PropertiesService.getScriptProperties().getProperty(name) || ''; }
+function raiderLockOn_() { return property_(RAIDER_LOCK_PROPERTY) === 'on'; }
+
+// The one place that decides who may change what.
+function requireAccess_(body) {
+  var action = String(body.action || '');
+  if (OPEN_ACTIONS.indexOf(action) >= 0 || !raiderLockOn_()) return;
+  // Asking whether a sim has finished changes nothing. Uploading it does.
+  if (action === 'checkDroptimizer' && !body.upload) return;
+  if (officerAuthorized_(body.token)) return;
+  if (WORKER_ACTIONS.indexOf(action) >= 0 && workerAuthorized_(body)) return;
+  var owner = raiderForKey_(body.raiderKey);
+  // The queue hands back every healer's export, so no single raider may read it.
+  if (owner && action !== 'getQePending' && owner.characterId === Number(body.characterId)) {
+    // The name travels on to WoWAudit, so take ours over the one sent.
+    body.characterName = owner.characterName;
+    return;
+  }
+  if (body.token) throw new Error('Officer session expired. Sign in again.');
+  if (owner) throw new Error('Your link is for ' + owner.characterName + ', so it can only change ' + owner.characterName + '.');
+  if (body.raiderKey) throw new Error('Your personal link no longer works. Ask an officer for a new one.');
+  throw new Error('Open your personal link to save changes. An officer can send it to you.');
+}
+
+function workerAuthorized_(body) {
+  var expected = property_(WORKER_KEY_PROPERTY);
+  return Boolean(expected && body.workerKey && String(body.workerKey) === expected);
+}
+
+function noteWorker_(body) {
+  if (!workerAuthorized_(body)) return;
+  var seen = hash_(String(body.workerKey));
+  if (property_(WORKER_SEEN_PROPERTY) !== seen) PropertiesService.getScriptProperties().setProperty(WORKER_SEEN_PROPERTY, seen);
+}
+
+function workerReady_() {
+  var key = property_(WORKER_KEY_PROPERTY);
+  return Boolean(key && property_(WORKER_SEEN_PROPERTY) === hash_(key));
+}
+
+function raiderForKey_(key) {
+  var wanted = String(key || '');
+  if (!/^k[0-9a-f]{32}$/.test(wanted)) return null;
+  var row = getRaiderLinkSheet_().getDataRange().getValues().slice(1).find(function (value) { return String(value[2]) === wanted; });
+  return row ? { characterId: Number(row[0]), characterName: String(row[1] || '') } : null;
+}
+
+// The leading k keeps Sheets from ever reading a key as a number.
+function newRaiderKey_() { return 'k' + Utilities.getUuid().replace(/-/g, '').toLowerCase(); }
+
+function whoAmI_(body) {
+  return json_({ ok: true, raider: raiderForKey_(body.raiderKey), raiderLock: raiderLockOn_() });
+}
+
+// Hands officers every link, making one for any raider who has none yet.
+function getRaiderLinks_(body) {
+  if (!officerAuthorized_(body.token)) throw new Error('Officer session expired. Sign in again.');
+  var wanted = (Array.isArray(body.characters) ? body.characters : []).slice(0, 200).filter(function (c) {
+    return c && Number(c.id) > 0 && c.name;
+  });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = getRaiderLinkSheet_(), now = new Date().toISOString(), links = {}, rows = {}, added = [];
+    sheet.getDataRange().getValues().forEach(function (row, index) {
+      if (!index || row[0] === '') return;
+      links[Number(row[0])] = { characterName: String(row[1] || ''), key: String(row[2] || '') };
+      rows[Number(row[0])] = index + 1;
+    });
+    wanted.forEach(function (c) {
+      var id = Number(c.id), name = String(c.name).slice(0, 80), have = links[id];
+      if (!have) {
+        links[id] = { characterName: name, key: newRaiderKey_() };
+        added.push([id, name, links[id].key, now]);
+      } else if (have.characterName !== name) {
+        have.characterName = name;
+        if (rows[id]) sheet.getRange(rows[id], 2, 1, 1).setValues([[name]]);
+      }
+    });
+    if (added.length) sheet.getRange(sheet.getLastRow() + 1, 1, added.length, RAIDER_LINK_HEADERS.length).setValues(added);
+    return json_({ ok: true, raiderLock: raiderLockOn_(), workerReady: workerReady_(), links: wanted.map(function (c) {
+      return { characterId: Number(c.id), key: links[Number(c.id)].key };
+    }) });
+  } finally { lock.releaseLock(); }
+}
+
+// A new key for one raider. Their old link stops working straight away.
+function resetRaiderLink_(body) {
+  if (!officerAuthorized_(body.token)) throw new Error('Officer session expired. Sign in again.');
+  var id = Number(body.characterId);
+  if (!(id > 0)) throw new Error('A valid characterId is required.');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = getRaiderLinkSheet_(), values = sheet.getDataRange().getValues();
+    var row = values.findIndex(function (value, index) { return index > 0 && Number(value[0]) === id; }) + 1;
+    if (!row) throw new Error('That raider has no link yet.');
+    var key = newRaiderKey_();
+    sheet.getRange(row, 3, 1, 2).setValues([[key, new Date().toISOString()]]);
+    return json_({ ok: true, characterId: id, key: key });
+  } finally { lock.releaseLock(); }
+}
+
+function setRaiderLock_(body) {
+  if (!officerAuthorized_(body.token)) throw new Error('Officer session expired. Sign in again.');
+  if (body.locked && !workerReady_()) throw new Error('Healer sims have not checked in with their key yet, and locking now would stop them. See GOOGLE_SHEETS_SETUP.md.');
+  PropertiesService.getScriptProperties().setProperty(RAIDER_LOCK_PROPERTY, body.locked ? 'on' : 'off');
+  return json_({ ok: true, raiderLock: raiderLockOn_() });
+}
+
+// Run once in Apps Script. Then copy QE_WORKER_KEY from Project Settings >
+// Script Properties into a GitHub Actions secret of the same name.
+function createWorkerKey() {
+  PropertiesService.getScriptProperties().setProperty(WORKER_KEY_PROPERTY, 'w' + Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''));
 }
 
 function setRosterStatus_(body) {
@@ -866,6 +1005,7 @@ function getQeQueueSheet_() { return getOrCreateSheet_(QE_QUEUE_SHEET_NAME, QE_Q
 function getSimcExportSheet_() { return getOrCreateSheet_(SIMC_EXPORT_SHEET_NAME, SIMC_EXPORT_HEADERS); }
 function getSimcLogSheet_() { return getOrCreateSheet_(SIMC_LOG_SHEET_NAME, SIMC_LOG_HEADERS); }
 function getLootSpecSheet_() { return getOrCreateSheet_(LOOT_SPEC_SHEET_NAME, LOOT_SPEC_HEADERS); }
+function getRaiderLinkSheet_() { return getOrCreateSheet_(RAIDER_LINK_SHEET_NAME, RAIDER_LINK_HEADERS); }
 function getPendingSimSheet_() { return getOrCreateSheet_(PENDING_SIM_SHEET_NAME, PENDING_SIM_HEADERS); }
 function getOrCreateSheet_(name, headers) {
   const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
